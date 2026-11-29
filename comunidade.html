@@ -1019,7 +1019,7 @@ function renderSpotlights(data) {
       ${posterHtml}
       <div class="spotlight-info">
         <h2><a href="drama.html?id=${encodeURIComponent(drama.id)}">${escapeHtml(drama.title)}</a></h2>
-        <p class="spotlight-meta">⭐ Nota ${drama.avg_rating} / 10</p>
+        <p class="spotlight-meta">⭐ Nota ${drama.avg_rating} / 5</p>
         <p class="spotlight-sub">${drama.votes} ${drama.votes === 1 ? "avaliação nesta semana" : "avaliações nesta semana"}${drama.year ? " • " + drama.year : ""}</p>
       </div>
     `;

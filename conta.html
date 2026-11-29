@@ -26,35 +26,50 @@
 
 body {
   margin: 0;
-  padding: 20px 15px;
-  background: var(--background);
+  padding: 0 16px 48px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(240, 91, 168, 0.2), transparent 48%),
+    radial-gradient(circle at 90% 40%, rgba(168, 117, 245, 0.14), transparent 45%),
+    var(--background);
   color: var(--text);
   font-family: Arial, sans-serif;
+  line-height: 1.45;
 }
 
 .container {
-  max-width: 780px;
+  max-width: 960px;
   margin: auto;
 }
 
-/* CABEÇALHO */
-header {
+/* TOPO IGUAL AO COMUNIDADE */
+.topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 14px;
-  padding: 18px 22px;
-  background: linear-gradient(120deg, #1d1329, #2b1938);
-  border: 1px solid #49335c;
-  border-radius: 16px;
-  box-shadow: 0 6px 20px #00000038;
+  padding: 18px 0;
+  flex-wrap: wrap;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 23px;
-  color: #ffffff;
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
+  font-size: 20px;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.brand-link:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.brand-link img {
+  height: 42px;
+  width: auto;
 }
 
 .header-nav {
@@ -68,35 +83,47 @@ header h1 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 14px;
-  border-radius: 10px;
-  font-size: 13px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 13.5px;
   font-weight: bold;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
 }
 
 .nav-pill-secondary {
   color: var(--text);
-  background: rgba(36, 29, 50, 0.9);
-  border: 1px solid #493956;
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .nav-pill-secondary:hover {
-  border-color: var(--purple);
+  border-color: var(--pink);
+  background: var(--surface-light);
+  transform: translateY(-1px);
+}
+
+.nav-pill-community {
+  color: #ffffff;
+  background: linear-gradient(100deg, rgba(240, 91, 168, 0.28), rgba(168, 117, 245, 0.28));
+  border: 1px solid rgba(240, 91, 168, 0.65);
+}
+
+.nav-pill-community:hover {
+  background: linear-gradient(100deg, var(--pink), var(--purple));
+  border-color: transparent;
   transform: translateY(-1px);
 }
 
 .nav-pill-primary {
   color: #ffffff;
-  background: linear-gradient(120deg, rgba(240, 91, 168, 0.28), rgba(168, 117, 245, 0.28));
-  border: 1px solid rgba(240, 91, 168, 0.55);
+  background: linear-gradient(100deg, var(--pink), #9b5cf6);
+  border: 1px solid transparent;
 }
 
 .nav-pill-primary:hover {
-  background: linear-gradient(120deg, var(--pink), var(--purple));
-  border-color: transparent;
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
@@ -546,6 +573,11 @@ footer {
 }
 
 @media (max-width: 640px) {
+  .nav-pill {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
   .card-box {
     padding: 20px;
   }
@@ -572,13 +604,18 @@ footer {
 
 <div class="container">
 
-  <header>
-    <h1>ThaiGList 🌷</h1>
-    <nav class="header-nav">
-      <a class="nav-pill nav-pill-secondary" href="index.html">← Catálogo</a>
+  <nav class="topbar">
+    <a href="index.html" class="brand-link" title="Ir para a página inicial do ThaiGList">
+      <img src="./logo_transparente.png" alt="ThaiGList" onerror="this.style.display='none'">
+      <span>ThaiGList 🌷</span>
+    </a>
+
+    <div class="header-nav">
+      <a class="nav-pill nav-pill-secondary" href="index.html">Catálogo</a>
+      <a class="nav-pill nav-pill-community" href="comunidade.html">👑 Comunidade</a>
       <a class="nav-pill nav-pill-primary" href="minha-lista.html" id="nav-my-list" hidden>Minha Lista</a>
-    </nav>
-  </header>
+    </div>
+  </nav>
 
   <main>
 

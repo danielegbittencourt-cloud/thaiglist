@@ -71,6 +71,39 @@ body {
   transform: translateY(-1px);
 }
 
+.top-left-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.community-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  background: linear-gradient(100deg, rgba(240, 91, 168, 0.28), rgba(168, 117, 245, 0.28));
+  border: 1px solid rgba(240, 91, 168, 0.65);
+  box-shadow: 0 2px 12px rgba(240, 91, 168, 0.16);
+  transition: transform 0.18s, border-color 0.18s, background 0.18s, box-shadow 0.18s;
+  flex-shrink: 0;
+}
+
+.community-top-btn:hover {
+  background: linear-gradient(100deg, #f05ba8, #a875f5);
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(240, 91, 168, 0.35);
+  transform: translateY(-1px);
+}
+
 .user-nav {
   display: flex;
   justify-content: flex-end;
@@ -1080,9 +1113,19 @@ table.catalog-table tbody tr:hover {
     margin-bottom: 10px;
   }
 
+  .top-left-group {
+    gap: 6px;
+  }
+
   .top-left-icon {
     height: 34px;
     padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .community-top-btn {
+    height: 34px;
+    padding: 0 11px;
     font-size: 12px;
   }
 
@@ -1250,13 +1293,23 @@ footer {
 <!-- BARRA SUPERIOR: ÍCONE DISCRETO À ESQUERDA + MENU DO USUÁRIO -->
 
 <div class="top-bar">
-  <a
-    href="sobre.html"
-    id="about-top-icon"
-    class="top-left-icon"
-    title="Sobre o ThaiGList & Apoie"
-    aria-label="Sobre o ThaiGList e apoiar o projeto"
-  >🌷 <span>Sobre</span></a>
+  <div class="top-left-group">
+    <a
+      href="sobre.html"
+      id="about-top-icon"
+      class="top-left-icon"
+      title="Sobre o ThaiGList & Apoie"
+      aria-label="Sobre o ThaiGList e apoiar o projeto"
+    >🌷 <span>Sobre</span></a>
+
+    <a
+      href="comunidade.html"
+      id="community-top-btn"
+      class="community-top-btn"
+      title="Rankings e destaques da comunidade"
+      aria-label="Ir para a página Comunidade"
+    >👑 <span>Comunidade</span></a>
+  </div>
 
   <nav class="user-nav">
 

@@ -1320,7 +1320,10 @@ async function setupCoupleVoting() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!currentUser) return;
+    if (!currentUser) {
+      feedback.textContent = "Faça login na sua conta para votar.";
+      return;
+    }
 
     const coupleName = inputEl.value.trim();
     if (!coupleName) return;
@@ -1344,22 +1347,48 @@ async function setupCoupleVoting() {
     const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
     const weekStart = monday.toISOString().slice(0, 10);
 
-    const payload = {
-      user_id: currentUser.id,
-      drama_id: selectedDramaId || null,
-      couple_name: coupleName,
-      week_start: weekStart
-    };
-
-    const { error } = await db
+    const { data: existingVote, error: selectErr } = await db
       .from("weekly_couple_votes")
-      .upsert(payload, { onConflict: "user_id,week_start" });
+      .select("id")
+      .eq("user_id", currentUser.id)
+      .eq("week_start", weekStart)
+      .maybeSingle();
+
+    if (selectErr) {
+      submitBtn.disabled = false;
+      feedback.textContent = `Erro ao consultar voto: ${selectErr.message}`;
+      return;
+    }
+
+    let saveError = null;
+
+    if (existingVote?.id) {
+      const { error } = await db
+        .from("weekly_couple_votes")
+        .update({
+          couple_name: coupleName,
+          drama_id: selectedDramaId || null
+        })
+        .eq("id", existingVote.id)
+        .eq("user_id", currentUser.id);
+      saveError = error;
+    } else {
+      const { error } = await db
+        .from("weekly_couple_votes")
+        .insert({
+          user_id: currentUser.id,
+          drama_id: selectedDramaId || null,
+          couple_name: coupleName,
+          week_start: weekStart
+        });
+      saveError = error;
+    }
 
     submitBtn.disabled = false;
 
-    if (error) {
-      console.error(error);
-      feedback.textContent = "Não foi possível registrar seu voto agora.";
+    if (saveError) {
+      console.error("Erro ao salvar voto:", saveError);
+      feedback.textContent = `Erro (${saveError.code || "RLS/DB"}): ${saveError.message}`;
       return;
     }
 

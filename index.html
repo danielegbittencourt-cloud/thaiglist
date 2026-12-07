@@ -480,6 +480,12 @@ h2 {
   border: 1px solid rgba(84, 194, 141, 0.35);
 }
 
+.status-pill.vertical {
+  background: rgba(56, 189, 248, 0.16);
+  color: #9fd8ff;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
 /* BANNER DE DESTAQUE */
 
 .featured-banner {
@@ -2444,6 +2450,13 @@ function showSeries(items) {
       infoWrap.appendChild(badgeEl);
     }
 
+    if (isVerticalDrama(item)) {
+      const verticalEl = document.createElement("span");
+      verticalEl.className = "status-pill vertical";
+      verticalEl.textContent = "📱 Vertical";
+      infoWrap.appendChild(verticalEl);
+    }
+
     if (isListLayout) {
       const userStatus = userListMap.get(item.id);
       const listStatusLabels = {
@@ -2550,6 +2563,15 @@ function normalizeSearchText(value) {
     .trim();
 }
 
+// Série vertical: vale a coluna nova (is_vertical) OU a tag "Vertical" no
+// gênero (passo 1). Aceitar os dois deixa a transição segura: enquanto o
+// banco não tem a coluna, a tag continua funcionando; depois, o booleano
+// passa a mandar e a tag fica só como redundância inofensiva.
+function isVerticalDrama(item) {
+  return item.is_vertical === true ||
+    normalizeSearchText(item.genre || "").includes("vertical");
+}
+
 function filterSeries() {
 
   const term = normalizeSearchText(search.value);
@@ -2564,7 +2586,7 @@ function filterSeries() {
       return false;
     }
 
-    if (currentView === "vertical" && !normalizeSearchText(item.genre || "").includes("vertical")) {
+    if (currentView === "vertical" && !isVerticalDrama(item)) {
       return false;
     }
 

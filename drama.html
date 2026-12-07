@@ -298,6 +298,35 @@ p {
   border-top: 1px solid var(--border);
 }
 
+/* ONDE ASSISTIR */
+.watch-badge {
+  display: inline-block;
+  margin: 4px 0 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: bold;
+  background: rgba(56, 189, 248, 0.16);
+  color: #9fd8ff;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.watch-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f05ba8, #a875f5);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.watch-link:hover {
+  filter: brightness(1.1);
+}
+
 h3 {
   color: var(--purple);
 }
@@ -1077,6 +1106,45 @@ async function loadDrama() {
     info.appendChild(listSection);
     layout.appendChild(info);
     details.appendChild(layout);
+
+    // Seção "Onde assistir" (passo 2 — verticais): mostra a plataforma, o
+    // selo de série vertical e o link do canal oficial quando existirem.
+    // Só aparece se houver ao menos uma dessas informações. O trailer
+    // continua aceitando só YouTube (regex abaixo, sem alteração).
+    const hasWatchInfo = data.is_vertical === true ||
+      (data.platform && String(data.platform).trim()) ||
+      (data.official_channel_url && String(data.official_channel_url).trim());
+    if (hasWatchInfo) {
+      const watchSection = document.createElement("section");
+      watchSection.className = "synopsis";
+      addText(watchSection, "h2", "", "Onde assistir");
+
+      if (data.is_vertical === true) {
+        const verticalBadge = document.createElement("span");
+        verticalBadge.className = "watch-badge";
+        verticalBadge.textContent = "📱 Série vertical";
+        watchSection.appendChild(verticalBadge);
+      }
+
+      if (data.platform && String(data.platform).trim()) {
+        addText(watchSection, "p", "", "Plataforma: " + String(data.platform).trim());
+      }
+
+      if (data.official_channel_url && String(data.official_channel_url).trim()) {
+        const channelUrl = String(data.official_channel_url).trim();
+        if (/^https?:\/\//i.test(channelUrl)) {
+          const channelLink = document.createElement("a");
+          channelLink.className = "watch-link";
+          channelLink.href = channelUrl;
+          channelLink.target = "_blank";
+          channelLink.rel = "noopener noreferrer";
+          channelLink.textContent = "▶ Assistir no canal oficial";
+          watchSection.appendChild(channelLink);
+        }
+      }
+
+      details.appendChild(watchSection);
+    }
 
     if (data.trailer_url) {
       const videoId = data.trailer_url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);

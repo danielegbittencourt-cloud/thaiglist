@@ -678,6 +678,14 @@ footer {
         <label for="trailer_url">Link do trailer no YouTube</label>
         <input id="trailer_url" type="url">
 
+        <label for="official_channel_url">Link do canal oficial</label>
+        <input id="official_channel_url" type="url" placeholder="Ex.: https://www.tiktok.com/@serie.oficial">
+
+        <label class="featured-toggle" for="is_vertical">
+          <input type="checkbox" id="is_vertical">
+          Série vertical 📱
+        </label>
+
         <button type="submit" id="save-button">
           Salvar drama 🌷
         </button>
@@ -841,8 +849,12 @@ const fields = [
   "country",
   "main_cast",
   "characters",
-  "trailer_url"
+  "trailer_url",
+  "official_channel_url"
 ];
+// "is_vertical" NÃO entra em `fields`: o preenchimento genérico abaixo faz
+// input.value = data[field], o que não marca um checkbox. Ele é tratado
+// à parte em editDrama() (checked = data.is_vertical === true).
 
 function showSession(session) {
   if (session) {
@@ -1093,6 +1105,9 @@ async function editDrama(id) {
     input.value = data[field] ?? "";
   });
 
+  // Checkbox: o preenchimento genérico acima não serve (value não marca).
+  document.getElementById("is_vertical").checked = data.is_vertical === true;
+
   document.getElementById("form-title").textContent =
     "Editando: " + data.title;
 
@@ -1186,7 +1201,9 @@ dramaForm.addEventListener("submit", async (event) => {
     country: getText("country"),
     main_cast: getText("main_cast"),
     characters: getText("characters"),
-    trailer_url: getText("trailer_url")
+    trailer_url: getText("trailer_url"),
+    official_channel_url: getText("official_channel_url"),
+    is_vertical: document.getElementById("is_vertical").checked
   };
 
   let result;

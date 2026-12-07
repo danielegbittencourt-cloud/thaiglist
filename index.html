@@ -1468,6 +1468,7 @@ footer {
           <button type="button" class="view-btn" data-view="table">▤ Tabela</button>
           <button type="button" class="view-btn" data-view="upcoming">⏳ Próximos lançamentos</button>
           <button type="button" class="view-btn" data-view="completed">✓ Finalizadas</button>
+          <button type="button" class="view-btn" data-view="vertical">📱 GLs verticais</button>
         </div>
 
         <div class="sort-container">
@@ -2563,6 +2564,10 @@ function filterSeries() {
       return false;
     }
 
+    if (currentView === "vertical" && !normalizeSearchText(item.genre || "").includes("vertical")) {
+      return false;
+    }
+
     const searchable = normalizeSearchText([
 
       item.title,
@@ -2584,7 +2589,7 @@ function filterSeries() {
 
   showSeries(ordered);
 
-  if (term || currentView === "completed" || currentView === "upcoming") {
+  if (term || currentView === "completed" || currentView === "upcoming" || currentView === "vertical") {
 
     searchResults.textContent =
       filtered.length +

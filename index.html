@@ -1424,6 +1424,80 @@ footer {
   color: var(--muted);
 }
 
+/* SEÇÃO SOBRE (abaixo do catálogo) */
+.about-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 34px 36px 30px;
+  margin: 0 auto 10px;
+  max-width: 860px;
+  text-align: center;
+}
+
+.about-section h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  color: var(--text);
+}
+
+.about-section h2 .flower {
+  color: var(--pink);
+}
+
+.about-section .about-rule {
+  width: 64px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  margin: 12px auto 20px;
+}
+
+.about-section p {
+  margin: 0 auto;
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.about-section p strong {
+  color: var(--text);
+}
+
+.about-section .about-tags {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.about-section .about-tag {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ff9dd0;
+  background: rgba(240, 91, 168, 0.14);
+  border: 1px solid rgba(240, 91, 168, 0.45);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.about-section .about-insta {
+  margin: 24px auto 0;
+  font-size: 15px;
+}
+
+.about-section .about-insta a {
+  color: var(--pink);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.about-section .about-insta a:hover {
+  text-decoration: underline;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -1716,6 +1790,18 @@ footer {
   </section>
 
 </main>
+
+  <section class="about-section" id="sobre">
+    <h2><span class="flower">🌷</span> Sobre o ThaiGList</h2>
+    <div class="about-rule"></div>
+    <p>O ThaiGList <strong>não é uma rede social</strong> — é um <strong>catálogo feito por fãs, para fãs de GL tailandês</strong>. Aqui você encontra séries Girls Love (GL) da Tailândia, monta sua lista do que já assistiu, do que está assistindo e do que quer ver, e acompanha estreias e novos episódios. A escolha do próximo GL é dos fãs. E o ThaiGList sempre será gratuito e acessível a todos.</p>
+    <div class="about-tags">
+      <span class="about-tag">📺 Catálogo de GLs</span>
+      <span class="about-tag">✅ Minha Lista</span>
+      <span class="about-tag">🗓️ Estreias e episódios</span>
+    </div>
+    <p class="about-insta">Acompanhe as novidades no nosso Instagram: <a href="https://www.instagram.com/thaiglist/" target="_blank" rel="noopener">@thaiglist</a> 🌷</p>
+  </section>
 
 <footer>
   <p>ThaiGList © 2026</p>

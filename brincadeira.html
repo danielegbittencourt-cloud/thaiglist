@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThaiGList — Brincadeira GL</title>
+<meta name="description" content="Três joguinhos no clima GL: descubra qual ship é você hoje, responda 'Você prefere?' edição GL e gire a Roleta da Maratona. Brincadeira do ThaiGList.">
+<link rel="canonical" href="https://thaiglist.pages.dev/brincadeira.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ThaiGList">
+<meta property="og:title" content="ThaiGList — Brincadeira GL">
+<meta property="og:description" content="Três joguinhos no clima GL pra você se divertir e descobrir qual ship é você hoje. 💖">
+<meta property="og:url" content="https://thaiglist.pages.dev/brincadeira.html">
+<meta property="og:image" content="https://thaiglist.pages.dev/banner.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ThaiGList — Brincadeira GL">
+<meta name="twitter:description" content="Três joguinhos no clima GL pra você se divertir e descobrir qual ship é você hoje. 💖">
+<meta name="twitter:image" content="https://thaiglist.pages.dev/banner.jpeg">
+<style>
+* { box-sizing: border-box; }
+:root {
+  --background: #100d18;
+  --surface: #1b1626;
+  --surface-light: #241d32;
+  --surface-hover: #2c233d;
+  --pink: #f05ba8;
+  --purple: #a875f5;
+  --pink2: #f55dab;
+  --lilac: #cd66d3;
+  --text: #f7efff;
+  --muted: #b8a9c9;
+  --border: #382b49;
+}
+body {
+  margin: 0;
+  padding: 30px 20px;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+.container { max-width: 860px; margin: auto; }
+a { color: var(--pink); }
+
+/* Topo */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--muted);
+  background: rgba(36, 29, 50, 0.75);
+  border: 1px solid rgba(56, 43, 73, 0.85);
+  transition: 0.18s;
+}
+.back-link:hover { color: #fff; border-color: var(--purple); background: var(--surface-light); }
+.logo-mini { max-width: 150px; width: 40%; height: auto; display: block; }
+
+/* Herói */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px 28px;
+  text-align: center;
+  box-shadow: 0 8px 30px #00000033;
+  margin-bottom: 22px;
+}
+.hero-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ff9dd0;
+  background: rgba(240, 91, 168, 0.14);
+  border: 1px solid rgba(240, 91, 168, 0.45);
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 34px;
+  color: #fff;
+}
+.hero .lede {
+  margin: 0 auto 18px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.pluto-bubble {
+  max-width: 560px;
+  margin: 0 auto 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
+}
+.pluto-bubble strong { color: #ff9dd0; }
+
+/* Abas */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tab-btn {
+  flex: 1 1 180px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.18s;
+}
+.tab-btn:hover { color: #fff; border-color: var(--purple); }
+.tab-btn.active {
+  background: linear-gradient(100deg, var(--pink2), var(--lilac));
+  color: #fff;
+  border-color: transparent;
+}
+.tab-btn .done { color: #8ee0b7; }
+.tab-btn.active .done { color: #fff; }
+
+/* Painéis */
+.panel {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px 26px 30px;
+  box-shadow: 0 8px 30px #00000033;
+}
+.panel.active { display: block; }
+.panel h2 { color: var(--pink); font-size: 24px; margin: 0 0 6px; }
+.panel .panel-sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; line-height: 1.5; }
+.progress { color: var(--muted); font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+.question { font-size: 19px; font-weight: bold; line-height: 1.5; margin: 0 0 18px; color: #fff; }
+
+.opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-light);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: 0.18s;
+}
+.opt-btn:hover { border-color: var(--pink); background: var(--surface-hover); transform: translateY(-1px); }
+.opt-btn:disabled { cursor: default; transform: none; opacity: 0.55; }
+.opt-btn.picked { border-color: var(--pink); background: rgba(240, 91, 168, 0.22); opacity: 1; }
+
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.tag.romance { background: rgba(240, 91, 168, 0.2); color: #ff9dd0; border: 1px solid rgba(240, 91, 168, 0.5); }
+.tag.caos { background: rgba(168, 117, 245, 0.2); color: #d6baff; border: 1px solid rgba(168, 117, 245, 0.5); }
+
+.feedback {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.feedback strong { color: #ff9dd0; }
+
+.result-card {
+  text-align: center;
+  padding: 10px 0 4px;
+}
+.result-card .result-emoji { font-size: 44px; }
+.result-card h3 { font-size: 28px; margin: 10px 0; color: #fff; }
+.result-card p { font-size: 16px; line-height: 1.7; color: var(--muted); max-width: 560px; margin: 0 auto 14px; }
+.result-card p strong { color: var(--text); }
+.share-block { margin-top: 10px; }
+.share-panel { margin-top: 18px; }
+.share-preview { width: 100%; max-width: 420px; border-radius: 16px; border: 1px solid var(--border); display: block; margin: 0 auto; }
+.share-note { font-size: 15px !important; margin-top: 14px !important; margin-bottom: 10px !important; }
+.share-note strong { color: var(--pink); }
+.share-status { font-size: 14px !important; color: var(--muted); min-height: 20px; margin-top: 10px !important; margin-bottom: 0 !important; }
+.btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.btn-primary {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(100deg, var(--pink2), var(--lilac));
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px #f05ba855; }
+.btn-primary:disabled { opacity: 0.6; cursor: default; transform: none; box-shadow: none; }
+.btn-ghost {
+  padding: 13px 24px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-light);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--purple); }
+
+/* Roleta */
+.roulette-display {
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 26px 18px;
+  border-radius: 16px;
+  background: var(--surface-light);
+  border: 1px dashed rgba(240, 91, 168, 0.55);
+  margin-bottom: 18px;
+}
+.roulette-display .roulette-title { font-size: 30px; font-weight: bold; color: #fff; line-height: 1.3; }
+.roulette-display .roulette-title a { color: inherit; text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 3px; }
+.roulette-display .roulette-catalog-link { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: bold; color: var(--pink); text-decoration: none; border: 1px solid var(--pink); border-radius: 999px; padding: 8px 16px; }
+.roulette-display .roulette-ship { font-size: 15px; font-weight: bold; color: #ff9dd0; margin-top: 8px; }
+.roulette-display .roulette-mission { font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 520px; margin-top: 10px; }
+.roulette-display .roulette-prompt { font-size: 17px; color: var(--muted); }
+.roulette-label { font-size: 13px; font-weight: bold; letter-spacing: 1px; color: #ff9dd0; text-transform: uppercase; margin-bottom: 8px; }
+.roulette-actions { text-align: center; }
+
+footer { text-align: center; padding: 25px; color: var(--muted); font-size: 14px; }
+footer a { color: var(--pink); text-decoration: none; font-weight: bold; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  body { padding: 16px 12px; }
+  .hero { padding: 22px 18px; }
+  .hero h1 { font-size: 27px; }
+  .panel { padding: 20px 16px 24px; }
+  .question { font-size: 17px; }
+  .roulette-display .roulette-title { font-size: 24px; }
+  .result-card h3 { font-size: 24px; }
+.result-card h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 3px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="top-bar">
+  <a class="back-link" href="index.html">← Voltar pro catálogo</a>
+  <img class="logo-mini" src="./logo_transparente.png" alt="ThaiGList">
+</div>
+
+<section class="hero">
+  <span class="hero-label">BRINCADEIRA GL</span>
+  <h1>Opa, bora brincar?</h1>
+  <p class="lede">Três joguinhos GL pra você — descobrir seu ship do dia, responder uns “você prefere?” bem capciosos e girar a roleta da maratona. Sem prêmios, só deboche e coração acelerado.</p>
+  <div class="pluto-bubble" id="pluto-bubble"><strong>ThaiGList diz —</strong> Três joguinhos pra descobrir seu ship, testar seu coração e girar a roleta. Escolhe um jogo aí, vai.</div>
+  <button type="button" class="btn-primary" id="start-btn">Começar a brincadeira</button>
+</section>
+
+<nav class="tabs" aria-label="Jogos">
+  <button type="button" class="tab-btn active" id="tab-quiz" data-tab="quiz">Qual ship é você hoje? — 5 perguntinhas, zero vergonha</button>
+  <button type="button" class="tab-btn" id="tab-dilemmas" data-tab="dilemmas">Você prefere? — edição GL, escolhas difíceis</button>
+  <button type="button" class="tab-btn" id="tab-roulette" data-tab="roulette">Roleta da maratona — o destino escolhe por você</button>
+</nav>
+
+<!-- QUIZ -->
+<section class="panel active" id="panel-quiz">
+  <h2>Qual ship é você hoje?</h2>
+  <p class="panel-sub">Responde com o coração (ou com o caos, eu não julgo… julgo um pouquinho). No final eu revelo qual casal GL combina com seu humor de hoje.</p>
+  <div id="quiz-body"></div>
+</section>
+
+<!-- VOCÊ PREFERE? -->
+<section class="panel" id="panel-dilemmas">
+  <h2>Você prefere? — edição GL</h2>
+  <p class="panel-sub">Oito dilemas de fã de GL. Escolhe um lado e eu comento sua decisão — com carinho e uma pitada de deboche.</p>
+  <div id="dilemmas-body"></div>
+</section>
+
+<!-- ROLETA -->
+<section class="panel" id="panel-roulette">
+  <h2>Roleta da Maratona</h2>
+  <p class="panel-sub">Não sabe o que assistir (ou reassistir pela décima vez)? Gira e aceita o destino. Cada giro vem com uma missãozinha pra cumprir.</p>
+  <div class="roulette-display" id="roulette-display">
+    <span class="roulette-prompt">??? — gira aí pra descobrir</span>
+  </div>
+  <div class="roulette-actions">
+    <button type="button" class="btn-primary" id="spin-btn">Girar a roleta</button>
+  </div>
+</section>
+
+<footer>
+  THAIGLIST — Feito pra brincar com você — depois a gente volta pro trabalho. @thaiglist • <a href="https://thaiglist.pages.dev/">thaiglist.pages.dev</a>
+</footer>
+
+</div>
+<script src="posters-brincadeira.js"></script>
+<script>
+"use strict";
+
+/* ================= DADOS (conteúdo da Brincadeira GL) ================= */
+
+var SHIP_ORDER = ["NamtanFilm", "LenaMiu", "FreenBecky", "LMSY", "LingOrm", "MilkLove"];
+
+var SHIPS = {
+  NamtanFilm: {
+    name: "NamtanFilm",
+    desc: "Romance com química de outro planeta — literalmente, porque Pluto tá no meio. Você tá sonhadora e apaixonada pela ideia de amar.",
+    pluto: "A série Pluto aprovando o seu resultado. Coincidência? Acho que não."
+  },
+  LenaMiu: {
+    name: "LenaMiu",
+    desc: "Elegância, tensão e aquele olhar que diz tudo sem falar nada. Você hoje tá fina, misteriosa e perigosamente charmosa.",
+    pluto: "LenaMiu não te larga nem no quiz. LenaMiu supremacy confirmada."
+  },
+  FreenBecky: {
+    name: "FreenBecky",
+    desc: "Clássica, intensa e impossível de ignorar. Você é do tipo que marca época — e todo mundo lembra onde estava quando te conheceu.",
+    pluto: "A realeza do GL! GAP abriu as portas e você entrou de salto alto."
+  },
+  LMSY: {
+    name: "LMSY",
+    desc: "Lookmhee e Sonya: drama, desejo e reviravolta a cada episódio. Você hoje tá no modo novela das nove, e eu tô amando.",
+    pluto: "Modo Affair ativado. Só não vai arrumar um contrato de casamento por aí, hein."
+  },
+  LingOrm: {
+    name: "LingOrm",
+    desc: "Carisma, humor e uma química que faz a gente rir e suspirar na mesma cena. Você tá leve, engraçada e irresistível.",
+    pluto: "The Secret of Us energy! Você tá brilhando mais que as duas juntas."
+  },
+  MilkLove: {
+    name: "MilkLove",
+    desc: "Doçura, juventude e aquele friozinho na barriga de primeiro amor. Você tá fofa hoje — e sabe disso.",
+    pluto: "23.5 vibes! Cuidado pra não tropeçar de tanta fofura."
+  }
+};
+
+/* Série de cada ship (para a foto da imagem de compartilhar) */
+var SHIP_SERIES = { LenaMiu: 216, NamtanFilm: 4, FreenBecky: 98, LMSY: 109, LingOrm: 5, MilkLove: 3 };
+
+var QUIZ = [
+  {
+    q: "É sexta à noite. Qual é o seu plano perfeito?",
+    options: [
+      { t: "Maratona de GL com pipoca e cobertor, ninguém me tira daqui", ship: "NamtanFilm" },
+      { t: "Sair arrumada, misteriosa, deixando todo mundo curioso", ship: "LenaMiu" },
+      { t: "Rever minha série favorita pela décima vez, sem culpa", ship: "FreenBecky" },
+      { t: "Chorar com um drama bem sofrido, do jeitinho que eu gosto", ship: "LMSY" }
+    ]
+  },
+  {
+    q: "Numa história de amor, o que te prende de verdade?",
+    options: [
+      { t: "O slow burn: olhares, quase-beijos e tensão por 8 episódios", ship: "LenaMiu" },
+      { t: "A química fofa que faz rir e suspirar ao mesmo tempo", ship: "LingOrm" },
+      { t: "O primeiro amor, com friozinho na barriga e tudo", ship: "MilkLove" },
+      { t: "O amor proibido que desafia todo mundo", ship: "FreenBecky" }
+    ]
+  },
+  {
+    q: "Como suas amigas te descreveriam?",
+    options: [
+      { t: "“Ela é intensa, vive tudo no máximo”", ship: "LMSY" },
+      { t: "“Ela é engraçada sem nem tentar”", ship: "LingOrm" },
+      { t: "“Ela é sonhadora, vive com a cabeça nas estrelas”", ship: "NamtanFilm" },
+      { t: "“Ela é um docinho, impossível não amar”", ship: "MilkLove" }
+    ]
+  },
+  {
+    q: "Escolhe uma cena pra viver na vida real:",
+    options: [
+      { t: "Um encontro fofo no café, com risada e coração acelerado", ship: "MilkLove" },
+      { t: "Uma declaração dramática na chuva, bem novela", ship: "LMSY" },
+      { t: "Um olhar atravessando a sala que muda tudo", ship: "LenaMiu" },
+      { t: "Uma viagem a dois pra ver as estrelas", ship: "NamtanFilm" }
+    ]
+  },
+  {
+    q: "E no final da história, você quer…",
+    options: [
+      { t: "Final feliz clássico, com beijo e trilha emocionante", ship: "FreenBecky" },
+      { t: "Final leve e engraçado, todo mundo rindo junto", ship: "LingOrm" },
+      { t: "Final agridoce, que fica na cabeça por semanas", ship: "LMSY" },
+      { t: "Final elegante, com promessa de “isso é só o começo”", ship: "LenaMiu" }
+    ]
+  }
+];
+
+var DILEMMAS = [
+  {
+    q: "Você prefere…",
+    a: { t: "Slow burn de 12 episódios até o primeiro beijo", tag: "romance", tagLabel: "💘 Romance", comment: "Paciência de santa. Eu já teria gritado com a tela no episódio 3." },
+    b: { t: "Beijo logo no episódio 1 e o caos depois", tag: "caos", tagLabel: "😈 Caos", comment: "Direta e reta! Começou pegando fogo e você quer ver o incêndio." }
+  },
+  {
+    q: "Você prefere…",
+    a: { t: "A CEO fria que derrete só por ela", tag: "romance", tagLabel: "💘 Romance", comment: "O clássico que nunca falha. Coração de gelo, olhinho apaixonado." },
+    b: { t: "A melhor amiga que sempre esteve ali", tag: "romance", tagLabel: "💘 Romance", comment: "Friends to lovers: dói, demora, mas quando acontece… meu Deus." }
+  },
+  {
+    q: "Você prefere…",
+    a: { t: "Final feliz garantido, sem sofrimento", tag: "romance", tagLabel: "💘 Romance", comment: "Você quer paz, e eu respeito. Nem todo dia é dia de chorar no banho." },
+    b: { t: "Um drama bem sofrido, com choro e reviravolta", tag: "caos", tagLabel: "😈 Caos", comment: "Sofrimento com qualidade, né? Você e um lenço: melhores amigos." }
+  },
+  {
+    q: "Você prefere…",
+    a: { t: "Assistir um episódio por semana, sofrendo na espera", tag: "caos", tagLabel: "😈 Caos", comment: "Masochismo nível fã de GL em exibição. Eu sei bem como é." },
+    b: { t: "Esperar sair tudo e maratonar num fim de semana", tag: "romance", tagLabel: "💘 Romance", comment: "Estratégia de quem já sofreu demais com cliffhanger. Esperta." }
+  },
+  {
+    q: "Você prefere…",
+    a: { t: "Cena de ciúme bem feita, com olhar fulminante", tag: "caos", tagLabel: "😈 Caos", comment: "Ciúme em GL é esporte olímpico e você tá na primeira fila." },
+    b: { t: "Cena fofa de casalzinho fazendo nada juntos", tag: "romance", tagLabel: "💘 Romance", comment: "O amor nas coisinhas simples. Isso aqui me derrete também, confesso." }
+  },
+  {
+    q: "Você prefere…",
+    a: { t: "Ship novo que ninguém conhecia, pra surtar sozinha", tag: "caos", tagLabel: "😈 Caos", comment: "Caçadora de tesouros GL! Depois todo mundo finge que conhecia antes." },
+    b: { t: "Ship clássico que todo mundo ama junto", tag: "romance", tagLabel: "💘 Romance", comment: "Surtar em comunidade é melhor: o fandom inteiro chorando junto." }
+  },
+  {
+    q: "Você prefere…",
+    a: { t: "Contrato de casamento que vira amor de verdade", tag: "caos", tagLabel: "😈 Caos", comment: "Love on Hire mandou lembranças. Contrato nenhum sobrevive a essa química." },
+    b: { t: "Amor à primeira vista, sem enrolação", tag: "romance", tagLabel: "💘 Romance", comment: "Olhou, apaixonou, pronto. Simples assim — pena que GL adora complicar." }
+  },
+  {
+    q: "Pra fechar: você prefere…",
+    a: { t: "Rever Pluto e chorar tudo de novo", tag: "romance", tagLabel: "💘 Romance", comment: "Pluto: a série, o planeta e o coração. Escolha perfeita, sem debate." },
+    b: { t: "Descobrir uma série nova e se apaixonar do zero", tag: "caos", tagLabel: "😈 Caos", comment: "Traiçãozinha saudável. Eu deixo, mas só porque GL novo é GL novo." }
+  }
+];
+
+var VERDICTS = {
+  caos: {
+    title: "Rainha do Caos GL",
+    desc: "Você escolheu o caos {C} de 8 vezes. Ciúme, contrato, reviravolta: quanto mais bagunça, mais você ama. Eu admiro e temo você em igual medida."
+  },
+  romance: {
+    title: "Romântica Incurável",
+    desc: "Romance venceu por {R} a {C}. Você quer slow burn, fofura e final feliz — e quer todo mundo apaixonado junto. Coração mole, gosto impecável."
+  },
+  tie: {
+    title: "Equilíbrio Perfeito (e Perigoso)",
+    desc: "Empate técnico: metade romance, metade caos. Você é o tipo de fã que chora na cena fofa e vibra na cena de ciúme. O melhor dos dois mundos."
+  }
+};
+
+var ROULETTE = [
+  { id: 4, title: "Pluto", ship: "NamtanFilm", mission: "Rever o episódio que mais te fez chorar — e ver se chorou de novo (a gente já sabe a resposta)." },
+  { id: 171, title: "Love on Hire", ship: "GinJay", mission: "Assistir ao próximo episódio sem celular na mão. Quero ver você aguentar a tensão sem pausar." },
+  { id: 216, title: "PLS Love", ship: "LenaMiu", mission: "Vale rever a cena mais icônica das duas e suspirar sem vergonha." },
+  { id: 98, title: "GAP", ship: "FreenBecky", mission: "Clássico é clássico: um episódio pra lembrar por que tudo começou aqui." },
+  { id: 109, title: "Affair", ship: "LMSY", mission: "Drama com D maiúsculo. Prepara o lenço antes de dar o play, por favor." },
+  { id: 5, title: "The Secret of Us", ship: "LingOrm", mission: "Um episódio pra rir, suspirar e sair com o coração quentinho." },
+  { id: 3, title: "23.5", ship: "MilkLove", mission: "Fofura em dose máxima: assiste e tenta não sorrir igual boba. Desafio lançado." },
+  { id: 2, title: "Blank", ship: "FayeYoko", mission: "Intensidade pura. Um episódio e você já tá presa de novo, aposto." },
+  { id: 161, title: "Fulfill", ship: "OomBam", mission: "Missão de fã raiz: um episódio e depois anota sua cena favorita." },
+  { id: 128, title: "Only You", ship: "LingOrm", mission: "Ação, romance e química: escolhe um episódio e se entrega." },
+  { id: 180, title: "Buy My Boss", ship: "missão secreta", mission: "Um episódio com atenção total nas cenas de tensão — você sabe quais são." },
+  { id: 138, title: "Dangerous Queen", ship: "missão secreta", mission: "Ciúme e tensão do jeitinho que o fandom gosta. Um episódio, sem pular nada." }
+];
+
+/* ================= ESTADO ================= */
+
+var completed = { quiz: false, dilemmas: false, roulette: false };
+
+function markDone(key) {
+  completed[key] = true;
+  var tab = document.getElementById("tab-" + key);
+  if (tab && tab.textContent.indexOf("✓") === -1) {
+    tab.textContent = "✓ " + tab.textContent;
+  }
+}
+
+/* ================= COMPARTILHAR RESULTADO (imagem gerada na hora, nada é salvo) ================= */
+/* Tudo acontece no navegador de quem joga: a imagem é desenhada num canvas e baixada/compartilhada
+   na hora. Nenhum dado do jogo vai para o servidor ou para o banco — ao atualizar a página, zera. */
+
+function wrapCanvasText(ctx, text, maxWidth) {
+  var words = String(text).split(/\s+/);
+  var lines = [];
+  var line = "";
+  words.forEach(function (word) {
+    var test = line ? line + " " + word : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function canvasRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function loadImage(src) {
+  return new Promise(function (resolve) {
+    var img = new Image();
+    img.onload = function () { resolve(img); };
+    img.onerror = function () { resolve(null); };
+    img.src = src;
+  });
+}
+
+function generateResultImage(data) {
+  var imgPromise = data.image ? loadImage(data.image) : Promise.resolve(null);
+  return imgPromise.then(function (img) {
+    var W = 1080, H = 1350;
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#0a0a0c";
+    ctx.fillRect(0, 0, W, H);
+    var glow1 = ctx.createRadialGradient(200, 180, 10, 200, 180, 520);
+    glow1.addColorStop(0, "rgba(245, 93, 171, 0.28)");
+    glow1.addColorStop(1, "rgba(245, 93, 171, 0)");
+    ctx.fillStyle = glow1;
+    ctx.fillRect(0, 0, W, H);
+    var glow2 = ctx.createRadialGradient(900, 1150, 10, 900, 1150, 560);
+    glow2.addColorStop(0, "rgba(205, 102, 211, 0.22)");
+    glow2.addColorStop(1, "rgba(205, 102, 211, 0)");
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, W, H);
+    var i, sx, sy;
+    for (i = 0; i < 46; i++) {
+      sx = (i * 197) % W;
+      sy = (i * 311) % H;
+      ctx.fillStyle = "rgba(255, 255, 255, " + (0.12 + (i % 5) * 0.05) + ")";
+      ctx.beginPath();
+      ctx.arc(sx, sy, (i % 3) + 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    var y;
+    if (img) {
+      /* Com foto: poster inteiro, sem cortar rosto, com brilho atrás */
+      ctx.fillStyle = "#f55dab";
+      ctx.font = "bold 40px system-ui, sans-serif";
+      ctx.fillText("THAIGLIST", W / 2, 78);
+      var sealText = "BRINCADEIRA GL";
+      ctx.font = "bold 30px system-ui, sans-serif";
+      var sealW = ctx.measureText(sealText).width + 64;
+      var grad = ctx.createLinearGradient((W - sealW) / 2, 0, (W + sealW) / 2, 0);
+      grad.addColorStop(0, "#f55dab");
+      grad.addColorStop(1, "#cd66d3");
+      canvasRoundRect(ctx, (W - sealW) / 2, 112, sealW, 56, 28);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(sealText, W / 2, 141);
+      var pg = ctx.createRadialGradient(W / 2, 490, 10, W / 2, 490, 420);
+      pg.addColorStop(0, "rgba(245, 93, 171, 0.25)");
+      pg.addColorStop(1, "rgba(245, 93, 171, 0)");
+      ctx.fillStyle = pg;
+      ctx.fillRect(0, 190, W, 600);
+      var ph = 600;
+      var pw = Math.round(ph * img.width / img.height);
+      ctx.drawImage(img, (W - pw) / 2, 190, pw, ph);
+      ctx.fillStyle = "#ff9dd0";
+      ctx.font = "bold 32px system-ui, sans-serif";
+      y = 848;
+      wrapCanvasText(ctx, data.label, 880).forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += 44; });
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 62px system-ui, sans-serif";
+      y += 26;
+      wrapCanvasText(ctx, data.title, 880).slice(0, 2).forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += 74; });
+      ctx.fillStyle = "#e6dcf0";
+      ctx.font = "28px system-ui, sans-serif";
+      y += 24;
+      var descLines = [];
+      data.lines.forEach(function (para) { descLines = descLines.concat(wrapCanvasText(ctx, para, 860)); });
+      if (descLines.length > 3) { descLines = descLines.slice(0, 3); descLines[2] += "…"; }
+      descLines.forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += 40; });
+      ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.fillRect(140, H - 178, W - 280, 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 34px system-ui, sans-serif";
+      ctx.fillText("Compartilha e marca a gente!", W / 2, H - 128);
+      ctx.fillStyle = "#f55dab";
+      ctx.font = "bold 30px system-ui, sans-serif";
+      ctx.fillText("@thaiglist  •  thaiglist.pages.dev", W / 2, H - 82);
+    } else {
+      /* Sem foto (veredito, ou poster indisponível): só texto */
+      ctx.fillStyle = "#f55dab";
+      ctx.font = "bold 44px system-ui, sans-serif";
+      ctx.fillText("THAIGLIST", W / 2, 92);
+      var sealText2 = "BRINCADEIRA GL";
+      ctx.font = "bold 34px system-ui, sans-serif";
+      var sealW2 = ctx.measureText(sealText2).width + 72;
+      var grad2 = ctx.createLinearGradient((W - sealW2) / 2, 0, (W + sealW2) / 2, 0);
+      grad2.addColorStop(0, "#f55dab");
+      grad2.addColorStop(1, "#cd66d3");
+      canvasRoundRect(ctx, (W - sealW2) / 2, 138, sealW2, 64, 32);
+      ctx.fillStyle = grad2;
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(sealText2, W / 2, 171);
+      ctx.fillStyle = "#ff9dd0";
+      ctx.font = "bold 34px system-ui, sans-serif";
+      y = 268;
+      wrapCanvasText(ctx, data.label, 880).forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += 46; });
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 76px system-ui, sans-serif";
+      y += 30;
+      wrapCanvasText(ctx, data.title, 880).forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += 92; });
+      ctx.fillStyle = "#e6dcf0";
+      ctx.font = "32px system-ui, sans-serif";
+      y += 36;
+      data.lines.forEach(function (para) {
+        wrapCanvasText(ctx, para, 860).forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += 46; });
+        y += 14;
+      });
+      ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.fillRect(140, H - 218, W - 280, 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 36px system-ui, sans-serif";
+      ctx.fillText("Compartilha e marca a gente!", W / 2, H - 158);
+      ctx.fillStyle = "#f55dab";
+      ctx.font = "bold 34px system-ui, sans-serif";
+      ctx.fillText("@thaiglist  •  thaiglist.pages.dev", W / 2, H - 102);
+    }
+    return new Promise(function (resolve) {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          resolve({ dataUrl: canvas.toDataURL("image/png"), blob: blob });
+        }, "image/png");
+      } else {
+        resolve({ dataUrl: canvas.toDataURL("image/png"), blob: null });
+      }
+    });
+  });
+}
+
+function shareBlockHTML(game) {
+  return '<div class="share-block">' +
+    '<button type="button" class="btn-primary" id="share-' + game + '-btn">📤 Compartilhar meu resultado</button>' +
+    '<div class="share-panel" id="share-' + game + '-panel" hidden>' +
+      '<img class="share-preview" id="share-' + game + '-img" alt="Meu resultado na Brincadeira GL">' +
+      '<p class="share-note">Compartilha e marca a gente: <strong>@thaiglist</strong> 💖</p>' +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn-ghost" id="share-' + game + '-download">Baixar imagem</button>' +
+        '<button type="button" class="btn-primary" id="share-' + game + '-send">Compartilhar</button>' +
+      '</div>' +
+      '<p class="share-status" id="share-' + game + '-status"></p>' +
+    '</div>' +
+  '</div>';
+}
+
+function wireShare(game, data) {
+  var genBtn = document.getElementById("share-" + game + "-btn");
+  if (!genBtn) return;
+  genBtn.addEventListener("click", function () {
+    genBtn.disabled = true;
+    genBtn.textContent = "Gerando imagem…";
+    generateResultImage(data).then(function (out) {
+      var img = document.getElementById("share-" + game + "-img");
+      img.src = out.dataUrl;
+      document.getElementById("share-" + game + "-panel").hidden = false;
+      genBtn.textContent = "📤 Compartilhar meu resultado";
+      genBtn.disabled = false;
+      document.getElementById("share-" + game + "-download").addEventListener("click", function () {
+        var a = document.createElement("a");
+        a.download = "resultado-brincadeira-gl.png";
+        a.href = out.dataUrl;
+        a.click();
+        document.getElementById("share-" + game + "-status").textContent = "Imagem baixada! Agora é só postar e marcar @thaiglist 🌷";
+      });
+      document.getElementById("share-" + game + "-send").addEventListener("click", async function () {
+        var statusEl = document.getElementById("share-" + game + "-status");
+        var text = "Fiz a Brincadeira GL no ThaiGList! Faça a sua também: https://thaiglist.pages.dev/brincadeira.html 🌷";
+        try {
+          if (navigator.share && out.blob && typeof File !== "undefined") {
+            var file = new File([out.blob], "resultado-brincadeira-gl.png", { type: "image/png" });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: "Meu resultado — Brincadeira GL", text: text, files: [file] });
+              statusEl.textContent = "Resultado compartilhado! 🌷";
+              return;
+            }
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          statusEl.textContent = "Texto copiado! Baixe a imagem para anexar onde quiser 🌷";
+        } catch (e) {
+          statusEl.textContent = "Baixe a imagem pelo botão ao lado e marque @thaiglist 🌷";
+        }
+      });
+    });
+  });
+}
+
+/* ================= ABAS ================= */
+
+var tabBtns = document.querySelectorAll(".tab-btn");
+var panels = {
+  quiz: document.getElementById("panel-quiz"),
+  dilemmas: document.getElementById("panel-dilemmas"),
+  roulette: document.getElementById("panel-roulette")
+};
+
+function switchTab(key) {
+  tabBtns.forEach(function (btn) {
+    btn.classList.toggle("active", btn.dataset.tab === key);
+  });
+  Object.keys(panels).forEach(function (k) {
+    panels[k].classList.toggle("active", k === key);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+tabBtns.forEach(function (btn) {
+  btn.addEventListener("click", function () { switchTab(btn.dataset.tab); });
+});
+
+var startBtn = document.getElementById("start-btn");
+if (startBtn) {
+  startBtn.addEventListener("click", function () {
+    document.getElementById("pluto-bubble").innerHTML = "<strong>ThaiGList diz —</strong> Isso! Começa pelo quiz, quero ver se hoje você tá LenaMiu ou puro caos.";
+    document.querySelector(".tabs").scrollIntoView({ behavior: "smooth" });
+  });
+}
+
+/* ================= QUIZ ================= */
+
+var quizBody = document.getElementById("quiz-body");
+var quizIndex = 0;
+var quizScores = {};
+
+function resetQuiz() {
+  quizIndex = 0;
+  quizScores = {};
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  var item = QUIZ[quizIndex];
+  var html = '<p class="progress">Pergunta ' + (quizIndex + 1) + ' de ' + QUIZ.length + '</p>';
+  html += '<p class="question">' + escapeHtml(item.q) + '</p>';
+  item.options.forEach(function (opt, i) {
+    html += '<button type="button" class="opt-btn" data-i="' + i + '">' + escapeHtml(opt.t) + '</button>';
+  });
+  quizBody.innerHTML = html;
+  var btns = quizBody.querySelectorAll(".opt-btn");
+  btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var opt = item.options[Number(btn.dataset.i)];
+      quizScores[opt.ship] = (quizScores[opt.ship] || 0) + 1;
+      btns.forEach(function (b) { b.disabled = true; });
+      btn.classList.add("picked");
+      setTimeout(function () {
+        quizIndex++;
+        if (quizIndex < QUIZ.length) {
+          renderQuizQuestion();
+        } else {
+          showQuizResult();
+        }
+      }, 350);
+    });
+  });
+}
+
+function showQuizResult() {
+  var winner = SHIP_ORDER[0];
+  SHIP_ORDER.forEach(function (ship) {
+    if ((quizScores[ship] || 0) > (quizScores[winner] || 0)) {
+      winner = ship;
+    }
+  });
+  var ship = SHIPS[winner];
+  markDone("quiz");
+  quizBody.innerHTML =
+    '<div class="result-card">' +
+      '<div class="result-emoji">💖</div>' +
+      '<h3>Hoje você está ' + escapeHtml(ship.name) + '</h3>' +
+      '<p>' + escapeHtml(ship.desc) + '</p>' +
+      '<div class="feedback"><strong>ThaiGList diz:</strong> ' + escapeHtml(ship.pluto) + '</div>' +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn-ghost" id="quiz-again">Jogar de novo</button>' +
+        '<button type="button" class="btn-primary" id="quiz-next">Ir pro \'Você prefere?\'</button>' +
+      '</div>' +
+      shareBlockHTML("quiz") +
+    '</div>';
+  document.getElementById("quiz-again").addEventListener("click", resetQuiz);
+  document.getElementById("quiz-next").addEventListener("click", function () { switchTab("dilemmas"); });
+  wireShare("quiz", {
+    label: "QUAL SHIP É VOCÊ HOJE?",
+    title: ship.name,
+    lines: [ship.desc],
+    image: (typeof POSTERS !== "undefined" && POSTERS[SHIP_SERIES[winner]]) || null
+  });
+}
+
+/* ================= VOCÊ PREFERE? ================= */
+
+var dilemmasBody = document.getElementById("dilemmas-body");
+var dilemmaIndex = 0;
+var romanceCount = 0;
+var caosCount = 0;
+
+function resetDilemmas() {
+  dilemmaIndex = 0;
+  romanceCount = 0;
+  caosCount = 0;
+  renderDilemma();
+}
+
+function renderDilemma() {
+  var item = DILEMMAS[dilemmaIndex];
+  var html = '<p class="progress">Dilema ' + (dilemmaIndex + 1) + ' de ' + DILEMMAS.length + '</p>';
+  html += '<p class="question">' + escapeHtml(item.q) + '</p>';
+  html += '<button type="button" class="opt-btn" data-side="a">' + escapeHtml(item.a.t) + '</button>';
+  html += '<button type="button" class="opt-btn" data-side="b">' + escapeHtml(item.b.t) + '</button>';
+  html += '<div id="dilemma-feedback"></div>';
+  dilemmasBody.innerHTML = html;
+  var btns = dilemmasBody.querySelectorAll(".opt-btn");
+  btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var choice = item[btn.dataset.side];
+      if (choice.tag === "romance") { romanceCount++; } else { caosCount++; }
+      btns.forEach(function (b) { b.disabled = true; });
+      btn.classList.add("picked");
+      var last = dilemmaIndex === DILEMMAS.length - 1;
+      document.getElementById("dilemma-feedback").innerHTML =
+        '<div class="feedback">' +
+          '<span class="tag ' + choice.tag + '">' + escapeHtml(choice.tagLabel) + '</span><br>' +
+          '<strong>ThaiGList diz:</strong> ' + escapeHtml(choice.comment) +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn-primary" id="dilemma-next">' + (last ? "Ver meu veredito" : "Próximo dilema") + '</button>' +
+        '</div>';
+      document.getElementById("dilemma-next").addEventListener("click", function () {
+        dilemmaIndex++;
+        if (dilemmaIndex < DILEMMAS.length) {
+          renderDilemma();
+        } else {
+          showDilemmaVerdict();
+        }
+      });
+    });
+  });
+}
+
+function showDilemmaVerdict() {
+  var verdict;
+  if (caosCount > romanceCount) {
+    verdict = VERDICTS.caos;
+  } else if (romanceCount > caosCount) {
+    verdict = VERDICTS.romance;
+  } else {
+    verdict = VERDICTS.tie;
+  }
+  markDone("dilemmas");
+  dilemmasBody.innerHTML =
+    '<div class="result-card">' +
+      '<div class="result-emoji">🎭</div>' +
+      '<h3>' + escapeHtml(verdict.title) + '</h3>' +
+      '<p>' + escapeHtml(verdict.desc.replace(/\{C\}/g, caosCount).replace(/\{R\}/g, romanceCount)) + '</p>' +
+      '<p><strong>Romance:</strong> ' + romanceCount + ' &nbsp;•&nbsp; <strong>Caos:</strong> ' + caosCount + '</p>' +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn-ghost" id="dilemmas-again">Responder de novo</button>' +
+        '<button type="button" class="btn-primary" id="dilemmas-next">Girar a roleta da maratona</button>' +
+      '</div>' +
+      shareBlockHTML("dilemmas") +
+    '</div>';
+  document.getElementById("dilemmas-again").addEventListener("click", resetDilemmas);
+  document.getElementById("dilemmas-next").addEventListener("click", function () { switchTab("roulette"); });
+  wireShare("dilemmas", {
+    label: "VOCÊ PREFERE? — SEU VEREDITO",
+    title: verdict.title,
+    lines: [verdict.desc.replace(/\{C\}/g, caosCount).replace(/\{R\}/g, romanceCount), "Romance: " + romanceCount + "  •  Caos: " + caosCount]
+  });
+}
+
+/* ================= ROLETA ================= */
+
+var rouletteDisplay = document.getElementById("roulette-display");
+var spinBtn = document.getElementById("spin-btn");
+var lastSpin = -1;
+var spinning = false;
+
+function spinRoulette() {
+  if (spinning) return;
+  spinning = true;
+  spinBtn.disabled = true;
+  spinBtn.textContent = "Girando…";
+  var target = lastSpin;
+  while (target === lastSpin) {
+    target = Math.floor(Math.random() * ROULETTE.length);
+  }
+  var ticks = 0;
+  var maxTicks = 22;
+  var interval = setInterval(function () {
+    var idx = Math.floor(Math.random() * ROULETTE.length);
+    rouletteDisplay.innerHTML =
+      '<span class="roulette-title">' + escapeHtml(ROULETTE[idx].title) + '</span>';
+    ticks++;
+    if (ticks >= maxTicks) {
+      clearInterval(interval);
+      lastSpin = target;
+      var pick = ROULETTE[target];
+      markDone("roulette");
+      rouletteDisplay.innerHTML =
+        '<span class="roulette-label">Sua maratona sorteada é:</span>' +
+        '<span class="roulette-title"><a href="drama.html?id=' + pick.id + '">' + escapeHtml(pick.title) + '</a></span>' +
+        '<span class="roulette-ship">' + escapeHtml(pick.ship) + '</span>' +
+        '<span class="roulette-mission">' + escapeHtml(pick.mission) + '</span>' +
+        '<a class="roulette-catalog-link" href="drama.html?id=' + pick.id + '">Ver no catálogo →</a>' +
+        shareBlockHTML("roulette");
+      spinBtn.disabled = false;
+      spinBtn.textContent = "Girar de novo";
+      spinning = false;
+      wireShare("roulette", {
+        label: "ROLETA DA MARATONA",
+        title: pick.title,
+        lines: [pick.mission, "Ship: " + pick.ship],
+        image: (typeof POSTERS !== "undefined" && POSTERS[pick.id]) || null
+      });
+      spinBtn.textContent = "Girar de novo";
+      spinning = false;
+    }
+  }, 85);
+}
+
+spinBtn.addEventListener("click", spinRoulette);
+
+/* ================= UTILS + INIT ================= */
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+renderQuizQuestion();
+renderDilemma();
+</script>
+</body>
+</html>

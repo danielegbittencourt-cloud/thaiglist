@@ -904,6 +904,210 @@ iframe{border:none}
   h2{font-size:23px}
 }
 </style>
+
+<style id="drama-minha-lista-recolhida">
+/* ===== MINHA LISTA RECOLHIDA (16/12/2026) =====
+   Regra da Nelly: fechado, só abre quando clicar, o mais limpo possível.
+   Fechado = só um botãozinho discreto, sem caixa. Aberto = menu
+   discreto e compacto pra adicionar, também sem caixa gigante. */
+.my-list-controls{margin-top:14px;padding:0;background:transparent;box-shadow:none}
+.my-list-toggle{display:inline-flex;align-items:center;gap:4px;max-width:100%;
+  padding:6px 8px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(240,91,168,.45);
+  background:linear-gradient(135deg,rgba(240,91,168,.16),rgba(168,117,245,.16));
+  color:#ffd7ec;font-size:11px;font-weight:600;letter-spacing:-.01em;
+  line-height:1.3;text-align:left;white-space:nowrap}
+.my-list-toggle:hover{background:linear-gradient(135deg,rgba(240,91,168,.26),rgba(168,117,245,.26))}
+.my-list-toggle .my-list-chevron{font-size:10px;opacity:.85;flex:none}
+.my-list-panel{margin-top:8px}
+.my-list-panel[hidden]{display:none!important}
+.my-list-panel .list-status-options{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:0 0 7px}
+.my-list-panel .list-status-options button{padding:6px 12px;font-size:12px;border-radius:999px;
+  border:1px solid transparent;background:rgba(62,49,86,.45);color:#f7efff;cursor:pointer;white-space:nowrap}
+.my-list-panel .list-status-options button.active{background:linear-gradient(135deg,#f05ba8,#a875f5);color:#fff}
+.my-list-panel .save-list-button{width:auto;padding:7px 13px;font-size:12px;margin-top:0;
+  border-radius:999px;white-space:nowrap}
+.my-list-panel p{margin:0 0 8px;font-size:13px}
+.my-list-panel .list-message{margin:8px 0 0}
+.my-list-panel .list-message:empty{display:none}
+</style>
+
+<style id="drama-estilo-netflix">
+/* ===== PÁGINA DO DRAMA — hero estilo Netflix, identidade ThaiGList (16/12/2026) =====
+   Inspiração de layout da referência da Nelly (TV): imagem grande à direita
+   dissolvendo em degradê pro fundo, título/metadados/sinopse à esquerda,
+   fileirinha de ícones e botões discretos em lista. Sem caixas.
+   Cores/fonte continuam cinema rosa — nada de vermelho/logo Netflix. */
+main{padding:4px 0 24px}
+.details{grid-template-columns:minmax(0,1.08fr) 47%;gap:0 6px;padding:8px 16px 0}
+.poster-fade-wrap{min-height:430px;margin-right:-16px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,#000 68%,transparent 98%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,#000 68%,transparent 98%)}
+.poster{object-position:center 18%}
+.information{padding-top:10px}
+.information h2{font-size:clamp(27px,7.6vw,38px);line-height:1.08;color:#f55dab;margin-bottom:4px}
+.original-title{color:#b8a9c9;font-size:13px;margin:0 0 8px}
+.detail-ship-row{margin:6px 0 10px}
+.detail-ship-label{display:none}
+.ship-chip-btn{background:transparent;border:1px solid rgba(245,93,171,.5);color:#ffb3d9;
+  padding:4px 10px;font-size:11.5px}
+.hero-meta{font-size:12px;color:#cbb8dd;line-height:1.55;margin:0 0 8px}
+.hero-icons{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#a794c4;margin:0 0 12px}
+.hero-icons span{white-space:nowrap}
+.hero-synopsis{font-size:12.5px;line-height:1.55;color:#e9def5;margin:0 0 16px;
+  display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+/* Minha Lista no espírito Netflix: botão principal claro, opções em lista */
+.my-list-controls{margin-top:0}
+.my-list-toggle{background:#ffe3f1;border:none;color:#33122e;border-radius:7px;
+  padding:9px 10px;font-size:11.5px;font-weight:800;letter-spacing:-.02em;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.my-list-toggle:hover{background:#fff0f7}
+.my-list-panel{margin-top:10px}
+.my-list-panel .list-status-options{gap:2px;margin:0 0 2px}
+.my-list-panel .list-status-options button{background:transparent;border:none;border-radius:6px;
+  padding:7px 8px;font-size:13px;color:#f2e9fa;text-align:left}
+.my-list-panel .list-status-options button.active{background:rgba(245,93,171,.14);
+  color:#ff9ecd;font-weight:800}
+.my-list-panel .save-list-button{background:transparent;border:none;box-shadow:none;
+  padding:7px 8px;font-size:13px;font-weight:800;color:#ff9ecd;text-align:left}
+.my-list-panel .save-list-button:hover{filter:none;color:#ffd7ec}
+/* abaixo do hero: limpo, sem caixas pesadas */
+.poster-cast{margin-top:20px}
+.poster-cast-label{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:#a794c4}
+.synopsis{padding:0 16px}
+.reviews-section{margin:26px 16px 0;background:transparent;background-image:none;box-shadow:none;padding:0}
+.reviews-section::before{display:none}
+.spoiler-disclaimer{background:rgba(245,93,171,.07)}
+.comment-form-box,.login-prompt-box{background:rgba(62,49,86,.28)}
+@media(min-width:700px){
+  .details{grid-template-columns:minmax(0,1fr) 400px;padding:14px 30px 0}
+  .poster-fade-wrap{min-height:520px;margin-right:-30px}
+  .information h2{font-size:44px}
+  .hero-meta{font-size:13px}
+  .hero-synopsis{font-size:14.5px;max-width:560px;-webkit-line-clamp:6}
+  .synopsis{padding:0 30px}
+  .reviews-section{margin:30px 30px 0}
+}
+@media(max-width:600px){
+  main{padding:4px 0 24px}
+  .information{width:auto}
+}
+</style>
+
+<style id="drama-hero-responsivo-v2">
+/* ===== HERO RESPONSIVO v2 (16/12/2026) =====
+   Dúvida da Nelly: pôster grande/apertado/cortando no celular, mas
+   bonito no computador. Sugestão: pôster menor e mais baixo no celular
+   (proporção mais perto da foto 3:4, rostos inteiros, texto respirando)
+   e hero amplo/cinematográfico no computador, como na referência da TV. */
+@media(max-width:600px){
+  .details{grid-template-columns:minmax(0,1fr) 40%;gap:0 10px;padding:8px 16px 0}
+  .poster-fade-wrap{height:272px;min-height:0;align-self:start;margin-right:-16px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(180deg,#000 76%,transparent 99%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(180deg,#000 76%,transparent 99%)}
+  .poster{object-position:center 14%}
+  .information{padding-top:6px}
+  .information h2{font-size:clamp(25px,7vw,30px)}
+  .hero-synopsis{-webkit-line-clamp:7}
+}
+@media(min-width:1024px){
+  .details{grid-template-columns:minmax(0,1fr) 46%;gap:0 18px;padding:16px 30px 0}
+  .poster-fade-wrap{height:560px;min-height:560px;margin-right:-30px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,#000 74%,transparent 99%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,#000 74%,transparent 99%)}
+  .poster{object-position:center 16%}
+  .information{padding-top:30px}
+  .information h2{font-size:52px}
+  .original-title{font-size:15px}
+  .hero-meta{font-size:13.5px}
+  .hero-icons{font-size:13px}
+  .hero-synopsis{font-size:15.5px;max-width:520px;-webkit-line-clamp:6}
+}
+</style>
+
+<style id="drama-avaliacoes-recolhidas-v3">
+/* ===== AVALIAÇÕES E COMENTÁRIOS RECOLHIDOS (16/12/2026) =====
+   Pedido da Nelly depois de aprovar a v2: melhorar a aparência da seção
+   que fica abaixo de tudo e hoje aparece vazia. Regra de ouro dela:
+   fechado, só abre quando clicar, economizar espaço, o mais limpo
+   possível. Fechado = resumo discreto (★ média • avaliações •
+   comentários). Aberto = formulário leve + comentários em lista, sem
+   bloco roxo pesado nem caixa gigante. Estado vazio convidativo.
+   Lógica Supabase intacta — só apresentação e resumo. */
+.reviews-section{position:relative;margin:30px 16px 0;padding:0;background:transparent;
+  background-image:none;box-shadow:none;border:none;border-radius:0}
+.reviews-section::before{display:block;content:"";position:static;inset:auto;z-index:auto;
+  height:1px;margin-bottom:4px;border-radius:0;
+  -webkit-mask-image:none;mask-image:none;
+  background:linear-gradient(90deg,transparent,rgba(245,93,171,.45),rgba(205,102,211,.35),transparent)}
+.reviews-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  width:100%;margin:0;padding:14px 2px;background:transparent;border:none;cursor:pointer;
+  color:#fff;text-align:left;font-family:inherit}
+.reviews-toggle-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.reviews-toggle-title{font-size:17px;font-weight:800;line-height:1.25;color:#fff}
+.reviews-summary{font-size:12.5px;line-height:1.45;color:#c9b4de}
+.reviews-chevron{flex:none;display:flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:50%;border:1px solid rgba(245,93,171,.45);
+  color:#ff9ecd;font-size:14px;line-height:1;transition:transform .18s,background .18s}
+.reviews-toggle:hover .reviews-chevron{background:rgba(245,93,171,.14)}
+.reviews-toggle[aria-expanded="true"] .reviews-chevron{transform:rotate(180deg)}
+.reviews-toggle:focus-visible,.star-btn:focus-visible,.submit-comment-btn:focus-visible,
+.reveal-spoiler-btn:focus-visible,.delete-comment-btn:focus-visible{
+  outline:2px solid #f55dab;outline-offset:2px}
+.reviews-panel{padding:2px 0 6px}
+.reviews-panel[hidden]{display:none!important}
+.spoiler-disclaimer{gap:8px;padding:10px 12px;margin:6px 0 16px;border:none;border-radius:10px;
+  background:rgba(245,93,171,.07);color:#dccbe9;font-size:12px;line-height:1.5}
+.comment-form-box{padding:14px;margin:0 0 8px;border:none;border-radius:14px;
+  background:rgba(62,49,86,.20)}
+.comment-form-label{font-size:11px;font-weight:800;letter-spacing:.11em;
+  text-transform:uppercase;color:#a794c4}
+.star-picker{gap:2px;margin:6px 0 10px}
+.star-btn{width:36px;height:36px;padding:0;font-size:24px;color:#66537d}
+.comment-textarea{box-sizing:border-box;min-height:84px;padding:12px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.09);background:rgba(10,7,16,.38);
+  color:#f7efff;font-size:14.5px;line-height:1.5}
+.comment-textarea::placeholder{color:#8f7ba8}
+.comment-textarea:focus{border-color:rgba(245,93,171,.65)}
+.comment-form-footer{flex-direction:column;align-items:stretch;gap:12px;margin-top:12px}
+.spoiler-check-label{font-size:13px;color:#dccbe9}
+.submit-comment-btn{width:100%;padding:12px 18px;border-radius:999px;font-size:14px;
+  background:linear-gradient(100deg,#f55dab,#cd66d3)}
+.login-prompt-box{padding:18px 14px;margin:0 0 8px;border:1px dashed rgba(245,93,171,.35);
+  border-radius:14px;background:rgba(62,49,86,.14);color:#c9b4de;font-size:14px}
+.login-prompt-box a{display:inline-block;margin-top:12px;padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(245,93,171,.55);color:#ffb3d9;font-size:13.5px}
+.comments-list{gap:0}
+.comment-card{padding:16px 2px;border:none;border-radius:0;
+  background:transparent!important;box-shadow:none!important;
+  border-top:1px solid rgba(255,255,255,.07)}
+.comment-card:first-child{border-top:none}
+.comment-top{align-items:flex-start;margin-bottom:8px}
+.comment-avatar{width:36px;height:36px;font-size:15px;border:1.5px solid rgba(245,93,171,.55)}
+.comment-author-name{font-size:14px}
+.comment-date{font-size:11.5px;color:#9d87b8}
+.comment-rating{flex:none;padding-top:2px;color:#f5bd54;font-size:13px;letter-spacing:1px}
+.comment-body{font-size:14.5px;line-height:1.6;color:#efe6f7}
+.spoiler-shield{padding:11px 12px;border-radius:10px;border:1px dashed rgba(245,93,171,.4);
+  background:rgba(245,93,171,.06)}
+.spoiler-shield span{font-size:12.5px;color:#ff9ecd}
+.reveal-spoiler-btn{padding:7px 12px;border-radius:999px;border:1px solid rgba(245,93,171,.45);
+  background:transparent;color:#ffd7ec}
+.delete-comment-btn{margin-top:10px;padding:5px 0;background:transparent;color:#b98aa6;font-size:12px}
+.reviews-empty{padding:28px 18px;margin-top:10px;text-align:center;border-radius:16px;
+  border:1px dashed rgba(245,93,171,.32);
+  background:radial-gradient(120% 140% at 50% 0%,rgba(245,93,171,.13),rgba(62,49,86,.12) 62%,transparent)}
+.reviews-empty-icon{font-size:28px;line-height:1;margin-bottom:10px}
+.reviews-empty-title{margin:0 0 6px;font-size:16px;font-weight:800;color:#fff}
+.reviews-empty-text{margin:0;font-size:13.5px;line-height:1.55;color:#c9b4de}
+.reviews-loading,.reviews-unavailable{margin:0;padding:16px 2px;font-size:13.5px;color:#b8a9c9}
+@media(min-width:700px){
+  .reviews-section{margin:34px 30px 0}
+  .reviews-toggle-title{font-size:19px}
+  .reviews-summary{font-size:13px}
+  .comment-form-footer{flex-direction:row;align-items:center}
+  .submit-comment-btn{width:auto}
+}
+</style>
 </head>
 
 <body>
@@ -951,10 +1155,16 @@ iframe{border:none}
   </div>
 
   <section class="reviews-section" id="reviews-section">
-    <div class="reviews-header">
-      <h2>Avaliações e comentários 💬</h2>
-      <span class="average-badge" id="drama-average-rating">★ Sem avaliações ainda</span>
-    </div>
+    <button class="reviews-toggle" id="reviews-toggle" type="button"
+      aria-expanded="false" aria-controls="reviews-panel">
+      <span class="reviews-toggle-main">
+        <span class="reviews-toggle-title">Avaliações e comentários</span>
+        <span class="reviews-summary" id="drama-average-rating">★ Sem avaliações ainda • Seja a primeira a avaliar 💜</span>
+      </span>
+      <span class="reviews-chevron" aria-hidden="true">▾</span>
+    </button>
+
+    <div class="reviews-panel" id="reviews-panel" hidden>
 
     <div class="spoiler-disclaimer" role="note">
       <span>⚠️</span>
@@ -969,7 +1179,7 @@ iframe{border:none}
     </div>
 
     <form id="comment-form" class="comment-form-box" hidden>
-      <div style="font-size: 14px; font-weight: bold; color: #b8a9c9;">Sua nota para este drama:</div>
+      <div class="comment-form-label">Sua nota para este drama</div>
       <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Avaliação de 1 a 5 estrelas">
         <button type="button" class="star-btn" data-value="1" title="1 estrela">★</button>
         <button type="button" class="star-btn" data-value="2" title="2 estrelas">★</button>
@@ -998,7 +1208,8 @@ iframe{border:none}
       </div>
     </form>
 
-    <div id="comments-list" class="comments-list">Carregando comentários...</div>
+    <div id="comments-list" class="comments-list"><p class="reviews-loading">Carregando comentários...</p></div>
+    </div>
   </section>
 </main>
 
@@ -1060,6 +1271,37 @@ const loginPrompt = document.getElementById("comment-login-prompt");
 const starPickerButtons = document.querySelectorAll("#star-picker .star-btn");
 const commentsListEl = document.getElementById("comments-list");
 const averageRatingEl = document.getElementById("drama-average-rating");
+
+const reviewsToggle = document.getElementById("reviews-toggle");
+const reviewsPanel = document.getElementById("reviews-panel");
+if (reviewsToggle && reviewsPanel) {
+  reviewsToggle.addEventListener("click", () => {
+    const willOpen = reviewsPanel.hidden;
+    reviewsPanel.hidden = !willOpen;
+    reviewsToggle.setAttribute("aria-expanded", String(willOpen));
+  });
+}
+
+function setReviewsSummary(average, ratingsCount, commentsCount) {
+  if (!averageRatingEl) return;
+  const ratings = Number(ratingsCount || 0);
+  const comments = Number(commentsCount || 0);
+  const parts = [];
+  if (ratings > 0 && Number(average || 0) > 0) {
+    parts.push(`★ ${Number(average).toFixed(1)}`);
+    parts.push(`${ratings} ${ratings === 1 ? "avaliação" : "avaliações"}`);
+  } else if (comments > 0) {
+    parts.push("☆ Sem nota ainda");
+  } else {
+    parts.push("★ Sem avaliações ainda");
+  }
+  if (comments > 0) {
+    parts.push(`${comments} ${comments === 1 ? "comentário" : "comentários"}`);
+  } else if (ratings === 0) {
+    parts.push("Seja a primeira a avaliar 💜");
+  }
+  averageRatingEl.textContent = parts.join(" • ");
+}
 
 function addText(parent, tag, className, value) {
   const element = document.createElement(tag);
@@ -1129,9 +1371,7 @@ async function loadDrama() {
     if (typeof data.average_rating !== "undefined" && typeof data.ratings_count !== "undefined") {
       const avg = Number(data.average_rating || 0);
       const count = Number(data.ratings_count || 0);
-      averageRatingEl.textContent = count > 0
-        ? `★ ${avg.toFixed(1)} (${count} ${count === 1 ? "avaliação" : "avaliações"})`
-        : "★ Sem avaliações ainda";
+      setReviewsSummary(avg, count, 0);
     }
 
     const headerPoster = document.getElementById("header-poster");
@@ -1187,25 +1427,90 @@ async function loadDrama() {
     const shipRow = buildShipRow(data.ship);
     if (shipRow) info.appendChild(shipRow);
 
-    if (data.year) addText(info, "p", "", "Ano: " + data.year);
-    if (data.country) addText(info, "p", "", "País: " + data.country);
-    if (data.episodes) addText(info, "p", "", "Episódios: " + data.episodes);
-    if (data.genre) addText(info, "p", "", "Gênero: " + data.genre);
+    // Hero estilo Netflix: metadados pequenos numa linha só
+    // (ano • país • episódios • gênero), fileirinha de ícones e
+    // sinopse curta à esquerda, tudo limpo e sem caixas.
+    const metaParts = [];
+    if (data.year) metaParts.push(String(data.year));
+    if (data.country) metaParts.push(String(data.country));
+    if (data.episodes) metaParts.push(data.episodes + (Number(data.episodes) === 1 ? " episódio" : " episódios"));
+    if (data.genre) metaParts.push(String(data.genre));
+    if (metaParts.length) addText(info, "p", "hero-meta", metaParts.join("  •  "));
+
+    const heroIcons = [];
+    const ratingCount = Number(data.ratings_count || 0);
+    if (ratingCount > 0 && Number(data.average_rating || 0) > 0) {
+      heroIcons.push("★ " + Number(data.average_rating).toFixed(1));
+    }
+    if (data.platform && String(data.platform).trim()) heroIcons.push("📺 " + String(data.platform).trim());
+    if (data.is_vertical === true) heroIcons.push("📱 Vertical");
+    if (data.status && String(data.status).trim()) heroIcons.push("◷ " + String(data.status).trim());
+    if (heroIcons.length) {
+      const iconsRow = document.createElement("p");
+      iconsRow.className = "hero-icons";
+      heroIcons.slice(0, 3).forEach((item) => addText(iconsRow, "span", "", item));
+      info.appendChild(iconsRow);
+    }
+
+    if (data.synopsis) addText(info, "p", "hero-synopsis", data.synopsis);
 
     const listSection = document.createElement("section");
     listSection.className = "my-list-controls";
-    addText(listSection, "h3", "", "Minha Lista 🌷");
+
+    // Minha Lista recolhida: fechada é só um botãozinho discreto
+    // (com o status atual, se já estiver na lista); o menuzão com as
+    // opções só abre ao clicar — e fecha clicando de novo.
+    const statusLabels = {
+      want_to_watch: "Quero assistir",
+      watching: "Assistindo",
+      completed: "Concluído"
+    };
+    let savedStatus = null;
+
+    const listToggle = document.createElement("button");
+    listToggle.type = "button";
+    listToggle.className = "my-list-toggle";
+    listToggle.setAttribute("aria-expanded", "false");
+    listToggle.setAttribute("aria-controls", "my-list-panel");
+
+    const listPanel = document.createElement("div");
+    listPanel.className = "my-list-panel";
+    listPanel.id = "my-list-panel";
+    listPanel.hidden = true;
+
+    function paintListToggle() {
+      const open = !listPanel.hidden;
+      const statusText = savedStatus ? " • " + statusLabels[savedStatus] : "";
+      listToggle.textContent = "";
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = (savedStatus ? "✓" : "＋") + " Minha Lista" + statusText;
+      const chevronSpan = document.createElement("span");
+      chevronSpan.className = "my-list-chevron";
+      chevronSpan.setAttribute("aria-hidden", "true");
+      chevronSpan.textContent = open ? "▴" : "▾";
+      listToggle.append(labelSpan, chevronSpan);
+      listToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    listToggle.addEventListener("click", () => {
+      listPanel.hidden = !listPanel.hidden;
+      listSection.classList.toggle("is-open", !listPanel.hidden);
+      paintListToggle();
+    });
+
+    paintListToggle();
+    listSection.append(listToggle, listPanel);
 
     const { data: sessionData } = await db.auth.getSession();
     const session = sessionData?.session || null;
     loggedUser = session?.user || null;
 
     if (!session) {
-      addText(listSection, "p", "", "Entre na sua conta para adicionar este drama à sua lista.");
+      addText(listPanel, "p", "", "Entre na sua conta para adicionar este drama à sua lista.");
       const loginLink = document.createElement("a");
       loginLink.href = "conta.html";
       loginLink.textContent = "Entrar / Cadastrar";
-      listSection.appendChild(loginLink);
+      listPanel.appendChild(loginLink);
     } else {
       const userId = session.user.id;
       let selectedStatus = "want_to_watch";
@@ -1250,7 +1555,9 @@ async function loadDrama() {
 
       if (existing?.status) {
         selectedStatus = existing.status;
+        savedStatus = existing.status;
         saveButton.textContent = "✓ Atualizar Minha Lista";
+        paintListToggle();
       }
 
       statusButtons.forEach((button, index) => {
@@ -1282,10 +1589,12 @@ async function loadDrama() {
           message.textContent = "Não foi possível salvar. Tente novamente.";
           return;
         }
+        savedStatus = selectedStatus;
+        paintListToggle();
         message.textContent = "Drama salvo na sua lista! 🌷";
       });
 
-      listSection.append(statusOptions, saveButton, message);
+      listPanel.append(statusOptions, saveButton, message);
     }
 
     info.appendChild(listSection);
@@ -1353,10 +1662,10 @@ async function loadDrama() {
       }
     }
 
-    if (data.synopsis) {
+    if (data.synopsis && String(data.synopsis).length > 340) {
       const synopsis = document.createElement("section");
       synopsis.className = "synopsis";
-      addText(synopsis, "h2", "", "Sinopse");
+      addText(synopsis, "h2", "", "Sinopse completa");
       addText(synopsis, "p", "", data.synopsis);
       details.appendChild(synopsis);
     }
@@ -1399,19 +1708,23 @@ async function loadDramaComments(dramaId) {
       .order("created_at", { ascending: false });
 
     if (error) {
-      commentsListEl.innerHTML = `<p style="color:#b8a9c9; margin:0;">Nenhum comentário disponível no momento.</p>`;
+      commentsListEl.innerHTML = `<p class="reviews-unavailable">Comentários indisponíveis no momento. Tenta de novo daqui a pouquinho 💜</p>`;
       return;
     }
 
     const ratedItems = (comments || []).filter((c) => c.rating >= 1 && c.rating <= 5);
-    if (ratedItems.length > 0 && averageRatingEl) {
-      const sum = ratedItems.reduce((acc, item) => acc + Number(item.rating), 0);
-      const avg = (sum / ratedItems.length).toFixed(1);
-      averageRatingEl.textContent = `★ ${avg} (${ratedItems.length} ${ratedItems.length === 1 ? "avaliação" : "avaliações"})`;
-    }
+    const average = ratedItems.length > 0
+      ? ratedItems.reduce((acc, item) => acc + Number(item.rating), 0) / ratedItems.length
+      : 0;
+    setReviewsSummary(average, ratedItems.length, (comments || []).length);
 
     if (!comments || comments.length === 0) {
-      commentsListEl.innerHTML = `<p style="color:#b8a9c9; margin:0;">Nenhum comentário ainda. Seja a primeira a avaliar! 🌷</p>`;
+      commentsListEl.innerHTML = `
+        <div class="reviews-empty">
+          <div class="reviews-empty-icon" aria-hidden="true">💜</div>
+          <p class="reviews-empty-title">Seja a primeira a avaliar</p>
+          <p class="reviews-empty-text">Ainda não tem nenhuma opinião por aqui.<br>Conta o que você achou e ajuda outras fãs a escolher o próximo GL 🌷</p>
+        </div>`;
       return;
     }
 

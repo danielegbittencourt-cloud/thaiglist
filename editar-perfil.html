@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Editar Perfil | ThaiGList 🌷</title>
 
 <style>
@@ -261,9 +261,118 @@ h2 {
   }
 }
 </style>
+<style id="paginas-internas">
+/* ===== PÁGINAS INTERNAS — visual da inicial (16/12/2026) ===== */
+body{background:#100d18!important}
+.tgl-nav{position:sticky;top:0;z-index:999;background:rgba(16,13,24,.94);backdrop-filter:blur(10px);box-shadow:0 12px 34px rgba(0,0,0,.35);font-family:inherit}
+.tgl-nav-inner{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:14px}
+.tgl-nav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.tgl-nav-logo img{height:30px;width:auto;display:block}
+.tgl-nav-links{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tgl-nav-links a{color:#e9ddf7;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;transition:background .15s,color .15s;display:inline-flex;align-items:center;gap:6px}
+.tgl-nav-links a:hover{background:#241d32;color:#fff}
+.tgl-nav-links a.tgl-nav-shop{background:linear-gradient(90deg,rgba(240,91,168,.20),rgba(168,117,245,.20));color:#ffd7ec}
+.tgl-nav-burger{display:none;margin-left:auto;background:rgba(36,29,50,.75);color:#f7efff;border:none;border-radius:10px;font-size:20px;line-height:1;padding:8px 12px;cursor:pointer}
+section[id]{scroll-margin-top:76px}
+@media(max-width:820px){
+  .tgl-nav-inner{padding:8px 14px}
+  .tgl-nav-burger{display:block}
+  .tgl-nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:rgba(16,13,24,.98);padding:10px 14px 14px;box-shadow:0 22px 44px rgba(0,0,0,.45)}
+  .tgl-nav-links.open{display:flex}
+  .tgl-nav-links a{padding:12px 14px;font-size:16px;border-radius:12px}
+}
+/* topo antigo some (DOM/ids preservados p/ JS), menu novo assume */
+.topbar,.top-bar,.header-nav{display:none!important}
+/* fundo único: blocos levemente mais claros dissolvendo em degradê */
+.card-box,.panel,.hero,header,main,.section-block,.ranking-card,.spotlight-card,.reviews-section,.toolbar,.result-card,.faq-item,.block,.privacy-bar,.support-banner{
+  position:relative;isolation:isolate;border:none!important;box-shadow:none!important;background:transparent!important}
+.card-box::before,.panel::before,.hero::before,header::before,.section-block::before,.ranking-card::before,.spotlight-card::before,.reviews-section::before,.result-card::before,.faq-item::before,.block::before,.support-banner::before{
+  content:"";position:absolute;inset:-2px -12px;z-index:-1;pointer-events:none;border-radius:18px;
+  background:linear-gradient(180deg,#261e38 0%,#221a31 55%,#1f1830 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+  mask-composite:intersect}
+/* cards internos: leve elevação, sem contorno duro */
+.stat-card,.badge-item,.rank-row,.highlight-item,.preview-item,.fav-box,.checklist-card,.series-card,.comment-card,.podium-card{
+  border-color:transparent!important;background:rgba(62,49,86,.42)!important;box-shadow:0 10px 26px rgba(0,0,0,.24)}
+/* ícones alinhados e menores, grade consistente (celular primeiro) */
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 8px;min-height:76px;text-align:center}
+.stat-number{font-size:21px;line-height:1.1}
+.stat-label{font-size:11.5px;line-height:1.25;display:flex;align-items:center;gap:4px;justify-content:center}
+.badges-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.badge-item{display:flex;align-items:center;gap:9px;padding:10px;min-height:62px}
+.badge-icon{width:32px;height:32px;font-size:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.badge-title{font-size:12.5px}.badge-desc{font-size:10.5px}
+@media(min-width:700px){.badges-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.status-tabs,.tabs,.view-switcher,.btn-row,.contact-links-row,.support-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status-tab,.tab-btn,.view-btn,.nav-pill,.contact-chip,.checklist-action-btn,.opt-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 13px;font-size:13.5px;line-height:1.2;border-color:transparent!important}
+.star-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;padding:0}
+.rank-row{display:flex;align-items:center;gap:10px}
+.rank-pos{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.user-avatar-sm,.user-avatar-lg{flex-shrink:0}
+h1{font-size:clamp(24px,6vw,34px)}
+@media(max-width:640px){
+  .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat-card{min-height:70px;padding:10px 5px}.stat-number{font-size:19px}.stat-label{font-size:10.5px}
+  .status-tab,.tab-btn,.view-btn{flex:1 1 auto;min-height:40px}
+}
+</style>
+<style id="barra-navegacao">
+/* ===== BARRA DE NAVEGAÇÃO INFERIOR — só celular (16/12/2026) ===== */
+.tgl-bottomnav{display:none}
+.tgl-breadcrumb{max-width:1180px;margin:0 auto;padding:12px 18px 0;font-size:13px;color:#b8a9c9;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tgl-breadcrumb a{color:#f0a6cf;text-decoration:none;font-weight:600}
+.tgl-breadcrumb a:hover{color:#ffd7ec;text-decoration:underline}
+.tgl-breadcrumb .tgl-crumb-sep{opacity:.55}
+.tgl-breadcrumb .tgl-crumb-current{color:#e9ddf7}
+@media(max-width:820px){
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+  .tgl-bottomnav{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1000;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg,rgba(16,13,24,0) 0%,rgba(16,13,24,.82) 26%,rgba(16,13,24,.96) 100%);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border:none;box-shadow:0 -14px 34px rgba(0,0,0,.35);
+  }
+  .tgl-bottomnav a{
+    flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:7px 2px 5px;border-radius:14px;text-decoration:none;color:#a794c4;
+    font-size:10.5px;font-weight:600;line-height:1.15;letter-spacing:.01em;
+    -webkit-tap-highlight-color:transparent;transition:color .15s,background .15s;
+  }
+  .tgl-bottomnav a .tgl-bn-icon{font-size:20px;line-height:1;filter:grayscale(.55) opacity(.75);transition:filter .15s,transform .15s}
+  .tgl-bottomnav a:active{background:rgba(240,91,168,.14)}
+  .tgl-bottomnav a.tgl-bn-active{color:#ff9ecd}
+  .tgl-bottomnav a.tgl-bn-active .tgl-bn-icon{filter:none;transform:translateY(-1px) scale(1.08)}
+  .tgl-breadcrumb{padding:10px 16px 0;font-size:12.5px}
+}
+</style>
 </head>
 
 <body>
+<!-- MENU PRINCIPAL (páginas internas, 16/12/2026) -->
+<nav class="tgl-nav" aria-label="Menu principal do ThaiGList">
+  <div class="tgl-nav-inner">
+    <a class="tgl-nav-logo" href="index.html" aria-label="ThaiGList — página inicial"><img src="./logo_transparente.png" alt="ThaiGList"></a>
+    <button class="tgl-nav-burger" type="button" aria-label="Abrir menu" aria-expanded="false"
+      onclick="var l=this.nextElementSibling;var o=l.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕':'☰'">☰</button>
+    <div class="tgl-nav-links">
+      <a href="index.html#catalogo">Catálogo</a>
+      <a href="index.html#agenda">Agenda</a>
+      <a href="index.html#no-tiktok">No TikTok</a>
+      <a href="brincadeira.html">Brincadeira</a>
+      <a class="tgl-nav-shop" href="lojinha.html">🛍️ Lojinha</a>
+      <a href="minha-lista.html">Minha Lista</a>
+      <a href="index.html#sobre">Sobre</a>
+    </div>
+  </div>
+</nav>
+<nav class="tgl-breadcrumb" aria-label="Você está aqui"><a href="index.html">🏠 Início</a><span class="tgl-crumb-sep" aria-hidden="true">›</span><span class="tgl-crumb-current" aria-current="page">Editar Perfil</span></nav>
+
+
 
 <div class="container">
 
@@ -549,5 +658,60 @@ document.getElementById("edit-profile-form").addEventListener("submit", async (e
 initEditPage();
 </script>
 
+<script id="tgl-menu-fecha-ancora">
+/* menu suspenso fecha ao clicar num item (âncora ou página) */
+document.querySelectorAll('.tgl-nav-links a').forEach(function(a){
+  a.addEventListener('click',function(){
+    var links=document.querySelector('.tgl-nav-links');
+    var burger=document.querySelector('.tgl-nav-burger');
+    if(links)links.classList.remove('open');
+    if(burger){burger.setAttribute('aria-expanded','false');burger.textContent='☰';}
+  });
+});
+</script>
+<!-- BARRA DE NAVEGAÇÃO INFERIOR (celular, 16/12/2026) -->
+<nav class="tgl-bottomnav" aria-label="Navegação rápida do ThaiGList">
+  <a href="index.html" data-bn="inicio"><span class="tgl-bn-icon" aria-hidden="true">🏠</span>Início</a>
+  <a href="index.html#catalogo" data-bn="catalogo"><span class="tgl-bn-icon" aria-hidden="true">🎬</span>Catálogo</a>
+  <a href="index.html#agenda" data-bn="agenda"><span class="tgl-bn-icon" aria-hidden="true">📅</span>Agenda</a>
+  <a href="index.html#no-tiktok" data-bn="tiktok"><span class="tgl-bn-icon" aria-hidden="true">🎵</span>TikTok</a>
+  <a href="minha-lista.html" data-bn="minha-lista"><span class="tgl-bn-icon" aria-hidden="true">💜</span>Minha Lista</a>
+</nav>
+<script id="tgl-bottomnav-ativo">
+/* Acende o item atual da barra inferior; na inicial, acompanha a rolagem */
+(function(){
+  var links={};
+  document.querySelectorAll('.tgl-bottomnav a[data-bn]').forEach(function(a){links[a.dataset.bn]=a;});
+  function acende(chave){
+    Object.keys(links).forEach(function(k){
+      var on=k===chave;
+      links[k].classList.toggle('tgl-bn-active',on);
+      if(on){links[k].setAttribute('aria-current','page');}else{links[k].removeAttribute('aria-current');}
+    });
+  }
+  var pagina=(location.pathname.split('/').pop()||'index.html');
+  if(pagina==='minha-lista.html'){acende('minha-lista');return;}
+  if(pagina!=='index.html'&&pagina!==''){acende('');return;}
+  var secoes=[['catalogo','catalogo'],['agenda','agenda'],['no-tiktok','tiktok']];
+  function pelaHash(){
+    var h=location.hash.replace('#','');
+    for(var i=0;i<secoes.length;i++){if(secoes[i][0]===h){acende(secoes[i][1]);return true;}}
+    return false;
+  }
+  if(!pelaHash()){acende('inicio');}
+  window.addEventListener('hashchange',function(){if(!pelaHash()){acende('inicio');}});
+  if('IntersectionObserver' in window){
+    var visiveis={};
+    var obs=new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){visiveis[e.target.id]=e.isIntersecting;});
+      if(visiveis['no-tiktok']){acende('tiktok');}
+      else if(visiveis['agenda']){acende('agenda');}
+      else if(visiveis['catalogo']){acende('catalogo');}
+      else if(window.scrollY<420){acende('inicio');}
+    },{rootMargin:'-18% 0px -55% 0px'});
+    secoes.forEach(function(s){var el=document.getElementById(s[0]);if(el){obs.observe(el);}});
+  }
+})();
+</script>
 </body>
 </html>

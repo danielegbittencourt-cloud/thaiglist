@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ThaiGList — Catálogo de GLs Tailandeses (Girls Love)</title>
 <meta name="google-site-verification" content="5Uc3jinMRXIdurWToFbixsSkjtyEAl_R3C0BTaQgjs0" />
 <meta name="description" content="Monte sua lista de GLs tailandeses: 143 séries Girls Love com sinopse, elenco, onde assistir, agenda de episódios, checklist e badges. Organize seus GLs no ThaiGList!">
@@ -1819,6 +1819,165 @@ footer{padding:26px 24px 30px;background:transparent!important}
   .tiktok-section::before,.about-section::before,footer::before{inset:-4px -10px}
 }
 </style>
+<style id="paginas-internas">
+/* ===== PÁGINAS INTERNAS — visual da inicial (16/12/2026) ===== */
+body{background:#100d18!important}
+.tgl-nav{position:sticky;top:0;z-index:999;background:rgba(16,13,24,.94);backdrop-filter:blur(10px);box-shadow:0 12px 34px rgba(0,0,0,.35);font-family:inherit}
+.tgl-nav-inner{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:14px}
+.tgl-nav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.tgl-nav-logo img{height:30px;width:auto;display:block}
+.tgl-nav-links{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tgl-nav-links a{color:#e9ddf7;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;transition:background .15s,color .15s;display:inline-flex;align-items:center;gap:6px}
+.tgl-nav-links a:hover{background:#241d32;color:#fff}
+.tgl-nav-links a.tgl-nav-shop{background:linear-gradient(90deg,rgba(240,91,168,.20),rgba(168,117,245,.20));color:#ffd7ec}
+.tgl-nav-burger{display:none;margin-left:auto;background:rgba(36,29,50,.75);color:#f7efff;border:none;border-radius:10px;font-size:20px;line-height:1;padding:8px 12px;cursor:pointer}
+section[id]{scroll-margin-top:76px}
+@media(max-width:820px){
+  .tgl-nav-inner{padding:8px 14px}
+  .tgl-nav-burger{display:block}
+  .tgl-nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:rgba(16,13,24,.98);padding:10px 14px 14px;box-shadow:0 22px 44px rgba(0,0,0,.45)}
+  .tgl-nav-links.open{display:flex}
+  .tgl-nav-links a{padding:12px 14px;font-size:16px;border-radius:12px}
+}
+/* topo antigo some (DOM/ids preservados p/ JS), menu novo assume */
+/* fundo único: blocos levemente mais claros dissolvendo em degradê */
+.card-box,.panel,.hero,header,main,.section-block,.ranking-card,.spotlight-card,.reviews-section,.toolbar,.result-card,.faq-item,.block,.privacy-bar,.support-banner{
+  position:relative;isolation:isolate;border:none!important;box-shadow:none!important;background:transparent!important}
+.card-box::before,.panel::before,.hero::before,header::before,.section-block::before,.ranking-card::before,.spotlight-card::before,.reviews-section::before,.result-card::before,.faq-item::before,.block::before,.support-banner::before{
+  content:"";position:absolute;inset:-2px -12px;z-index:-1;pointer-events:none;border-radius:18px;
+  background:linear-gradient(180deg,#261e38 0%,#221a31 55%,#1f1830 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+  mask-composite:intersect}
+/* cards internos: leve elevação, sem contorno duro */
+.stat-card,.badge-item,.rank-row,.highlight-item,.preview-item,.fav-box,.checklist-card,.series-card,.comment-card,.podium-card{
+  border-color:transparent!important;background:rgba(62,49,86,.42)!important;box-shadow:0 10px 26px rgba(0,0,0,.24)}
+/* ícones alinhados e menores, grade consistente (celular primeiro) */
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 8px;min-height:76px;text-align:center}
+.stat-number{font-size:21px;line-height:1.1}
+.stat-label{font-size:11.5px;line-height:1.25;display:flex;align-items:center;gap:4px;justify-content:center}
+.badges-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.badge-item{display:flex;align-items:center;gap:9px;padding:10px;min-height:62px}
+.badge-icon{width:32px;height:32px;font-size:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.badge-title{font-size:12.5px}.badge-desc{font-size:10.5px}
+@media(min-width:700px){.badges-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.status-tabs,.tabs,.view-switcher,.btn-row,.contact-links-row,.support-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status-tab,.tab-btn,.view-btn,.nav-pill,.contact-chip,.checklist-action-btn,.opt-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 13px;font-size:13.5px;line-height:1.2;border-color:transparent!important}
+.star-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;padding:0}
+.rank-row{display:flex;align-items:center;gap:10px}
+.rank-pos{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.user-avatar-sm,.user-avatar-lg{flex-shrink:0}
+h1{font-size:clamp(24px,6vw,34px)}
+@media(max-width:640px){
+  .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat-card{min-height:70px;padding:10px 5px}.stat-number{font-size:19px}.stat-label{font-size:10.5px}
+  .status-tab,.tab-btn,.view-btn{flex:1 1 auto;min-height:40px}
+}
+</style>
+<style id="barra-navegacao">
+/* ===== BARRA DE NAVEGAÇÃO INFERIOR — só celular (16/12/2026) ===== */
+.tgl-bottomnav{display:none}
+.tgl-breadcrumb{max-width:1180px;margin:0 auto;padding:12px 18px 0;font-size:13px;color:#b8a9c9;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tgl-breadcrumb a{color:#f0a6cf;text-decoration:none;font-weight:600}
+.tgl-breadcrumb a:hover{color:#ffd7ec;text-decoration:underline}
+.tgl-breadcrumb .tgl-crumb-sep{opacity:.55}
+.tgl-breadcrumb .tgl-crumb-current{color:#e9ddf7}
+@media(max-width:820px){
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+  .tgl-bottomnav{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1000;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg,rgba(16,13,24,0) 0%,rgba(16,13,24,.82) 26%,rgba(16,13,24,.96) 100%);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border:none;box-shadow:0 -14px 34px rgba(0,0,0,.35);
+  }
+  .tgl-bottomnav a{
+    flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:7px 2px 5px;border-radius:14px;text-decoration:none;color:#a794c4;
+    font-size:10.5px;font-weight:600;line-height:1.15;letter-spacing:.01em;
+    -webkit-tap-highlight-color:transparent;transition:color .15s,background .15s;
+  }
+  .tgl-bottomnav a .tgl-bn-icon{font-size:20px;line-height:1;filter:grayscale(.55) opacity(.75);transition:filter .15s,transform .15s}
+  .tgl-bottomnav a:active{background:rgba(240,91,168,.14)}
+  .tgl-bottomnav a.tgl-bn-active{color:#ff9ecd}
+  .tgl-bottomnav a.tgl-bn-active .tgl-bn-icon{filter:none;transform:translateY(-1px) scale(1.08)}
+  .tgl-breadcrumb{padding:10px 16px 0;font-size:12.5px}
+}
+</style>
+
+<style id="agenda-enxuta-v2">
+/* AGENDA ENXUTA (16/12): uma exibição só — hoje + a seguir em linhas finas */
+.schedule-section{padding:18px 16px 20px!important}
+.schedule-header h2{font-size:19px!important;margin:0 0 2px!important}
+.schedule-subtitle{display:none!important}
+.schedule-today-label,.schedule-next-label{font-size:11px!important;margin:12px 0 6px!important}
+.schedule-today{display:flex!important;flex-direction:column;gap:8px;margin-bottom:4px!important}
+.schedule-today .schedule-card{padding:8px 10px!important;gap:10px!important;align-items:center}
+.schedule-today .schedule-poster{width:44px!important;height:62px!important;border-radius:8px}
+.schedule-today .schedule-title{font-size:15px!important;margin:2px 0!important}
+.schedule-today .schedule-platform{font-size:11.5px!important}
+.schedule-next-row{display:flex!important;flex-direction:column;gap:6px;overflow:visible!important;padding-bottom:0!important}
+.schedule-mini{flex:none!important;flex-direction:row!important;align-items:center;gap:10px!important;padding:7px 10px!important;border-radius:12px!important}
+.schedule-mini-day{flex:0 0 52px;font-size:11px!important;line-height:1.3}
+.schedule-mini img,.schedule-mini .schedule-poster{width:36px!important;height:52px!important;flex:0 0 36px;border-radius:7px!important}
+.schedule-mini-title{flex:1;font-size:13px!important;-webkit-line-clamp:2!important}
+.schedule-mini-meta{flex:none;font-size:11.5px!important;text-align:right;white-space:nowrap}
+.schedule-expand-btn{margin-top:10px!important;padding:6px 14px!important;font-size:12px!important;background:transparent!important;border:1px solid rgba(240,91,168,.4)!important;color:#ff9dd0!important}
+.schedule-empty{font-size:13px!important;padding:8px 0!important}
+@media(max-width:640px){.schedule-section{padding:16px 12px 18px!important}.schedule-mini-day{flex-basis:46px}}
+</style>
+<style id="catalogo-organizado-v5">
+/* ===== EXPLORAR O CATÁLOGO — organizado como a Minha Lista (16/12/2026) ===== */
+/* chips rápidos: grade alinhada, compactos, TODOS inteiros no celular */
+#catalog-section .quick-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:stretch;margin:0 0 10px}
+#catalog-section .quick-chip{
+  min-width:0;padding:8px 6px;font-size:12px;line-height:1.2;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#catalog-section .filter-toggle-btn{
+  grid-column:1/-1;margin-left:0;padding:8px 6px;font-size:12.5px;text-align:center;
+  background:transparent;border:1px solid rgba(240,91,168,.55)!important;color:#ffa6d5}
+#catalog-section .filter-toggle-btn:hover,
+#catalog-section .filter-toggle-btn[aria-expanded="true"]{background:rgba(240,91,168,.14);color:#ffd7ec}
+/* painel Filtrar: modos de exibição em grade alinhada, botões inteiros */
+#filter-panel{padding:12px 12px 14px;margin-bottom:12px}
+#filter-panel .controls-toolbar{display:block}
+#filter-panel .view-switcher{display:grid;grid-template-columns:.82fr 1.18fr;gap:6px;align-items:stretch}
+#filter-panel .view-switcher>span{grid-column:1/-1;font-size:11px;font-weight:bold;
+  text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+#filter-panel .view-btn{
+  min-width:0;min-height:0;padding:8px 4px;font-size:11.5px;line-height:1.2;text-align:center;
+  border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#filter-panel .sort-container{display:flex;align-items:center;gap:8px;margin-top:10px}
+#filter-panel .sort-container label{font-size:11px;font-weight:bold;text-transform:uppercase;
+  letter-spacing:.8px;color:var(--muted);white-space:nowrap}
+#filter-panel #sort-select{flex:1;min-width:0;padding:8px 10px;font-size:13px;border-radius:999px}
+@media(min-width:700px){
+  #catalog-section .quick-chips{display:flex;flex-wrap:nowrap;gap:8px}
+  #catalog-section .quick-chip{flex:0 1 auto;padding:8px 14px;font-size:13px}
+  #catalog-section .filter-toggle-btn{margin-left:auto;padding:8px 16px;font-size:13px}
+  #filter-panel .view-switcher{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  #filter-panel .view-switcher>span{font-size:13px;text-transform:none;letter-spacing:0}
+  #filter-panel .view-btn{padding:8px 14px;font-size:13px}
+}
+</style>
+
+<style id="filtros-catalogo-v6">
+.catalog-filter-groups{display:block;margin-bottom:4px}
+.filter-group{margin:0 0 12px}
+.filter-group-label{display:block;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.08em;color:var(--muted,#b8a9c9);margin:0 0 7px}
+.filter-chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.filter-chip{padding:7px 12px;min-height:38px;border-radius:999px;border:1px solid transparent;background:rgba(36,29,50,.72);color:var(--muted,#b8a9c9);font-size:12.5px;font-weight:bold;cursor:pointer;white-space:nowrap;transition:.18s}
+.filter-chip:hover{color:#fff;background:rgba(52,40,74,.88)}
+.filter-chip.active{background:linear-gradient(100deg,#f05ba8,#a875f5);color:#fff}
+.clear-filters-btn{padding:7px 14px;min-height:38px;border-radius:999px;border:1px solid rgba(240,91,168,.55);background:transparent;color:#ffd7ec;font-size:12.5px;font-weight:bold;cursor:pointer;margin:0 0 12px}
+.clear-filters-btn:hover{background:rgba(240,91,168,.14)}
+#filter-panel .view-switcher{grid-template-columns:repeat(3,1fr)}
+.catalog-empty{padding:18px 8px;text-align:center;color:var(--muted,#b8a9c9);font-size:14px}
+@media (min-width:821px){#filter-panel .view-switcher{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}
+</style>
 </head>
 
 <body><!-- previa-limpa -->
@@ -1864,6 +2023,7 @@ footer{padding:26px 24px 30px;background:transparent!important}
       <a href="brincadeira.html">Brincadeira</a>
       <a class="tgl-nav-shop" href="lojinha.html">🛍️ Lojinha</a>
       <a href="minha-lista.html">Minha Lista</a>
+      <a href="#sobre">Sobre</a>
     </div>
   </div>
 </nav>
@@ -1935,10 +2095,12 @@ footer{padding:26px 24px 30px;background:transparent!important}
       <p class="schedule-empty">Carregando agenda de hoje... 🌷</p>
     </div>
 
-    <p class="schedule-next-label">Próximos dias</p>
-    <div id="schedule-next" class="schedule-next-row" aria-label="Próximos episódios da semana"></div>
+    <button type="button" class="schedule-expand-btn" id="schedule-expand-btn" aria-expanded="false" aria-controls="schedule-next-wrap">Ver semana toda ▾</button>
 
-    <button type="button" class="schedule-expand-btn" id="schedule-expand-btn" aria-expanded="false" aria-controls="schedule-full">Ver semana completa ▾</button>
+    <div id="schedule-next-wrap" hidden>
+    <p class="schedule-next-label">A seguir</p>
+    <div id="schedule-next" class="schedule-next-row" aria-label="Próximos episódios da semana"></div>
+    </div>
 
     <div id="schedule-full" hidden>
     <div class="day-tabs" id="day-tabs">
@@ -1992,14 +2154,28 @@ footer{padding:26px 24px 30px;background:transparent!important}
 
       <div class="controls-toolbar">
 
+        
+        <div class="catalog-filter-groups" id="catalog-filter-groups">
+          <div class="filter-group">
+            <span class="filter-group-label">▶️ Onde assistir</span>
+            <div class="filter-chip-row" id="filter-platforms"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-group-label">🎭 Gênero</span>
+            <div class="filter-chip-row" id="filter-genres"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-group-label">📅 Ano</span>
+            <div class="filter-chip-row" id="filter-years"></div>
+          </div>
+          <button type="button" class="clear-filters-btn" id="clear-filters-btn" hidden>✕ Limpar filtros</button>
+        </div>
+
         <div class="view-switcher" id="view-switcher">
           <span>Exibir como:</span>
           <button type="button" class="view-btn active" data-view="cards">⊞ Cards</button>
           <button type="button" class="view-btn" data-view="list">☰ Lista</button>
           <button type="button" class="view-btn" data-view="table">▤ Tabela</button>
-          <button type="button" class="view-btn" data-view="upcoming">⏳ Próximos lançamentos</button>
-          <button type="button" class="view-btn" data-view="completed">✓ Finalizadas</button>
-          <button type="button" class="view-btn" data-view="vertical">📱 GLs verticais</button>
         </div>
 
         <div class="sort-container">
@@ -2684,11 +2860,11 @@ function renderCompactSchedule(now) {
 const scheduleExpandBtn = document.getElementById("schedule-expand-btn");
 if (scheduleExpandBtn) {
   scheduleExpandBtn.addEventListener("click", () => {
-    const full = document.getElementById("schedule-full");
-    const willOpen = full.hidden;
-    full.hidden = !willOpen;
+    const wrap = document.getElementById("schedule-next-wrap");
+    const willOpen = wrap.hidden;
+    wrap.hidden = !willOpen;
     scheduleExpandBtn.setAttribute("aria-expanded", String(willOpen));
-    scheduleExpandBtn.textContent = willOpen ? "Esconder semana completa ▴" : "Ver semana completa ▾";
+    scheduleExpandBtn.textContent = willOpen ? "Ver menos ▴" : "Ver semana toda ▾";
   });
 }
 
@@ -3038,7 +3214,7 @@ function showSeries(items) {
     list.className = "view-cards";
 
     list.appendChild(
-      createText("p", "", "Nenhuma série encontrada 🌷")
+      createText("p", "catalog-empty", (hasCatalogFilters() || quickFilter) ? "Nenhum GL com esses filtros 🌷 Tenta limpar um filtrozinho." : "Nenhuma série encontrada 🌷")
     );
 
     return;
@@ -3349,6 +3525,111 @@ function isVerticalDrama(item) {
     normalizeSearchText(item.genre || "").includes("vertical");
 }
 
+
+// ========================================
+// FILTROS ÚTEIS DO CATÁLOGO (16/12/2026)
+// Onde assistir / Gênero / Ano, gerados dos dados reais do catálogo.
+// Plataforma é texto livre no banco ("YouTube (GMMTV)", "WeTV / YouTube");
+// aqui só normalizamos a EXIBIÇÃO, sem alterar o banco.
+// ========================================
+const selectedPlatforms = new Set();
+const selectedGenres = new Set();
+const selectedYears = new Set();
+
+const PLATFORM_ALIASES = {
+  "one31": "one31", "one 31": "one31", "oned": "oneD", "one d": "oneD",
+  "gmm 25": "GMM25", "gmm25": "GMM25", "monomax": "Monomax",
+  "ch3plus": "3Plus", "3plus": "3Plus", "channel 3": "Channel 3",
+  "youtube": "YouTube", "iqiyi": "iQIYI", "wetv": "WeTV",
+  "netflix": "Netflix", "tiktok": "TikTok", "gmmtv": "GMMTV"
+};
+
+function dramaPlatforms(item) {
+  if (!item.platform) return [];
+  const clean = String(item.platform).replace(/\([^)]*\)/g, " ");
+  const out = [];
+  clean.split("/").forEach(part => {
+    const name = part.trim().replace(/\s+/g, " ");
+    if (!name) return;
+    const normalized = PLATFORM_ALIASES[name.toLocaleLowerCase("pt-BR")] || name;
+    if (!out.includes(normalized)) out.push(normalized);
+  });
+  return out;
+}
+
+function dramaGenres(item) {
+  const out = [];
+  String(item.genre || "").split(",").forEach(part => {
+    let name = part.trim().replace(/\s+/g, " ");
+    if (!name) return;
+    name = name.charAt(0).toLocaleUpperCase("pt-BR") + name.slice(1);
+    if (name === "Romance" || name === "Girls Love") return; // todo GL tem
+    if (!out.includes(name)) out.push(name);
+  });
+  if (isVerticalDrama(item) && !out.includes("Vertical")) out.push("Vertical");
+  return out;
+}
+
+function hasCatalogFilters() {
+  return selectedPlatforms.size > 0 || selectedGenres.size > 0 || selectedYears.size > 0;
+}
+
+function updateFilterToggleLabel() {
+  const btn = document.getElementById("filter-toggle-btn");
+  const panel = document.getElementById("filter-panel");
+  if (!btn || !panel) return;
+  const count = selectedPlatforms.size + selectedGenres.size + selectedYears.size;
+  btn.textContent = "Filtrar" + (count ? " (" + count + ")" : "") + (panel.hidden ? " ▾" : " ▴");
+  const clear = document.getElementById("clear-filters-btn");
+  if (clear) clear.hidden = !hasCatalogFilters();
+}
+
+function buildFilterChips(containerId, values, selected, labelFn) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  box.innerHTML = "";
+  values.forEach(value => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-chip" + (selected.has(value) ? " active" : "");
+    btn.textContent = labelFn ? labelFn(value) : value;
+    btn.setAttribute("aria-pressed", String(selected.has(value)));
+    btn.addEventListener("click", () => {
+      if (selected.has(value)) selected.delete(value); else selected.add(value);
+      btn.classList.toggle("active", selected.has(value));
+      btn.setAttribute("aria-pressed", String(selected.has(value)));
+      updateFilterToggleLabel();
+      filterSeries();
+    });
+    box.appendChild(btn);
+  });
+}
+
+function buildCatalogFilters() {
+  const platformCount = new Map(), genreCount = new Map(), years = new Set();
+  series.forEach(item => {
+    dramaPlatforms(item).forEach(p => platformCount.set(p, (platformCount.get(p) || 0) + 1));
+    dramaGenres(item).forEach(g => genreCount.set(g, (genreCount.get(g) || 0) + 1));
+    if (item.year) years.add(String(item.year));
+  });
+  const byCount = map => [...map.entries()].filter(([, n]) => n >= 2)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR")).map(([v]) => v);
+  buildFilterChips("filter-platforms", byCount(platformCount), selectedPlatforms);
+  buildFilterChips("filter-genres", byCount(genreCount), selectedGenres,
+    v => v === "Vertical" ? "📱 Verticais" : v);
+  buildFilterChips("filter-years", [...years].sort().reverse(), selectedYears);
+  updateFilterToggleLabel();
+}
+
+const clearFiltersBtn = document.getElementById("clear-filters-btn");
+if (clearFiltersBtn) {
+  clearFiltersBtn.addEventListener("click", () => {
+    selectedPlatforms.clear(); selectedGenres.clear(); selectedYears.clear();
+    buildCatalogFilters();
+    filterSeries();
+  });
+}
+
 function filterSeries() {
 
   const term = normalizeSearchText(search.value);
@@ -3383,6 +3664,19 @@ function filterSeries() {
       return false;
     }
 
+
+    if (selectedPlatforms.size && !dramaPlatforms(item).some(p => selectedPlatforms.has(p))) {
+      return false;
+    }
+
+    if (selectedGenres.size && !dramaGenres(item).some(g => selectedGenres.has(g))) {
+      return false;
+    }
+
+    if (selectedYears.size && !selectedYears.has(String(item.year))) {
+      return false;
+    }
+
     const searchable = normalizeSearchText([
 
       item.title,
@@ -3406,7 +3700,7 @@ function filterSeries() {
 
   if (quickFilter === "mylist" && !activeUserId) {
     searchResults.textContent = "Entre na sua conta pra ver os GLs da sua lista 💜";
-  } else if (term || quickFilter || currentView === "completed" || currentView === "upcoming" || currentView === "vertical") {
+  } else if (term || quickFilter || hasCatalogFilters() || currentView === "completed" || currentView === "upcoming" || currentView === "vertical") {
 
     searchResults.textContent =
       filtered.length +
@@ -3490,6 +3784,7 @@ async function loadSeries() {
   // Atualiza aviso "NO AR", agenda semanal e catálogo
   updateOnAirBanner();
   renderWeeklySchedule();
+  buildCatalogFilters();
   filterSeries();
 
   // Seleciona automaticamente o drama mais adicionado às listas na última semana
@@ -3767,7 +4062,7 @@ if (filterToggleBtn) {
     const willOpen = panel.hidden;
     panel.hidden = !willOpen;
     filterToggleBtn.setAttribute("aria-expanded", String(willOpen));
-    filterToggleBtn.textContent = willOpen ? "Filtrar ▴" : "Filtrar ▾";
+    updateFilterToggleLabel();
   });
 }
 
@@ -4153,5 +4448,60 @@ setInterval(async () => {
 
 </script>
 
+<script id="tgl-menu-fecha-ancora">
+/* menu suspenso fecha ao clicar num item (âncora ou página) */
+document.querySelectorAll('.tgl-nav-links a').forEach(function(a){
+  a.addEventListener('click',function(){
+    var links=document.querySelector('.tgl-nav-links');
+    var burger=document.querySelector('.tgl-nav-burger');
+    if(links)links.classList.remove('open');
+    if(burger){burger.setAttribute('aria-expanded','false');burger.textContent='☰';}
+  });
+});
+</script>
+<!-- BARRA DE NAVEGAÇÃO INFERIOR (celular, 16/12/2026) -->
+<nav class="tgl-bottomnav" aria-label="Navegação rápida do ThaiGList">
+  <a href="index.html" data-bn="inicio" class="tgl-bn-active" aria-current="page"><span class="tgl-bn-icon" aria-hidden="true">🏠</span>Início</a>
+  <a href="index.html#catalogo" data-bn="catalogo"><span class="tgl-bn-icon" aria-hidden="true">🎬</span>Catálogo</a>
+  <a href="index.html#agenda" data-bn="agenda"><span class="tgl-bn-icon" aria-hidden="true">📅</span>Agenda</a>
+  <a href="index.html#no-tiktok" data-bn="tiktok"><span class="tgl-bn-icon" aria-hidden="true">🎵</span>TikTok</a>
+  <a href="minha-lista.html" data-bn="minha-lista"><span class="tgl-bn-icon" aria-hidden="true">💜</span>Minha Lista</a>
+</nav>
+<script id="tgl-bottomnav-ativo">
+/* Acende o item atual da barra inferior; na inicial, acompanha a rolagem */
+(function(){
+  var links={};
+  document.querySelectorAll('.tgl-bottomnav a[data-bn]').forEach(function(a){links[a.dataset.bn]=a;});
+  function acende(chave){
+    Object.keys(links).forEach(function(k){
+      var on=k===chave;
+      links[k].classList.toggle('tgl-bn-active',on);
+      if(on){links[k].setAttribute('aria-current','page');}else{links[k].removeAttribute('aria-current');}
+    });
+  }
+  var pagina=(location.pathname.split('/').pop()||'index.html');
+  if(pagina==='minha-lista.html'){acende('minha-lista');return;}
+  if(pagina!=='index.html'&&pagina!==''){acende('');return;}
+  var secoes=[['catalogo','catalogo'],['agenda','agenda'],['no-tiktok','tiktok']];
+  function pelaHash(){
+    var h=location.hash.replace('#','');
+    for(var i=0;i<secoes.length;i++){if(secoes[i][0]===h){acende(secoes[i][1]);return true;}}
+    return false;
+  }
+  if(!pelaHash()){acende('inicio');}
+  window.addEventListener('hashchange',function(){if(!pelaHash()){acende('inicio');}});
+  if('IntersectionObserver' in window){
+    var visiveis={};
+    var obs=new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){visiveis[e.target.id]=e.isIntersecting;});
+      if(visiveis['no-tiktok']){acende('tiktok');}
+      else if(visiveis['agenda']){acende('agenda');}
+      else if(visiveis['catalogo']){acende('catalogo');}
+      else if(window.scrollY<420){acende('inicio');}
+    },{rootMargin:'-18% 0px -55% 0px'});
+    secoes.forEach(function(s){var el=document.getElementById(s[0]);if(el){obs.observe(el);}});
+  }
+})();
+</script>
 </body>
 </html>

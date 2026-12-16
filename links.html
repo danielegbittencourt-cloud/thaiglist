@@ -53,9 +53,49 @@
   .btn:active { transform: scale(.98); }
   footer { margin-top: 28px; color: #9a93a8; font-size: 14px; line-height: 1.6; }
   footer a { color: #cd66d3; text-decoration: none; }
+
+/* ===== MENU PRINCIPAL (preview 16/12/2026) ===== */
+.tgl-nav{position:sticky;top:0;z-index:999;background:rgba(16,13,24,.94);backdrop-filter:blur(10px);border-bottom:1px solid #382b49;font-family:inherit}
+.tgl-nav-inner{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:18px}
+.tgl-nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f7efff;font-weight:800;font-size:19px;letter-spacing:.2px;white-space:nowrap}
+.tgl-nav-logo img{height:38px;width:auto;display:block}
+.tgl-nav-links{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tgl-nav-links a{color:#e9ddf7;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;transition:background .15s,color .15s}
+.tgl-nav-links a:hover{background:#241d32;color:#fff}
+.tgl-nav-links a.tgl-nav-shop{background:linear-gradient(90deg,rgba(240,91,168,.20),rgba(168,117,245,.20));border:1px solid rgba(240,91,168,.55);color:#ffd7ec}
+.tgl-nav-links a.tgl-nav-shop:hover{background:linear-gradient(90deg,rgba(240,91,168,.34),rgba(168,117,245,.34));color:#fff}
+.tgl-nav-burger{display:none;margin-left:auto;background:#241d32;color:#f7efff;border:1px solid #382b49;border-radius:10px;font-size:20px;line-height:1;padding:8px 12px;cursor:pointer}
+section[id],.tiktok-section{scroll-margin-top:76px}
+@media(max-width:820px){
+  .tgl-nav-inner{padding:8px 14px}
+  .tgl-nav-burger{display:block}
+  .tgl-nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:rgba(16,13,24,.98);border-bottom:1px solid #382b49;padding:10px 14px 14px}
+  .tgl-nav-links.open{display:flex}
+  .tgl-nav-links a{padding:12px 14px;font-size:16px;border-radius:12px}
+  .tgl-nav-links a.tgl-nav-shop{text-align:left}
+}
+
 </style>
 </head>
 <body>
+
+<!-- MENU PRINCIPAL (preview 16/12/2026) -->
+<nav class="tgl-nav" aria-label="Menu principal do ThaiGList">
+  <div class="tgl-nav-inner">
+    <a class="tgl-nav-logo" href="index.html"><img src="./logo_transparente.png" alt="ThaiGList"></a>
+    <button class="tgl-nav-burger" type="button" aria-label="Abrir menu" aria-expanded="false"
+      onclick="var l=this.nextElementSibling;var o=l.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕':'☰'">☰</button>
+    <div class="tgl-nav-links">
+      <a href="index.html#catalogo">Catálogo</a>
+      <a href="index.html#agenda">Agenda</a>
+      <a href="index.html#no-tiktok">No TikTok</a>
+      <a href="brincadeira.html">Brincadeira</a>
+      <a class="tgl-nav-shop" href="lojinha.html">🛍️ Lojinha</a>
+      <a href="minha-lista.html">Minha Lista</a>
+    </div>
+  </div>
+</nav>
+
   <div class="wrap">
     <span class="flower">🌷</span>
     <div class="wordmark">ThaiGList</div>
@@ -74,6 +114,17 @@
     <a class="btn ghost" href="https://thaiglist.pages.dev/brincadeira.html">
       🎲 Brincadeira GL
       <small>quiz, "Você prefere?" e Roleta da Maratona</small>
+    </a>
+
+
+    <a class="btn" href="https://www.tiktok.com/@thaiglist">
+      🎵 TikTok @thaiglist
+      <small>notícia GL todo dia, Card do Dia e memes</small>
+    </a>
+
+    <a class="btn ghost" href="https://www.instagram.com/thaiglist/">
+      📸 Instagram @thaiglist
+      <small>carrosséis, agenda da semana e novidades</small>
     </a>
 
     <a class="btn ghost" href="https://pay.kiwify.com.br/4FG6DBF">

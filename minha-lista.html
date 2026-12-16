@@ -956,7 +956,8 @@ let checklistState = {
 // pulado sai da agenda. Decisão da Nelly (16/12): EP9 = final (23/12),
 // EP10 = especial (30/12); o catálogo continua com 10 episódios.
 const SCHEDULE_EXCEPTIONS = {
-  "Built in Love": { skipDates: ["2026-12-16"], offsetFrom: "2026-12-16", offset: -1, epLabels: { 9: "final", 10: "especial" } }
+  "Built in Love": { skipDates: ["2026-12-16"], offsetFrom: "2026-12-16", offset: -1, epLabels: { 9: "final", 10: "especial" } },
+  "Love On Hire": { skipDates: [], offsetFrom: "2026-10-22", offset: 1, epLabels: { 10: "final" } }
 };
 function isoDateOf(dateObj) {
   return dateObj.getFullYear() + "-" + String(dateObj.getMonth() + 1).padStart(2, "0") + "-" + String(dateObj.getDate()).padStart(2, "0");

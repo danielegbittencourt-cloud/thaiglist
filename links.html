@@ -180,6 +180,7 @@ h1{font-size:clamp(24px,6vw,34px)}
       <a href="brincadeira.html">Brincadeira</a>
       <a class="tgl-nav-shop" href="lojinha.html">🛍️ Lojinha</a>
       <a href="minha-lista.html">Minha Lista</a>
+      <a href="comunidade.html">👑 Comunidade</a>
       <a href="index.html#sobre">Sobre</a>
     </div>
   </div>
@@ -278,6 +279,36 @@ document.querySelectorAll('.tgl-nav-links a').forEach(function(a){
       else if(window.scrollY<420){acende('inicio');}
     },{rootMargin:'-18% 0px -55% 0px'});
     secoes.forEach(function(s){var el=document.getElementById(s[0]);if(el){obs.observe(el);}});
+  }
+})();
+</script>
+<script id="tgl-ancora-suave">
+/* Âncoras da barra inferior/menu: rola até a seção de verdade (16/12/2026) */
+(function(){
+  function vai(id){
+    var el=document.getElementById(id); if(!el) return false;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-70;
+    window.scrollTo({top:Math.max(y,0),behavior:'smooth'});
+    if(history.replaceState) history.replaceState(null,'','#'+id);
+    return true;
+  }
+  document.querySelectorAll('.tgl-bottomnav a[href*="#"], .tgl-nav-links a[href*="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var href=a.getAttribute('href')||'';
+      var id=href.split('#')[1]; if(!id) return;
+      var pagina=href.split('#')[0];
+      var atual=(location.pathname.split('/').pop()||'index.html');
+      var mesmaPagina=!pagina||pagina===atual||(atual===''&&pagina==='index.html');
+      if(mesmaPagina&&document.getElementById(id)){e.preventDefault();vai(id);}
+    });
+  });
+  /* Chegando de outra página com hash: espera o conteúdo assentar e rola */
+  if(location.hash){
+    var id=location.hash.slice(1);
+    [300,900,1800].forEach(function(t){setTimeout(function(){
+      var el=document.getElementById(id);
+      if(el&&Math.abs(el.getBoundingClientRect().top-70)>120) vai(id);
+    },t);});
   }
 })();
 </script>

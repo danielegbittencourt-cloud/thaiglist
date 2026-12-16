@@ -949,6 +949,32 @@ let checklistState = {
   generatedBlob: null
 };
 
+// Semanas puladas por adiamento oficial: Built in Love não exibiu o EP9
+// (final) em 16/12/2026, por causa da cremação real da Rainha Sirikit
+// (comunicado da Studio Outside Hitters), e retoma na semana seguinte.
+// A contagem semanal anda 1 episódio atrás a partir dessa data e o dia
+// pulado sai da agenda. Decisão da Nelly (16/12): EP9 = final (23/12),
+// EP10 = especial (30/12); o catálogo continua com 10 episódios.
+const SCHEDULE_EXCEPTIONS = {
+  "Built in Love": { skipDates: ["2026-12-16"], offsetFrom: "2026-12-16", offset: -1, epLabels: { 9: "final", 10: "especial" } }
+};
+function isoDateOf(dateObj) {
+  return dateObj.getFullYear() + "-" + String(dateObj.getMonth() + 1).padStart(2, "0") + "-" + String(dateObj.getDate()).padStart(2, "0");
+}
+function episodeOffsetFor(item, dateObj) {
+  const ex = SCHEDULE_EXCEPTIONS[item.title];
+  if (!ex) return 0;
+  return isoDateOf(dateObj) >= ex.offsetFrom ? ex.offset : 0;
+}
+function isSkippedAirDate(item, dateObj) {
+  const ex = SCHEDULE_EXCEPTIONS[item.title];
+  return Boolean(ex && ex.skipDates.includes(isoDateOf(dateObj)));
+}
+function episodeLabelFor(item, epNum) {
+  const ex = SCHEDULE_EXCEPTIONS[item.title];
+  return (ex && ex.epLabels && ex.epLabels[epNum]) || "";
+}
+
 function getChecklistDramaCategory(item) {
   const rawStatus = (item.status || "").trim().toLowerCase();
   const year = Number(item.year) || 0;
@@ -962,7 +988,7 @@ function getChecklistDramaCategory(item) {
     if (item.premiere_date && totalEps > 0) {
       const startTs = new Date(item.premiere_date + "T00:00:00").getTime();
       if (!Number.isNaN(startTs) && Date.now() >= startTs) {
-        const weeks = Math.floor((Date.now() - startTs) / (7 * 24 * 60 * 60 * 1000)) + 1;
+        const weeks = Math.floor((Date.now() - startTs) / (7 * 24 * 60 * 60 * 1000)) + 1 + episodeOffsetFor(item, new Date());
         if (weeks > totalEps) return "completed";
       }
     }

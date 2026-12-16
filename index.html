@@ -2380,6 +2380,32 @@ const collator = new Intl.Collator("pt-BR", {
 
 
 // ========================================
+// SEM CAPA FORA DA VITRINE (16/12/2026)
+// Drama sem poster_url não entra no destaque nem nas primeiras
+// posições das vitrines do topo: vai pro fim da fileira/catálogo
+// padrão, mas continua achável na busca e nos filtros. A regra é
+// pela ausência de poster_url (não é lista fixa): assim que o
+// drama ganhar capa no Supabase, volta a poder aparecer no topo.
+// ========================================
+
+function hasPoster(item) {
+  return !!(
+    item &&
+    typeof item.poster_url === "string" &&
+    item.poster_url.trim()
+  );
+}
+
+// Mantém a ordem recebida, só empurrando os sem capa pro fim.
+function demoteNoPoster(items) {
+  return [
+    ...items.filter(item => hasPoster(item)),
+    ...items.filter(item => !hasPoster(item))
+  ];
+}
+
+
+// ========================================
 // FUNÇÃO PARA CRIAR ELEMENTOS DE TEXTO
 // ========================================
 
@@ -2790,10 +2816,10 @@ function renderCompactSchedule(now) {
 
   const byTime = (a, b) => (a.air_time || "99:99").localeCompare(b.air_time || "99:99");
 
-  // HOJE em destaque
-  const todayItems = series
+  // HOJE em destaque (sem capa vai pro fim da fileira)
+  const todayItems = demoteNoPoster(series
     .filter(item => isDramaScheduledOnWeekDate(item, now))
-    .sort(byTime);
+    .sort(byTime));
   todayBox.innerHTML = "";
   if (!todayItems.length) {
     const msg = document.createElement("p");
@@ -2809,9 +2835,9 @@ function renderCompactSchedule(now) {
   let anyNext = false;
   for (let offset = 1; offset <= 6; offset++) {
     const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
-    const items = series
+    const items = demoteNoPoster(series
       .filter(item => isDramaScheduledOnWeekDate(item, targetDate))
-      .sort(byTime);
+      .sort(byTime));
     items.forEach(item => {
       anyNext = true;
       const mini = document.createElement("a");
@@ -2922,6 +2948,10 @@ function renderWeeklySchedule() {
     const dayA = parseAirDay(a.air_day) ?? 7;
     const dayB = parseAirDay(b.air_day) ?? 7;
     if (selectedScheduleDay === "all" && dayA !== dayB) return dayA - dayB;
+    // Sem capa vai pro fim do dia (sem quebrar o agrupamento por dia)
+    const posterA = hasPoster(a) ? 0 : 1;
+    const posterB = hasPoster(b) ? 0 : 1;
+    if (posterA !== posterB) return posterA - posterB;
     return (a.air_time || "99:99").localeCompare(b.air_time || "99:99");
   });
 
@@ -3696,7 +3726,13 @@ function filterSeries() {
 
   });
 
-  const ordered = sortSeries(filtered);
+  // Navegação padrão (sem busca/filtro): sem capa vai pro fim do
+  // catálogo. Buscando pelo nome ou filtrando, a ordem é a normal —
+  // o drama sem capa continua achável.
+  const browsingDefault = !term && !quickFilter && !hasCatalogFilters();
+  const ordered = browsingDefault
+    ? demoteNoPoster(sortSeries(filtered))
+    : sortSeries(filtered);
 
   showSeries(ordered);
 
@@ -3806,8 +3842,14 @@ async function loadMostListedThisWeek() {
   const { data: rpcData, error: rpcError } = await db.rpc("get_most_listed_weekly");
 
   if (!rpcError && Array.isArray(rpcData) && rpcData.length > 0) {
-    const topRow = rpcData[0];
-    const topDrama = series.find(d => d.id === topRow.drama_id);
+    // Destaque nunca é drama sem capa: pega o mais bem colocado COM pôster
+    const topRow = rpcData.find(row => {
+      const drama = series.find(d => d.id === row.drama_id);
+      return drama && hasPoster(drama);
+    });
+    const topDrama = topRow
+      ? series.find(d => d.id === topRow.drama_id)
+      : null;
     if (topDrama) {
       showFeaturedDrama(topDrama, {
         label: "🔥 EM ALTA NAS LISTAS DA SEMANA",
@@ -3830,20 +3872,19 @@ async function loadMostListedThisWeek() {
       counts.set(r.drama_id, (counts.get(r.drama_id) || 0) + 1);
     });
 
-    let bestId = null;
-    let bestCount = 0;
-    counts.forEach((cnt, id) => {
-      if (cnt > bestCount && series.some(d => d.id === id)) {
-        bestCount = cnt;
-        bestId = id;
-      }
-    });
+    // Ranking por contagem, pulando quem não tem capa
+    const ranked = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([id, cnt]) => ({
+        drama: series.find(d => d.id === id),
+        cnt
+      }))
+      .filter(entry => entry.drama && hasPoster(entry.drama));
 
-    if (bestId !== null) {
-      const topDrama = series.find(d => d.id === bestId);
-      showFeaturedDrama(topDrama, {
+    if (ranked.length > 0) {
+      showFeaturedDrama(ranked[0].drama, {
         label: "🔥 EM ALTA NAS LISTAS DA SEMANA",
-        count: bestCount,
+        count: ranked[0].cnt,
         period: "nos últimos 7 dias"
       });
       return;
@@ -3861,30 +3902,36 @@ async function loadMostListedThisWeek() {
       counts.set(r.drama_id, (counts.get(r.drama_id) || 0) + 1);
     });
 
-    let bestId = null;
-    let bestCount = 0;
-    counts.forEach((cnt, id) => {
-      if (cnt > bestCount && series.some(d => d.id === id)) {
-        bestCount = cnt;
-        bestId = id;
-      }
-    });
+    // Ranking por contagem, pulando quem não tem capa
+    const ranked = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([id, cnt]) => ({
+        drama: series.find(d => d.id === id),
+        cnt
+      }))
+      .filter(entry => entry.drama && hasPoster(entry.drama));
 
-    if (bestId !== null) {
-      const topDrama = series.find(d => d.id === bestId);
-      showFeaturedDrama(topDrama, {
+    if (ranked.length > 0) {
+      showFeaturedDrama(ranked[0].drama, {
         label: "🌷 FAVORITO NAS LISTAS DA COMUNIDADE",
-        count: bestCount,
+        count: ranked[0].cnt,
         period: "no total"
       });
       return;
     }
   }
 
-  // 4) Fallback final: destaque manual (weekly_featured) ou primeiro drama em andamento
-  const weeklySeries = series.filter(item => item.weekly_featured === true);
+  // 4) Fallback final: destaque manual (weekly_featured) ou primeiro
+  // drama em andamento — sempre COM capa
+  const weeklySeries = series.filter(
+    item => item.weekly_featured === true && hasPoster(item)
+  );
   showFeaturedDrama(
-    weeklySeries[0] || series.find(item => getEffectiveStatus(item) === "em andamento"),
+    weeklySeries[0] ||
+      series.find(
+        item => getEffectiveStatus(item) === "em andamento" && hasPoster(item)
+      ) ||
+      series.find(item => hasPoster(item)),
     { label: "🔥 EM ALTA NAS LISTAS DA SEMANA", count: 0 }
   );
 }
@@ -3931,6 +3978,13 @@ function updateFeaturedListButton(item) {
 }
 
 function showFeaturedDrama(item, meta = {}) {
+
+  // Trava final: destaque nunca mostra drama sem capa. Se vier um
+  // sem pôster por algum caminho, troca pelo primeiro com capa.
+  if (item && !hasPoster(item)) {
+    item = series.find(entry => hasPoster(entry)) || null;
+    meta = { ...meta, count: 0 };
+  }
 
   const banner = document.getElementById("featured-banner");
 

@@ -571,11 +571,6 @@ h1{font-size:clamp(24px,6vw,34px)}
         ou só mandar um oi? Me escreve pelo formulário abaixo — sou eu mesma que leio.
       </p>
 
-      <div class="contact-links-row">
-        <!-- Substitua pelos seus contatos oficiais do projeto -->
-        <a href="mailto:contato@thaiglist.com" class="contact-chip">✉️ danielegbittencourt@gmail.com</a>
-              </div>
-
       <form id="contact-form">
         <div class="form-grid">
           <div class="form-group">
@@ -697,7 +692,7 @@ document.getElementById("contact-form").addEventListener("submit", async (e) => 
   if (error) {
     console.error("Erro ao enviar mensagem:", error);
     feedback.classList.add("error");
-    feedback.textContent = "Não foi possível enviar pelo formulário agora. Tente pelo e-mail ou redes acima.";
+    feedback.textContent = "Não foi possível enviar pelo formulário agora. Tente novamente em alguns instantes.";
     return;
   }
 

@@ -1,4 +1,4 @@
-/* ThaiGList i18n PT/ES — preview (não publicado) */
+/* ThaiGList i18n PT/ES */
 (function(){
 var D={
 "Início":"Inicio","Catálogo":"Catálogo","Agenda":"Agenda","Minha Lista":"Mi Lista","Minha lista":"Mi lista",
@@ -102,15 +102,69 @@ var D={
 "Opa, bora brincar?":"¡Ey! ¿Jugamos?","Começar a brincadeira":"Empezar a jugar","Girar a roleta":"Girar la ruleta",
 "Qual ship é você hoje?":"¿Qué ship eres hoy?","Você prefere? — edição GL":"¿Qué prefieres? — edición GL","Roleta da Maratona":"Ruleta del Maratón",
 "??? — gira aí pra descobrir":"??? — gira para descubrir",
-"Hoje":"Hoy","Amanhã":"Mañana","Ontem":"Ayer","Finale":"Final","Episódio final":"Episodio final"
+"Hoje":"Hoy","Amanhã":"Mañana","Ontem":"Ayer","Finale":"Final","Episódio final":"Episodio final",
+"— é um":"— es un",
+". Aqui você encontra séries Girls Love (GL) da Tailândia, monta sua lista do que já assistiu, do que está assistindo e do que quer ver, e acompanha estreias e novos episódios. A escolha do próximo GL é dos fãs. E o ThaiGList sempre será gratuito e acessível a todos.":
+". Aquí encuentras series Girls Love (GL) de Tailandia, armas tu lista de lo que ya viste, lo que estás viendo y lo que quieres ver, y sigues estrenos y episodios nuevos. La elección del próximo GL es de las fans. Y ThaiGList siempre será gratis y accesible para todas.",
+"Notícia quente, Card do Dia das atrizes, batalhas e memes — todo dia no nosso TikTok. Vem acompanhar e comentar com a gente! 💖":
+"Noticias calientes, Card del Día de las actrices, batallas y memes — todos los días en nuestro TikTok. ¡Ven a seguirnos y comentar con nosotras! 💖",
+"Três joguinhos no clima GL pra você se divertir e descobrir qual ship é você hoje. Quiz, \"Você prefere?\" edição GL e a Roleta da Maratona. 💖":
+"Tres jueguitos en clima GL para divertirte y descubrir qué ship eres hoy. Quiz, \"¿Qué prefieres?\" edición GL y la Ruleta del Maratón. 💖",
+"Os comentários abaixo são escritos pela comunidade e podem conter detalhes importantes da história. Comentários marcados com spoiler ficam ocultos por padrão — ler o conteúdo é uma escolha pessoal.":
+"Los comentarios de abajo los escribe la comunidad y pueden contener detalles importantes de la historia. Los comentarios marcados con spoiler quedan ocultos por defecto — leerlos es una elección personal.",
+"Acompanhe quem mais está maratonando, avaliando e comentando Thai GLs, além dos destaques da semana. Clique na foto ou nome para visitar perfis públicos!":
+"Sigue a quienes más están maratoneando, calificando y comentando Thai GL, además de las destacadas de la semana. ¡Toca la foto o el nombre para visitar perfiles públicos!",
+"Sou fã de":"Soy fan del","GL tailandês":"GL tailandés","e sou eu quem cuida do":"y soy quien cuida",
+"— do catálogo, das notícias e de cada detalhe que você vê por aqui.":"— el catálogo, las noticias y cada detalle que ves por aquí.",
+"Criei o site do jeitinho que eu mesma me organizo: eu precisava de um lugar pra acompanhar os lançamentos, saber onde assistir oficialmente e montar minha lista sem me perder no meio de tanta série boa. Se servia pra mim, podia servir pra outras fãs também — e foi assim que o ThaiGList nasceu, feito por uma fã para outras fãs.":
+"Creé el sitio tal como yo misma me organizo: necesitaba un lugar para seguir los estrenos, saber dónde ver oficialmente y armar mi lista sin perderme entre tantas series buenas. Si me servía a mí, podía servirles a otras fans también — y así nació ThaiGList, hecho por una fan para otras fans.",
+"Trabalho a maior parte do tempo em casa, como":"Trabajo la mayor parte del tiempo en casa, como",
+", enquanto cuido da minha família — minha mãe, meu filho e 3 gatos 🐱. É daqui que eu cuido do ThaiGList, meu projeto do coração, onde junto o que amo com o que sei fazer.":
+", mientras cuido a mi familia — mi mamá, mi hijo y 3 gatos 🐱. Desde aquí cuido ThaiGList, mi proyecto del corazón, donde junto lo que amo con lo que sé hacer.",
+"Minha formação é em elétrica: sou":"Mi formación es en electricidad: soy",
+"eletricista / técnica em elétrica":"electricista / técnica en electricidad",
+"e também exerço outras atividades, como entregadora de delivery — igual à Ai-oon de":
+"y también hago otras actividades, como repartidora de delivery — igual que Ai-oon de",
+"🛵. Ou seja, sou uma mulher de muitos ofícios — e o ThaiGList é onde todos eles se encontram com a minha paixão por GL. Quem sabe ainda escreva um livro também? 📖🌷":
+"🛵. O sea, soy una mujer de muchos oficios — y ThaiGList es donde todos se encuentran con mi pasión por el GL. ¿Quién sabe si algún día escribo un libro también? 📖🌷",
+"Obrigada por estar aqui. Cada cadastro, cada comentário e cada lista montada me mostra que vale a pena continuar. A casa é sua — monta sua lista e fica à vontade. 💜":
+"Gracias por estar aquí. Cada registro, cada comentario y cada lista armada me muestra que vale la pena seguir. Esta es tu casa — arma tu lista y ponte cómoda. 💜",
+"Manter o site no ar, catalogar novas séries, conferir cada notícia e montar os posts leva tempo — e café, muito café. Se o ThaiGList te ajuda a acompanhar seus GLs favoritos, considere me pagar um cafézinho. Qualquer apoio me ajuda a continuar.":
+"Mantener el sitio en línea, catalogar series nuevas, verificar cada noticia y armar los posts lleva tiempo — y café, mucho café. Si ThaiGList te ayuda a seguir tus GL favoritos, considera invitarme un cafecito. Cualquier apoyo me ayuda a seguir.",
+"Encontrou alguma informação desatualizada, quer sugerir um novo drama GL, relatar um bug ou só mandar um oi? Me escreve pelo formulário abaixo — sou eu mesma que leio.":
+"¿Encontraste información desactualizada, quieres sugerir un drama GL nuevo, reportar un error o solo saludar? Escríbeme por el formulario de abajo — lo leo yo misma.",
+"Coisinhas feitas e escolhidas por fãs, pra fãs de GL. O ThaiGList é gratuito e sempre será — a lojinha é só um jeito de apoiar o projeto e deixar sua coleção ainda mais bonita. 💜":
+"Cositas hechas y elegidas por fans, para fans del GL. ThaiGList es gratis y siempre lo será — la tiendita es solo una forma de apoyar el proyecto y dejar tu colección aún más bonita. 💜",
+"Sua coleção de GL, agora no papel: calendário de 2027, checklist com 98 GLs pra marcar os assistidos, páginas de fan meeting, aniversários das atrizes e planejamento financeiro mês a mês. PDF pra imprimir em casa ou usar no tablet.":
+"Tu colección de GL, ahora en papel: calendario de 2027, checklist con 98 GL para marcar los vistos, páginas de fan meeting, cumpleaños de las actrices y planificación financiera mes a mes. PDF para imprimir en casa o usar en la tablet.",
+"Links de afiliada: comprando por aqui você apoia o ThaiGList sem pagar nada a mais 💜 A gente só indica o que combina com a nossa coleção — nada de produto pirata com foto de atriz.":
+"Enlaces de afiliada: comprando por aquí apoyas a ThaiGList sin pagar nada de más 💜 Solo recomendamos lo que combina con nuestra colección — nada de productos piratas con foto de actriz.",
+"Três joguinhos GL pra você — descobrir seu ship do dia, responder uns “você prefere?” bem capciosos e girar a roleta da maratona. Sem prêmios, só deboche e coração acelerado.":
+"Tres jueguitos GL para ti — descubrir tu ship del día, responder unos “¿qué prefieres?” bien tramposos y girar la ruleta del maratón. Sin premios, solo diversión y corazón acelerado.",
+"Três joguinhos pra descobrir seu ship, testar seu coração e girar a roleta. Escolhe um jogo aí, vai.":
+"Tres jueguitos para descubrir tu ship, poner a prueba tu corazón y girar la ruleta. Elige un juego, dale.",
+"Qual ship é você hoje? — 5 perguntinhas, zero vergonha":"¿Qué ship eres hoy? — 5 preguntitas, cero vergüenza",
+"Você prefere? — edição GL, escolhas difíceis":"¿Qué prefieres? — edición GL, elecciones difíciles",
+"Roleta da maratona — o destino escolhe por você":"Ruleta del maratón — el destino elige por ti",
+"Responde com o coração (ou com o caos, eu não julgo… julgo um pouquinho). No final eu revelo qual casal GL combina com seu humor de hoje.":
+"Responde con el corazón (o con el caos, no juzgo… juzgo un poquito). Al final te revelo qué pareja GL combina con tu humor de hoy.",
+"Oito dilemas de fã de GL. Escolhe um lado e eu comento sua decisão — com carinho e uma pitada de deboche.":
+"Ocho dilemas de fan del GL. Elige un lado y comento tu decisión — con cariño y una pizca de burla.",
+"Não sabe o que assistir (ou reassistir pela décima vez)? Gira e aceita o destino. Cada giro vem com uma missãozinha pra cumprir.":
+"¿No sabes qué ver (o volver a ver por décima vez)? Gira y acepta el destino. Cada giro trae una misioncita para cumplir.",
+"THAIGLIST — Feito pra brincar com você — depois a gente volta pro trabalho. @thaiglist •":
+"THAIGLIST — Hecho para jugar contigo — después volvemos al trabajo. @thaiglist •"
+
 };
 var P=[[/^(\d+) séries?$/,"$1 series"],[/^(\d+) episódios?$/,"$1 episodios"],[/^EP(\d+) hoje$/,"EP$1 hoy"],
 [/^Hoje às (\d+h\d*)$/,"Hoy a las $1"],[/^Amanhã às (\d+h\d*)$/,"Mañana a las $1"],
 [/^(\d+) desbloqueadas$/,"$1 desbloqueadas"],[/^Filtrar \((\d+)\)$/,"Filtrar ($1)"],
 [/^Remover "(.+)" da sua lista\?$/,'¿Quitar "$1" de tu lista?']];
 var lang=localStorage.getItem("tg_lang")||"pt";
-function tr(s){var t=s.trim();if(!t)return s;if(D[t])return s.replace(t,D[t]);
- for(var i=0;i<P.length;i++){if(P[i][0].test(t))return s.replace(t,t.replace(P[i][0],P[i][1]));}return s;}
+function tr(s){var t=s.trim().replace(/\s+/g," ");if(!t)return s;
+ var lead=/^\s/.test(s)?" ":"",trail=/\s$/.test(s)?" ":"";
+ if(D[t])return lead+D[t]+trail;
+ for(var i=0;i<P.length;i++){if(P[i][0].test(t))return lead+t.replace(P[i][0],P[i][1])+trail;}return s;}
 function walk(root){if(lang!=="es")return;
  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var n;
  while(n=w.nextNode()){if(n.parentElement&&/SCRIPT|STYLE/.test(n.parentElement.tagName))continue;

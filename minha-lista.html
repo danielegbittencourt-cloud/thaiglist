@@ -566,6 +566,11 @@ footer {
     align-items: stretch;
   }
 }
+
+/* Aviso de erro ao salvar (toast) */
+.tgl-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:9999;max-width:min(92vw,420px);background:#1d1220;color:#fff;border:1px solid #f55dab;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;line-height:1.4;text-align:center;box-shadow:0 10px 32px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.tgl-toast.show{opacity:1;transform:translate(-50%,0)}
+.tgl-toast a{color:#ff8cc9;text-decoration:underline}
 </style>
 <style id="paginas-internas">
 /* ===== PÁGINAS INTERNAS — visual da inicial (16/12/2026) ===== */
@@ -923,8 +928,35 @@ function buildRowControls(entry) {
     if (!error) {
       entry.status = newStatus;
       renderMyList();
+    } else {
+      console.error("Erro ao atualizar status:", error);
+      select.value = entry.status;
+      showSaveErrorToast();
     }
   });
+
+
+// Aviso visível quando salvar na lista falha (sessão expirada etc.)
+function showSaveErrorToast() {
+  let toast = document.getElementById("tgl-save-toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "tgl-save-toast";
+    toast.className = "tgl-toast";
+    toast.setAttribute("role", "alert");
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = 'Não salvou — faça login de novo 🌷 <a href="conta.html">Entrar</a>';
+  toast.classList.add("show");
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove("show"), 6000);
+}
+async function revalidateSessionUserId() {
+  try {
+    const { data } = await db.auth.getSession();
+    return data?.session?.user?.id || null;
+  } catch (e) { return null; }
+}
 
   const removeBtn = document.createElement("button");
   removeBtn.type = "button";
@@ -932,6 +964,9 @@ function buildRowControls(entry) {
   removeBtn.textContent = "Remover";
 
   removeBtn.addEventListener("click", async () => {
+    const title = entry.dramas?.title || entry.title || "esta série";
+    if (!window.confirm(`Remover "${title}" da sua lista?`)) return;
+    removeBtn.disabled = true;
     const { error } = await db
       .from("user_drama_list")
       .delete()
@@ -940,6 +975,10 @@ function buildRowControls(entry) {
     if (!error) {
       myEntries = myEntries.filter(item => item.id !== entry.id);
       renderMyList();
+    } else {
+      console.error("Erro ao remover:", error);
+      removeBtn.disabled = false;
+      showSaveErrorToast();
     }
   });
 

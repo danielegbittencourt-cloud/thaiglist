@@ -1,0 +1,142 @@
+/* ThaiGList i18n PT/ES — preview (não publicado) */
+(function(){
+var D={
+"Início":"Inicio","Catálogo":"Catálogo","Agenda":"Agenda","Minha Lista":"Mi Lista","Minha lista":"Mi lista",
+"Lojinha":"Tiendita","Comunidade":"Comunidad","Sobre":"Nosotros","Brincadeira":"Juegos","No TikTok":"En TikTok",
+"Entrar / Cadastrar":"Entrar / Registrarse","Entrar":"Entrar","Sair":"Salir","Minha Conta":"Mi Cuenta",
+"Carregando...":"Cargando...","Ver detalhes":"Ver detalles","← Catálogo":"← Catálogo","Em breve por aqui 🌷":"Muy pronto por aquí 🌷",
+"Todos":"Todos","⊞ Cards":"⊞ Tarjetas","☰ Lista":"☰ Lista","▤ Tabela":"▤ Tabla",
+"Seu catálogo de GLs tailandeses 💜":"Tu catálogo de GL tailandeses 💜","🔴 NO AR":"🔴 EN VIVO",
+"Monte sua lista de GLs 💜":"Arma tu lista de GL 💜",
+"Marque o que quer assistir, o que está assistindo e o que já concluiu — e saiba onde assistir oficialmente.":"Marca lo que quieres ver, lo que estás viendo y lo que ya terminaste — y entérate de dónde verlo oficialmente.",
+"Criar conta grátis":"Crear cuenta gratis","✨ DESTAQUE DA SEMANA":"✨ DESTACADO DE LA SEMANA",
+"Carregando destaque...":"Cargando destacado...","Descubra o drama em destaque desta semana.":"Descubre el drama destacado de esta semana.",
+"+ Minha Lista":"+ Mi Lista","📅 Agenda Semanal":"📅 Agenda Semanal",
+"Episódios novos exibidos semanalmente nas plataformas oficiais (horário de Brasília)":"Episodios nuevos cada semana en las plataformas oficiales (hora de Brasilia)",
+"✨ Hoje":"✨ Hoy","Carregando agenda de hoje... 🌷":"Cargando la agenda de hoy... 🌷","Ver semana toda ▾":"Ver toda la semana ▾",
+"A seguir":"A continuación","Dom":"Dom","Seg":"Lun","Ter":"Mar","Qua":"Mié","Qui":"Jue","Sex":"Vie","Sáb":"Sáb",
+"Carregando agenda semanal... 🌷":"Cargando agenda semanal... 🌷","Explore o catálogo":"Explora el catálogo",
+"📺 Em andamento":"📺 En emisión","⏳ Estreias / Em breve":"⏳ Estrenos / Muy pronto","✓ Finalizadas":"✓ Finalizadas",
+"💜 Na minha lista":"💜 En mi lista","Filtrar ▾":"Filtrar ▾","▶️ Onde assistir":"▶️ Dónde ver","🎭 Gênero":"🎭 Género","📅 Ano":"📅 Año",
+"✕ Limpar filtros":"✕ Limpiar filtros","Exibir como:":"Mostrar como:","Organizar por:":"Ordenar por:",
+"Ano (mais recentes)":"Año (más recientes)","Título (A–Z)":"Título (A–Z)","Elenco principal (A–Z)":"Elenco principal (A–Z)",
+"Ship / Casal (A–Z)":"Ship / Pareja (A–Z)","Carregando catálogo... 🌷":"Cargando catálogo... 🌷",
+"Seguir @thaiglist no TikTok 🎵":"Seguir a @thaiglist en TikTok 🎵","💖 Quiz: Qual ship é você hoje?":"💖 Quiz: ¿Qué ship eres hoy?",
+"🎭 Você prefere?":"🎭 ¿Qué prefieres?","🎡 Roleta da Maratona":"🎡 Ruleta del Maratón","Quero jogar! 🎲":"¡Quiero jugar! 🎲",
+"Sobre o ThaiGList":"Sobre ThaiGList","💜 Sobre a ADM":"💜 Sobre la ADM",
+"🔎 Buscar série, atriz ou ship...":"🔎 Buscar serie, actriz o ship...",
+"Minha Lista 🌷":"Mi Lista 🌷","Entre na sua conta para ver e gerenciar sua lista de dramas.":"Entra a tu cuenta para ver y gestionar tu lista de dramas.",
+"Ir para Minha Conta →":"Ir a Mi Cuenta →","Quero assistir":"Quiero ver","Assistindo":"Viendo","Concluído":"Terminado",
+"Exibir":"Mostrar","🖼️ Gerar Checklist":"🖼️ Generar Checklist","Carregando sua lista... 🌷":"Cargando tu lista... 🌷",
+"🌷 Seu Checklist de GLs":"🌷 Tu Checklist de GL","🏆 Exibir conquistas e badges na imagem":"🏆 Mostrar logros e insignias en la imagen",
+"Gerando seu checklist em imagem...":"Generando tu checklist en imagen...","⬇️ Baixar imagem (PNG)":"⬇️ Descargar imagen (PNG)",
+"📤 Compartilhar":"📤 Compartir","𝕏 Postar no X":"𝕏 Publicar en X","📸 Postar no Instagram":"📸 Publicar en Instagram",
+"👑 Comunidade":"👑 Comunidad","Comunidade ThaiGList":"Comunidad ThaiGList",
+"Rankings, hall da fama e as fãs mais ativas 🌷":"Rankings, salón de la fama y las fans más activas 🌷",
+"Carregando perfil... 🌷":"Cargando perfil... 🌷","Criar conta":"Crear cuenta","Nome de exibição":"Nombre visible",
+"E-mail":"Correo electrónico","Senha":"Contraseña","Entrar 🌷":"Entrar 🌷","ou":"o","Continuar com Google":"Continuar con Google",
+"Fã do ThaiGList":"Fan de ThaiGList","Membro da comunidade ThaiGList":"Miembro de la comunidad ThaiGList",
+"✏️ Editar perfil":"✏️ Editar perfil","Sair da conta":"Salir de la cuenta","💕 Casal preferido (Ship)":"💕 Pareja favorita (Ship)",
+"Não definido":"Sin definir","⭐ Série favorita":"⭐ Serie favorita","Não definida":"Sin definir",
+"📋 Resumo da lista":"📋 Resumen de la lista","Ver lista completa →":"Ver lista completa →","Total na lista":"Total en la lista",
+"✓ Concluídos":"✓ Terminados","▶ Assistindo":"▶ Viendo","♡ Quero assistir":"♡ Quiero ver",
+"📺 Episódios assistidos":"📺 Episodios vistos","💬 Avaliações feitas":"💬 Reseñas hechas","🏆 Badges e conquistas":"🏆 Insignias y logros",
+"Como você quer ser chamada no ThaiGList":"Cómo quieres que te llamen en ThaiGList","Mínimo 6 caracteres":"Mínimo 6 caracteres",
+"Detalhes da série":"Detalles de la serie","Detalhe do drama":"Detalle del drama","Carregando informações... 🌷":"Cargando información... 🌷",
+"Avaliações e comentários":"Reseñas y comentarios","★ Sem avaliações ainda • Seja a primeira a avaliar 💜":"★ Aún sin reseñas • Sé la primera en opinar 💜",
+"Aviso de spoilers:":"Aviso de spoilers:","Quer avaliar este GL e compartilhar sua opinião com outras fãs?":"¿Quieres calificar este GL y compartir tu opinión con otras fans?",
+"Entrar ou criar conta no ThaiGList →":"Entrar o crear cuenta en ThaiGList →","Sua nota para este drama":"Tu nota para este drama",
+"🚨 Este comentário contém spoiler":"🚨 Este comentario contiene spoiler","Publicar comentário 🌷":"Publicar comentario 🌷",
+"Carregando comentários...":"Cargando comentarios...","Escreva o que achou da história, química do casal, atuação...":"Escribe qué te pareció la historia, la química de la pareja, la actuación...",
+"THAIGLIST • COMUNIDADE & RANKINGS":"THAIGLIST • COMUNIDAD Y RANKINGS","Destaques da Comunidade 🌷":"Destacadas de la Comunidad 🌷",
+"Carregando seu perfil...":"Cargando tu perfil...","🔥 Ranking Semanal • Mais GLs Adicionados":"🔥 Ranking Semanal • Más GL agregados",
+"Últimos 7 dias • Clique no perfil para visitar":"Últimos 7 días • Toca el perfil para visitarlo",
+"👑 Hall da Fama • Ranking Total":"👑 Salón de la Fama • Ranking Total","Acumulado geral da comunidade":"Acumulado general de la comunidad",
+"📚 Maior Lista de Séries":"📚 Lista de Series más Grande","Quem tem mais GLs adicionados na lista no total":"Quién tiene más GL agregados en su lista en total",
+"🎬 Maratonistas de Episódios":"🎬 Maratonistas de Episodios","Maior número de episódios assistidos no total":"Mayor número de episodios vistos en total",
+"⭐ Maior Avaliadora":"⭐ Mayor Reseñadora","Quem mais avaliou séries com notas no catálogo":"Quién más calificó series en el catálogo",
+"💬 Maior Comentarista":"💬 Mayor Comentarista","Quem mais deixou comentários e opiniões nas séries":"Quién más dejó comentarios y opiniones en las series",
+"🏆 Série Mais Bem Avaliada da Semana":"🏆 Serie Mejor Calificada de la Semana",
+"ThaiGList © 2026 • Feito com carinho para fãs de Thai GL 🌷":"ThaiGList © 2026 • Hecho con cariño para fans del Thai GL 🌷",
+"Sobre a ADM":"Sobre la ADM","Sobre a ADM 💜":"Sobre la ADM 💜","Oi, eu sou a Nelly 💜":"Hola, soy Nelly 💜",
+"📰 ThaiGList News":"📰 ThaiGList News","✨ Spotlight":"✨ Spotlight","📅 Agenda da Semana":"📅 Agenda de la Semana",
+"Quer apoiar meu trabalho? ☕🌷":"¿Quieres apoyar mi trabajo? ☕🌷","Copiar chave":"Copiar clave","Fale comigo 💌":"Escríbeme 💌",
+"Seu nome ou @":"Tu nombre o @","Seu e-mail (para resposta)":"Tu correo (para responderte)","Assunto":"Asunto","Mensagem":"Mensaje",
+"Enviar mensagem 🌷":"Enviar mensaje 🌷","🛍️ Lojinha do ThaiGList":"🛍️ Tiendita de ThaiGList","✨ Destaque":"✨ Destacado",
+"— preço de lançamento":"— precio de lanzamiento","Quero o meu planner 💖":"Quiero mi planner 💖","Achadinhos de fã":"Hallazgos de fan",
+"ThaiGList — feito por fãs, em português e gratuitamente.":"ThaiGList — hecho por fans, gratis.",
+"Voltar pro catálogo":"Volver al catálogo","← Voltar pro catálogo":"← Volver al catálogo","BRINCADEIRA GL":"JUEGOS GL",
+"Editar Perfil":"Editar Perfil","← Voltar para Minha Conta":"← Volver a Mi Cuenta","Editar perfil ✏️":"Editar perfil ✏️",
+"Personalize suas informações, favoritos, redes sociais e privacidade.":"Personaliza tu información, favoritos, redes sociales y privacidad.",
+"Enviar nova foto do aparelho":"Subir una foto nueva del dispositivo","Ou cole o link (URL) da foto":"O pega el enlace (URL) de la foto",
+"Nome de usuário / exibição":"Nombre de usuario / visible","Bio / Sobre você (opcional)":"Bio / Sobre ti (opcional)",
+"💕 Favoritos":"💕 Favoritos","Casal preferido (Ship)":"Pareja favorita (Ship)","Série favorita":"Serie favorita",
+"Selecione uma série do catálogo...":"Elige una serie del catálogo...","📱 Redes sociais":"📱 Redes sociales",
+"🔒 Privacidade e conta":"🔒 Privacidad y cuenta","Permitir que outras pessoas visitem meu perfil público":"Permitir que otras personas visiten mi perfil público",
+"Mostrar meu nome e foto nas avaliações e comentários":"Mostrar mi nombre y foto en reseñas y comentarios",
+"E-mail da conta (somente leitura)":"Correo de la cuenta (solo lectura)","Salvar alterações 🌷":"Guardar cambios 🌷","Cancelar":"Cancelar",
+"Seu nome no ThaiGList":"Tu nombre en ThaiGList","Conte um pouco sobre seus gostos em GLs...":"Cuéntanos un poco sobre tus gustos en GL...",
+"Remover":"Quitar","Salvar na Minha Lista":"Guardar en Mi Lista","Adicionar à lista":"Agregar a la lista",
+"Não salvou — faça login de novo 🌷":"No se guardó — inicia sesión de nuevo 🌷",
+"Quero assistir ♡":"Quiero ver ♡","Assistindo ▶":"Viendo ▶","Concluído ✓":"Terminado ✓",
+"Em andamento":"En emisión","Finalizada":"Finalizada","Em breve":"Muy pronto","Onde assistir":"Dónde ver",
+"Sinopse":"Sinopsis","Elenco":"Elenco","Gênero":"Género","Ano":"Año","Episódios":"Episodios","Compartilhar":"Compartir",
+"Brincadeira GL":"Juegos GL","📺 Catálogo de GLs":"📺 Catálogo de GL","✅ Minha Lista":"✅ Mi Lista",
+"🗓️ Estreias e episódios":"🗓️ Estrenos y episodios","Acompanhe as novidades no nosso Instagram:":"Sigue las novedades en nuestro Instagram:",
+"catálogo feito por fãs, para fãs de GL tailandês":"catálogo hecho por fans, para fans del GL tailandés",
+"não é uma rede social":"no es una red social","O ThaiGList":"ThaiGList",
+"🔒 Apenas membros com":"🔒 Solo miembros con","perfil público":"perfil público","ativado aparecem nos rankings.":"activado aparecen en los rankings.",
+"As novidades do mundo GL, conferidas antes de postar — sem passar vergonha.":"Las novedades del mundo GL, verificadas antes de publicar.",
+"Um destaque por dia pra conhecer melhor as atrizes que a gente admira.":"Un destacado por día para conocer mejor a las actrices que admiramos.",
+"O que estreia e o que tem episódio novo, pra ninguém perder nada.":"Qué se estrena y qué tiene episodio nuevo, para no perderse nada.",
+"💜 Cada apoio ajuda a manter o ThaiGList gratuito e sem anúncios invasivos":"💜 Cada apoyo ayuda a mantener ThaiGList gratis y sin anuncios invasivos",
+"Escolha a forma mais prática para você contribuir:":"Elige la forma más práctica de contribuir:",
+"⚡ Apoiar via Pix (Chave Aleatória)":"⚡ Apoyar vía Pix (clave aleatoria)","Chave Pix Aleatória (EVP) ou LivePix:":"Clave Pix aleatoria (EVP) o LivePix:",
+"📺 Sugestão de série ou atualização de dados":"📺 Sugerencia de serie o actualización de datos",
+"🛠️ Relatar erro ou problema técnico":"🛠️ Reportar un error o problema técnico","💬 Dúvida geral ou parceria":"💬 Duda general o alianza",
+"☕ Sobre apoio / doação":"☕ Sobre apoyo / donación","Como devemos te chamar?":"¿Cómo debemos llamarte?",
+"Escreva sua sugestão, dúvida ou detalhe do drama...":"Escribe tu sugerencia, duda o detalle del drama...",
+"Kit de photocards":"Kit de photocards","Pra montar sua coleção das suas atrizes favoritas e trocar com as amigas do fandom.":"Para armar tu colección de tus actrices favoritas e intercambiar con amigas del fandom.",
+"Álbum de photocards":"Álbum de photocards","Álbum com bolsos pra guardar seus cards organizadinhos, ship por ship.":"Álbum con bolsillos para guardar tus tarjetas organizadas, ship por ship.",
+"Caneca dorameira":"Taza doramera","Pra acompanhar o episódio novo com café (ou chá, a gente não julga).":"Para acompañar el episodio nuevo con café (o té, no juzgamos).",
+"Opa, bora brincar?":"¡Ey! ¿Jugamos?","Começar a brincadeira":"Empezar a jugar","Girar a roleta":"Girar la ruleta",
+"Qual ship é você hoje?":"¿Qué ship eres hoy?","Você prefere? — edição GL":"¿Qué prefieres? — edición GL","Roleta da Maratona":"Ruleta del Maratón",
+"??? — gira aí pra descobrir":"??? — gira para descubrir",
+"Hoje":"Hoy","Amanhã":"Mañana","Ontem":"Ayer","Finale":"Final","Episódio final":"Episodio final"
+};
+var P=[[/^(\d+) séries?$/,"$1 series"],[/^(\d+) episódios?$/,"$1 episodios"],[/^EP(\d+) hoje$/,"EP$1 hoy"],
+[/^Hoje às (\d+h\d*)$/,"Hoy a las $1"],[/^Amanhã às (\d+h\d*)$/,"Mañana a las $1"],
+[/^(\d+) desbloqueadas$/,"$1 desbloqueadas"],[/^Filtrar \((\d+)\)$/,"Filtrar ($1)"],
+[/^Remover "(.+)" da sua lista\?$/,'¿Quitar "$1" de tu lista?']];
+var lang=localStorage.getItem("tg_lang")||"pt";
+function tr(s){var t=s.trim();if(!t)return s;if(D[t])return s.replace(t,D[t]);
+ for(var i=0;i<P.length;i++){if(P[i][0].test(t))return s.replace(t,t.replace(P[i][0],P[i][1]));}return s;}
+function walk(root){if(lang!=="es")return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var n;
+ while(n=w.nextNode()){if(n.parentElement&&/SCRIPT|STYLE/.test(n.parentElement.tagName))continue;
+  if(!n.__pt)n.__pt=n.nodeValue;var v=tr(n.__pt);if(v!==n.nodeValue)n.nodeValue=v;}
+ root.querySelectorAll&&root.querySelectorAll("[placeholder]").forEach(function(el){
+  if(!el.__ph)el.__ph=el.placeholder;el.placeholder=tr(el.__ph);});}
+function restore(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;
+ while(n=w.nextNode()){if(n.__pt)n.nodeValue=n.__pt;}
+ document.querySelectorAll("[placeholder]").forEach(function(el){if(el.__ph)el.placeholder=el.__ph;});}
+function apply(){document.documentElement.lang=lang==="es"?"es":"pt-BR";
+ document.querySelectorAll(".tg-lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang);});
+ if(lang==="es")walk(document.body);else restore();}
+var css=".tg-lang{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px;flex:none}"+
+".tg-lang button{border:0;background:transparent;color:#cfc9dd;font:inherit;font-weight:700;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer}"+
+".tg-lang button.on{background:linear-gradient(90deg,#f55dab,#cd66d3);color:#fff}"+
+"@media(max-width:760px){.tg-lang button{padding:5px 8px;font-size:11px}}";
+function init(){var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+ var box=document.createElement("div");box.className="tg-lang";box.setAttribute("role","group");box.setAttribute("aria-label","Idioma");
+ ["pt","es"].forEach(function(l){var b=document.createElement("button");b.dataset.l=l;b.textContent=l.toUpperCase();
+  b.onclick=function(){lang=l;localStorage.setItem("tg_lang",l);apply();};box.appendChild(b);});
+ var nav=document.querySelector(".tgl-nav-inner");
+ if(nav){var burger=nav.querySelector(".tgl-nav-burger");nav.insertBefore(box,burger||null);}
+ else{box.style.cssText="position:fixed;top:10px;right:12px;z-index:9999;background:rgba(16,13,24,.9)";document.body.appendChild(box);}
+ apply();
+ new MutationObserver(function(ms){if(lang!=="es")return;ms.forEach(function(m){
+   m.addedNodes.forEach(function(nd){if(nd.nodeType===1)walk(nd);else if(nd.nodeType===3&&nd.parentElement)walk(nd.parentElement);});});
+ }).observe(document.body,{childList:true,subtree:true});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();

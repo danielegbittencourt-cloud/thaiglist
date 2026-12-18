@@ -1142,38 +1142,43 @@ async function initPremiereAlert() {
   const status = document.getElementById("premiere-alert-status");
   if (!toggle || !currentUser) return;
   const localKey = "tg_alert_premieres_" + currentUser.id;
-  // Estado salvo: coluna profiles.alert_premieres (quando existir) ou preferência local
+  // Estado salvo: coluna profiles.alert_premieres (quando existir),
+  // metadados da conta (persiste no servidor sem depender da coluna)
+  // ou preferência local neste aparelho.
+  toggle.checked = typeof currentUser.user_metadata?.alert_premieres === "boolean"
+    ? currentUser.user_metadata.alert_premieres
+    : safeStorage.getItem(localKey) === "1";
   try {
     const { data, error } = await db.from("profiles").select("alert_premieres").eq("id", currentUser.id).maybeSingle();
     if (!error && data && typeof data.alert_premieres === "boolean") toggle.checked = data.alert_premieres;
-    else toggle.checked = safeStorage.getItem(localKey) === "1";
-  } catch (e) { toggle.checked = safeStorage.getItem(localKey) === "1"; }
+  } catch (e) { /* mantém metadados/local */ }
 
   toggle.onchange = async () => {
     const on = toggle.checked;
     toggle.disabled = true;
     status.textContent = "";
-    let saved = false;
+    // Salva já neste aparelho: o botão nunca volta sozinho.
+    safeStorage.setItem(localKey, on ? "1" : "0");
+    let saved = safeStorage.getItem(localKey) === (on ? "1" : "0");
+    // Persiste na conta (metadados do usuário) — vale em qualquer aparelho.
     try {
-      const { error } = await db.from("profiles").update({ alert_premieres: on }).eq("id", currentUser.id);
-      saved = !error;
-    } catch (e) { saved = false; }
-    // Registra também a preferência com e-mail para o disparo (vale com ou sem a coluna)
-    {
-      try {
-        const { error } = await db.from("contact_messages").insert({
-          user_id: currentUser.id,
-          name: currentUser.user_metadata?.full_name || "ThaiGList",
-          email: currentUser.email || "",
-          subject: on ? "alert_premieres:on" : "alert_premieres:off",
-          message: "Preferência de alerta de estreias: " + (on ? "ativado" : "desativado")
-        });
-        saved = saved || !error;
-      } catch (e) { /* mantém resultado anterior */ }
-    }
+      const { data, error } = await db.auth.updateUser({ data: { alert_premieres: on } });
+      if (!error && data?.user) { currentUser = data.user; saved = true; }
+    } catch (e) { /* mantém local */ }
+    // Coluna oficial, quando o SQL tiver rodado (best-effort).
+    try { await db.from("profiles").update({ alert_premieres: on }).eq("id", currentUser.id); } catch (e) {}
+    // Registro com e-mail para o disparo (best-effort).
+    try {
+      await db.from("contact_messages").insert({
+        user_id: currentUser.id,
+        name: currentUser.user_metadata?.full_name || "ThaiGList",
+        email: currentUser.email || "",
+        subject: on ? "alert_premieres:on" : "alert_premieres:off",
+        message: "Preferência de alerta de estreias: " + (on ? "ativado" : "desativado")
+      });
+    } catch (e) {}
     toggle.disabled = false;
     if (saved) {
-      safeStorage.setItem(localKey, on ? "1" : "0");
       status.textContent = on ? "Alerta ativado 💜" : "Alerta desativado.";
     } else {
       toggle.checked = !on;

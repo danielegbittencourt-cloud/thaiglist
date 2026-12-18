@@ -572,18 +572,22 @@ footer {
 .tgl-toast.show{opacity:1;transform:translate(-50%,0)}
 .tgl-toast a{color:#ff8cc9;text-decoration:underline}
 
-    .premiere-alert{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,rgba(245,93,171,.16),rgba(205,102,211,.08));border:1px solid rgba(245,93,171,.35);border-radius:16px;padding:16px 18px;margin:0 0 18px}
-    .premiere-alert h2{font-size:17px;margin:0 0 4px;color:#fff}
-    .premiere-alert p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
-    .premiere-alert .pa-status{font-size:13px;color:#ff8cc9;margin-top:6px;min-height:1em}
-    .pa-switch{position:relative;flex:0 0 auto;width:44px;height:25px}
+    .premiere-alert{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;background:linear-gradient(135deg,rgba(245,93,171,.13),rgba(205,102,211,.06));border:1px solid rgba(245,93,171,.30);border-radius:999px;padding:6px 10px 6px 14px;margin:0 0 12px}
+    .premiere-alert.open{border-radius:16px;padding-bottom:10px}
+    .pa-head{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1.2;padding:4px 0;cursor:pointer}
+    .pa-chevron{color:#ff8cc9;font-size:11px;transition:transform .2s}
+    .premiere-alert.open .pa-chevron{transform:rotate(180deg)}
+    .pa-detail{flex-basis:100%;padding:2px 4px 2px}
+    .premiere-alert p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+    .premiere-alert .pa-status{font-size:12px;color:#ff8cc9;margin-top:4px}
+    .premiere-alert .pa-status:empty{display:none}
+    .pa-switch{position:relative;flex:0 0 auto;width:38px;height:22px}
     .pa-switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
     .pa-track{position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.18);transition:.2s}
-    .pa-track::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s}
+    .pa-track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
     .pa-switch input:checked + .pa-track{background:#f55dab}
-    .pa-switch input:checked + .pa-track::after{transform:translateX(19px)}
+    .pa-switch input:checked + .pa-track::after{transform:translateX(16px)}
     .pa-switch input:focus-visible + .pa-track{outline:2px solid #ff8cc9;outline-offset:2px}
-    @media(max-width:560px){.premiere-alert{padding:14px}.premiere-alert h2{font-size:16px}}
 </style>
 <style id="paginas-internas">
 /* ===== PÁGINAS INTERNAS — visual da inicial (16/12/2026) ===== */
@@ -801,16 +805,18 @@ h1{font-size:clamp(24px,6vw,34px)}
 
     <div id="list-content" hidden>
       
-      <section class="premiere-alert" aria-labelledby="premiere-alert-title">
-        <div>
-          <h2 id="premiere-alert-title">🔔 Alerta de estreias</h2>
-          <p>Me avisa quando sair data oficial dos GLs da minha lista. Você recebe um e-mail. Só isso, sem spam.</p>
-          <div class="pa-status" id="premiere-alert-status" role="status"></div>
-        </div>
+      <section class="premiere-alert" id="premiere-alert">
+        <button type="button" class="pa-head" id="premiere-alert-info" aria-expanded="false" aria-controls="premiere-alert-detail">
+          <span>🔔 Alerta de estreias</span><span class="pa-chevron" aria-hidden="true">▾</span>
+        </button>
         <label class="pa-switch">
           <input type="checkbox" id="premiere-alert-toggle" aria-label="Alerta de estreias">
           <span class="pa-track"></span>
         </label>
+        <div class="pa-detail" id="premiere-alert-detail" hidden>
+          <p>Me avisa quando sair data oficial dos GLs da minha lista. Você recebe um e-mail. Só isso, sem spam.</p>
+          <div class="pa-status" id="premiere-alert-status" role="status"></div>
+        </div>
       </section>
       <div class="toolbar">
         <div class="status-tabs" id="status-tabs">
@@ -1141,6 +1147,18 @@ async function initPremiereAlert() {
   const toggle = document.getElementById("premiere-alert-toggle");
   const status = document.getElementById("premiere-alert-status");
   if (!toggle || !currentUser) return;
+  // Explicação fechada por padrão: só abre ao clicar no sininho/título.
+  const infoBtn = document.getElementById("premiere-alert-info");
+  const detail = document.getElementById("premiere-alert-detail");
+  const alertBox = document.getElementById("premiere-alert");
+  if (infoBtn && detail && alertBox) {
+    infoBtn.onclick = () => {
+      const open = detail.hidden;
+      detail.hidden = !open;
+      alertBox.classList.toggle("open", open);
+      infoBtn.setAttribute("aria-expanded", String(open));
+    };
+  }
   const localKey = "tg_alert_premieres_" + currentUser.id;
   // Estado salvo: coluna profiles.alert_premieres (quando existir),
   // metadados da conta (persiste no servidor sem depender da coluna)

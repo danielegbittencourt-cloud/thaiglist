@@ -1,8 +1,8 @@
 /* ThaiGList i18n PT/ES */
 (function(){
 var D={
-"🔔 Alerta de estreias":"🔔 Alerta de estrenos",
-"Me avisa quando sair data oficial dos GLs da minha lista. Você recebe um e-mail. Só isso, sem spam.":"Avísame cuando salga la fecha oficial de los GL de mi lista. Recibes un correo. Solo eso, sin spam.",
+"🔔 Alertas por e-mail":"🔔 Alertas por correo",
+"Me avisa por e-mail: quando sair data oficial de estreia dos GLs da minha lista e nos dias em que tem episódio novo deles. Sem spam.":"Avísame por correo: cuando salga la fecha oficial de estreno de los GL de mi lista y los días en que hay episodio nuevo de ellos. Sin spam.",
 "Alerta ativado 💜":"Alerta activado 💜","Alerta desativado.":"Alerta desactivado.",
 "Início":"Inicio","Catálogo":"Catálogo","Agenda":"Agenda","Minha Lista":"Mi Lista","Minha lista":"Mi lista",
 "Lojinha":"Tiendita","Comunidade":"Comunidad","Sobre":"Nosotros","Brincadeira":"Juegos","No TikTok":"En TikTok",

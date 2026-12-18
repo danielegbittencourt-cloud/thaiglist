@@ -1158,8 +1158,8 @@ async function initPremiereAlert() {
       const { error } = await db.from("profiles").update({ alert_premieres: on }).eq("id", currentUser.id);
       saved = !error;
     } catch (e) { saved = false; }
-    if (!saved) {
-      // Coluna ainda não criada no banco: registra a preferência para o disparo ler
+    // Registra também a preferência com e-mail para o disparo (vale com ou sem a coluna)
+    {
       try {
         const { error } = await db.from("contact_messages").insert({
           user_id: currentUser.id,
@@ -1168,8 +1168,8 @@ async function initPremiereAlert() {
           subject: on ? "alert_premieres:on" : "alert_premieres:off",
           message: "Preferência de alerta de estreias: " + (on ? "ativado" : "desativado")
         });
-        saved = !error;
-      } catch (e) { saved = false; }
+        saved = saved || !error;
+      } catch (e) { /* mantém resultado anterior */ }
     }
     toggle.disabled = false;
     if (saved) {

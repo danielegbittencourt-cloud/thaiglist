@@ -419,6 +419,22 @@ h1{font-size:clamp(24px,6vw,34px)}
   .tgl-nav-burger{padding:0 10px}
 }
 </style>
+<style id="menu-uma-linha-desktop">
+/* Menu em uma linha só no desktop/laptop (19/12/2026): nada de "Sobre"
+   caindo pra segunda linha. No celular (<=820px) continua o hambúrguer. */
+@media(min-width:821px){
+  .tgl-nav-inner{flex-wrap:nowrap!important}
+  .tgl-nav-links{flex-wrap:nowrap!important;gap:2px;min-width:0}
+  .tgl-nav-links a{white-space:nowrap;padding:8px 10px;font-size:14.5px}
+  .tgl-nav .user-nav{flex-wrap:nowrap!important}
+}
+@media(min-width:821px) and (max-width:1120px){
+  .tgl-nav-inner{padding:8px 12px;gap:6px}
+  .tgl-nav-links a{padding:8px 7px;font-size:13.5px}
+  .tgl-nav .user-nav a{padding:0 10px;font-size:12.5px}
+  .tgl-nav #user-name{display:none}
+}
+</style>
 </head>
 <body>
 <!-- MENU PRINCIPAL (páginas internas, 16/12/2026) -->

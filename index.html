@@ -2096,13 +2096,32 @@ h1{font-size:clamp(24px,6vw,34px)}
 }
 </style>
 <style id="destaque-rostos-inteiros">
-/* Destaque com rostos inteiros (19/12/2026): o pôster entra inteiro
-   (contain), sem o corte do cover que cortava os rostos no laptop. */
-.featured-netflix{background:radial-gradient(420px 240px at 88% 45%,rgba(240,91,168,.16),transparent 70%),#100d18}
-.featured-netflix .featured-bg{width:40%;top:10px;height:calc(100% - 20px);object-fit:contain;object-position:right center;-webkit-mask-image:none;mask-image:none}
-.featured-netflix .featured-overlay{background:linear-gradient(90deg,#100d18 0%,rgba(16,13,24,.98) 34%,rgba(16,13,24,.62) 52%,rgba(16,13,24,.20) 68%,transparent 84%),linear-gradient(0deg,rgba(16,13,24,.35) 0%,transparent 45%)}
+/* Destaque — pôster emoldurado (19/12/2026): card vertical à direita,
+   com respiro das bordas, cantos arredondados e sombra suave. O pôster
+   entra inteiro (contain) dentro da moldura 2:3, sem cortar rostos;
+   o fundo em degradê rosa/lilás preenche qualquer sobra com elegância. */
+.featured-netflix{background:radial-gradient(460px 260px at 86% 45%,rgba(240,91,168,.20),transparent 70%),radial-gradient(340px 220px at 70% 90%,rgba(205,102,211,.12),transparent 70%),#100d18}
+.featured-netflix .featured-bg{
+  top:50%;right:34px;bottom:auto;transform:translateY(-50%) rotate(1.2deg);
+  height:min(88%,252px);width:auto;aspect-ratio:2/3;
+  object-fit:contain;object-position:center;
+  background:linear-gradient(160deg,#2a1c3d,#1a1228);
+  border-radius:14px;border:1px solid rgba(255,183,220,.35);
+  box-shadow:0 18px 42px rgba(0,0,0,.55),0 0 0 6px rgba(240,91,168,.07),0 0 34px rgba(240,91,168,.22);
+  -webkit-mask-image:none;mask-image:none;z-index:1}
+.featured-netflix .featured-overlay{z-index:0;background:linear-gradient(90deg,#100d18 0%,rgba(16,13,24,.98) 36%,rgba(16,13,24,.55) 56%,rgba(16,13,24,.14) 72%,transparent 88%),linear-gradient(0deg,rgba(16,13,24,.35) 0%,transparent 45%)}
+.featured-netflix .featured-content{max-width:min(62%,620px)}
 @media(max-width:820px){
-  .featured-netflix .featured-bg{width:48%;object-fit:contain;object-position:right center}
+  .featured-netflix .featured-bg{right:16px;height:min(82%,206px);border-radius:12px;transform:translateY(-50%) rotate(1deg)}
+  .featured-netflix .featured-content{max-width:calc(100% - 168px)}
+  .featured-netflix #featured-title{max-width:100%}
+  .featured-netflix #featured-synopsis{max-width:100%}
+}
+@media(max-width:430px){
+  .featured-netflix .featured-bg{right:12px;height:min(78%,188px)}
+  .featured-netflix .featured-content{max-width:calc(100% - 150px);padding-right:2px}
+  .featured-netflix .featured-actions{flex-wrap:wrap;gap:6px}
+  .featured-netflix .featured-btn,.featured-netflix #featured-button{padding:8px 11px;font-size:11.5px}
 }
 </style>
 </head>

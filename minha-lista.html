@@ -415,20 +415,31 @@ table.list-table tbody tr.clickable-row:hover .table-title-text {
   width: 100%;
   max-width: 740px;
   max-height: 92vh;
+  max-height: 92dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   background: var(--surface);
   border: 1px solid #6a4285;
   border-radius: 20px;
-  padding: 22px;
+  padding: 0 22px 22px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
 }
 
+/* Topo fixo: X de fechar visível ao rolar o modal (mobile) */
 .checklist-modal-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin: 0 -22px 14px;
+  padding: 14px 22px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid rgba(245, 93, 171, 0.25);
+  border-radius: 20px 20px 0 0;
 }
 
 .checklist-modal-top h3 {
@@ -438,15 +449,21 @@ table.list-table tbody tr.clickable-row:hover .table-title-text {
 }
 
 .modal-close-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface-light);
+  width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 93, 171, 0.55);
+  background: rgba(245, 93, 171, 0.16);
   color: #ffffff;
-  font-size: 18px;
-  cursor: pointer;
-  flex-shrink: 0;
+  font-size: 22px; font-weight: bold; line-height: 1;
+  cursor: pointer; flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 560px) {
+  .checklist-modal-backdrop { padding: 8px; }
+  .checklist-modal { max-height: 96dvh; padding: 0 14px 16px; border-radius: 16px; }
+  .checklist-modal-top { margin: 0 -14px 12px; padding: 10px 14px; border-radius: 16px 16px 0 0; }
+  .checklist-modal-top h3 { font-size: 16px; }
 }
 
 .modal-close-btn:hover {
@@ -1415,7 +1432,7 @@ async function prepareChecklistData() {
     try {
       const lang = window.TGBadges.LANG();
       const badges = await window.TGBadges.loadForUser(db, currentUser.id, {});
-      allBadges = badges.map(b => ({ icon: b.icon, title: b[lang][0], unlocked: b.unlocked }));
+      allBadges = badges.map(b => ({ id: b.id, icon: b.icon, title: b[lang][0], unlocked: b.unlocked }));
     } catch (e) { console.error("Badges checklist:", e); }
   }
 
@@ -1638,6 +1655,121 @@ function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
   return lines;
 }
 
+/* Ícones dos badges desenhados em vetor no canvas: emoji via fillText
+   não renderiza no Safari/iOS (círculos rosa vazios). Um desenho único
+   por badge, branco sobre o degradê rosa/lilás; cinza-roxo se bloqueado. */
+function drawBadgeIconCanvas(ctx, id, cx, cy, r, unlocked) {
+  const fg = unlocked ? "#ffffff" : "#8a739e";
+  const bg = unlocked ? "#e754a9" : "#e9e2f2";
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(r / 17, r / 17);
+  ctx.strokeStyle = fg;
+  ctx.fillStyle = fg;
+  ctx.lineWidth = 2.1;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  const P = pts => { ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); };
+  const line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  const circ = (x, y, rad, fill) => { ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); fill ? ctx.fill() : ctx.stroke(); };
+  const rr = (x, y, w, h, rad) => { ctx.beginPath();
+    ctx.moveTo(x + rad, y); ctx.lineTo(x + w - rad, y); ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad); ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad); ctx.quadraticCurveTo(x, y, x + rad, y); ctx.closePath(); };
+  const heart = (x, y, s) => { ctx.beginPath();
+    ctx.moveTo(x, y + 5.2 * s);
+    ctx.bezierCurveTo(x - 7.5 * s, y - 0.5 * s, x - 4.6 * s, y - 6.4 * s, x, y - 2.8 * s);
+    ctx.bezierCurveTo(x + 4.6 * s, y - 6.4 * s, x + 7.5 * s, y - 0.5 * s, x, y + 5.2 * s);
+    ctx.closePath(); ctx.fill(); };
+  const star = (x, y, rad) => { ctx.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? rad * 0.46 : rad;
+      const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.closePath(); ctx.fill(); };
+  const check = (x, y, s) => { ctx.beginPath(); ctx.moveTo(x - 4 * s, y); ctx.lineTo(x - 1.2 * s, y + 3 * s); ctx.lineTo(x + 4.4 * s, y - 3.4 * s); ctx.stroke(); };
+  const num = t => { ctx.font = "bold 9.5px Arial, sans-serif"; ctx.textAlign = "center"; ctx.fillText(t, 0, 3.4); };
+
+  switch (id) {
+    case "primeira-lista":
+      line(-8, -6, 1, -6); line(-8, 0, 1, 0); line(-8, 6, 1, 6);
+      line(6.5, -3.5, 6.5, 3.5); line(3, 0, 10, 0); break;
+    case "ship-coracao": heart(-3.6, 1.5, 0.92); heart(4.4, -2.6, 0.66); break;
+    case "alerta-ligado":
+      ctx.beginPath(); ctx.moveTo(-6.5, 5); ctx.quadraticCurveTo(-6.5, -5, 0, -7);
+      ctx.quadraticCurveTo(6.5, -5, 6.5, 5); ctx.closePath(); ctx.stroke();
+      line(-8, 5, 8, 5); circ(0, 8.6, 1.9, true); circ(0, -8.6, 1.4, true); break;
+    case "perfil-completo":
+      circ(-2.2, -4.6, 3.6); ctx.beginPath(); ctx.arc(-2.2, 8.5, 6, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+      check(5.6, 4.6, 0.95); break;
+    case "colecionadora-10": rr(-8.5, -6.5, 17, 13, 2.5); ctx.stroke(); num("10"); break;
+    case "colecionadora-50":
+      P([[-8.5, -3], [8.5, -3], [6.4, 7.5], [-6.4, 7.5]]); ctx.closePath(); ctx.stroke();
+      line(-8.5, 1.6, 8.5, 1.6); ctx.beginPath(); ctx.arc(0, -3, 5.6, Math.PI, 0); ctx.stroke(); break;
+    case "colecionadora-100":
+      line(-8.5, -5.5, 8.5, -5.5); line(-6, -5.5, -6, 5); line(0, -5.5, 0, 5); line(6, -5.5, 6, 5);
+      line(-8.5, 8, 8.5, 8); P([[-8.5, -5.5], [0, -10], [8.5, -5.5]]); ctx.stroke(); break;
+    case "exploradora":
+      circ(0, 0, 8.6); P([[0, -6.4], [2.2, 0], [0, 6.4], [-2.2, 0]]); ctx.closePath(); ctx.fill(); break;
+    case "cacadora-estreias": circ(0, 0, 8.4); circ(0, 0, 4.6); circ(0, 0, 1.6, true); break;
+    case "organizada":
+      line(-8, -5.5, 8, -5.5); line(-8, 0, 8, 0); line(-8, 5.5, 8, 5.5);
+      circ(-3.4, -5.5, 2.5, true); circ(3.8, 0, 2.5, true); circ(-1, 5.5, 2.5, true);
+      ctx.fillStyle = bg; circ(-3.4, -5.5, 1, true); circ(3.8, 0, 1, true); circ(-1, 5.5, 1, true); break;
+    case "maratonista": P([[-4.6, -7.6], [7.4, 0], [-4.6, 7.6]]); ctx.closePath(); ctx.fill(); break;
+    case "maratonista-lenda":
+      P([[-5.6, -8], [5.6, -8], [4.6, 0.5], [-4.6, 0.5]]); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-6.6, -4.6, 2.9, Math.PI * 0.5, Math.PI * 1.55); ctx.stroke();
+      ctx.beginPath(); ctx.arc(6.6, -4.6, 2.9, Math.PI * 1.45, Math.PI * 0.5); ctx.stroke();
+      line(0, 0.5, 0, 5); line(-4.6, 8.4, 4.6, 8.4); star(0, -4, 2.6); break;
+    case "final-feliz":
+      rr(-8.6, -1.5, 17.2, 9.5, 1.8); ctx.stroke();
+      P([[-8.6, -1.5], [-7.2, -8], [9.4, -5.4], [8.6, -1.5]]); ctx.closePath(); ctx.stroke();
+      line(-4.6, -7.4, -3.4, -2.2); line(0.4, -6.7, 1.6, -1.9); line(5.4, -6, 6.4, -1.7); break;
+    case "veterana":
+      rr(-8, -6.5, 16, 14.5, 2); ctx.stroke(); line(-8, -1.8, 8, -1.8);
+      line(-4.4, -9.4, -4.4, -4.4); line(4.4, -9.4, 4.4, -4.4);
+      circ(-3.8, 2.8, 1.3, true); circ(0.6, 2.8, 1.3, true); circ(4.8, 2.8, 1.3, true); break;
+    case "primeira-opiniao":
+      P([[-1.5, 8.4], [-1.5, -0.5], [1.2, -7.6], [4.6, -7.6], [3.6, -2.4], [8.2, -2.4], [6.8, 8.4]]);
+      ctx.closePath(); ctx.stroke(); rr(-8.4, -0.5, 4.6, 8.9, 1.2); ctx.stroke(); break;
+    case "avaliadora": star(0, 0.4, 8.8); break;
+    case "comentarista":
+      rr(-8.8, -7, 17.6, 11.6, 4); ctx.stroke();
+      P([[-3.6, 4.6], [-3.6, 9.4], [2.2, 4.6]]); ctx.stroke();
+      circ(-4.2, -1.2, 1.35, true); circ(0, -1.2, 1.35, true); circ(4.2, -1.2, 1.35, true); break;
+    case "lili-reporter":
+      rr(-3.4, -9.6, 6.8, 11.6, 3.4); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -0.6, 6.6, Math.PI * 0.08, Math.PI * 0.92); ctx.stroke();
+      line(0, 6, 0, 9.4); line(-4.2, 9.4, 4.2, 9.4); break;
+    case "divulgadora":
+      P([[-9.2, 0.6], [9.4, -8.4], [3.4, 8.8], [0.4, 2.6]]); ctx.closePath(); ctx.stroke();
+      line(0.4, 2.6, 9.4, -8.4); break;
+    case "divulgadora-rosa":
+      P([[-8.6, -2.6], [5.8, -8.2], [5.8, 6.4], [-8.6, 1.6]]); ctx.closePath(); ctx.stroke();
+      line(-4.6, 2.2, -3.2, 8.8); ctx.beginPath(); ctx.arc(7.6, -0.9, 3.4, -0.9, 0.9); ctx.stroke(); break;
+    case "divulgadora-lilas":
+      ctx.save(); ctx.rotate(-0.7); rr(-9.6, -3.6, 10.6, 7.2, 3.6); ctx.stroke();
+      rr(-1, -3.6, 10.6, 7.2, 3.6); ctx.stroke(); ctx.restore(); break;
+    case "embaixadora":
+      P([[-8.8, 6.4], [-9.4, -4.6], [-4.2, 0.6], [0, -7.6], [4.2, 0.6], [9.4, -4.6], [8.8, 6.4]]);
+      ctx.closePath(); ctx.stroke(); line(-8.8, 9.6, 8.8, 9.6);
+      circ(-9.4, -6.8, 1.5, true); circ(0, -9.8, 1.5, true); circ(9.4, -6.8, 1.5, true); break;
+    case "fundadora":
+      line(-6.4, -9.6, -6.4, 9.6);
+      P([[-6.4, -9.2], [7.6, -5.4], [-6.4, -1.4]]); ctx.closePath(); ctx.fill(); break;
+    case "noite-estreia":
+      circ(-1.6, 0, 8.2, true); ctx.fillStyle = bg; circ(2.6, -2.8, 7, true);
+      ctx.fillStyle = fg; star(6.8, 5.6, 3.2); break;
+    case "coracao-thaiglist":
+      P([[-6.8, -2.6], [-7.6, -8.8], [-2.8, -5.8]]); ctx.closePath(); ctx.fill();
+      P([[6.8, -2.6], [7.6, -8.8], [2.8, -5.8]]); ctx.closePath(); ctx.fill();
+      circ(0, 0.8, 7.6); circ(-2.9, -0.4, 1.15, true); circ(2.9, -0.4, 1.15, true);
+      heart(0, 4.6, 0.42); break;
+    default: star(0, 0, 8);
+  }
+  ctx.restore();
+}
+
 async function renderChecklistCanvas() {
   const previewFrame = document.getElementById("checklist-preview-frame");
   const statusEl = document.getElementById("checklist-share-status");
@@ -1672,7 +1804,7 @@ async function renderChecklistCanvas() {
   }));
 
   const airingBlock = airingList.length > 0
-    ? { label: "📺 Em Exibição", items: airingList, isAiring: true }
+    ? { label: "Em Exibição", items: airingList, isAiring: true }
     : null;
 
   const numCols = 3;
@@ -1772,7 +1904,7 @@ async function renderChecklistCanvas() {
   ctx.textAlign = "left";
   ctx.fillStyle = "#ff8cc9";
   ctx.font = "bold 15px Arial, sans-serif";
-  ctx.fillText("CHECKLIST OFICIAL DE GLS 🌷", textX, headerY + 40);
+  ctx.fillText("CHECKLIST OFICIAL DE GLS", textX, headerY + 40);
 
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 41px Arial, sans-serif";
@@ -1790,11 +1922,29 @@ async function renderChecklistCanvas() {
 
   ctx.fillStyle = "#d9c8f5";
   ctx.font = "15.5px Arial, sans-serif";
-  ctx.fillText(
-    `${activeCount} de ${eligible.length} séries marcadas como assistindo ou concluídas`,
-    textX,
-    headerY + 112
-  );
+  const subtitleText = `${activeCount} de ${eligible.length} séries marcadas`;
+  ctx.fillText(subtitleText, textX, headerY + 112);
+
+  // Legenda das cores do check: rosa = concluído, roxo = assistindo.
+  // Série finalizada pode estar roxa se a usuária ainda está assistindo
+  // (ex.: Love On Hire e Shades) — a cor é o progresso dela, não a exibição.
+  let legendX = textX + ctx.measureText(subtitleText).width + 22;
+  [["#e64596", "concluído"], ["#8b5cf6", "assistindo"]].forEach(([color, label]) => {
+    drawRoundedRect(ctx, legendX, headerY + 99, 15, 15, 3.5);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(legendX + 3.5, headerY + 106.5);
+    ctx.lineTo(legendX + 6.5, headerY + 110.5);
+    ctx.lineTo(legendX + 11.5, headerY + 102.5);
+    ctx.stroke();
+    ctx.fillStyle = "#d9c8f5";
+    ctx.font = "bold 13.5px Arial, sans-serif";
+    ctx.fillText(label, legendX + 21, headerY + 112);
+    legendX += 21 + ctx.measureText(label).width + 20;
+  });
 
   // Barra de progresso compacta
   const barX = textX, barY = headerY + 126, barW = canvasWidth - 72 - textX - 92, barH = 12;
@@ -1826,7 +1976,13 @@ async function renderChecklistCanvas() {
     ctx.textAlign = "left";
     ctx.fillStyle = "#b82e78";
     ctx.font = "bold 13.5px Arial, sans-serif";
-    ctx.fillText(`🏆 CONQUISTAS E BADGES — ${unlockedBadgesImg.length} de ${allBadgesImg.length} desbloqueadas`, 54, badgeBoxY + 25);
+    ctx.beginPath(); ctx.arc(62, badgeBoxY + 20, 11, 0, Math.PI * 2);
+    const starGrad = ctx.createLinearGradient(51, badgeBoxY + 9, 73, badgeBoxY + 31);
+    starGrad.addColorStop(0, "#f55dab"); starGrad.addColorStop(1, "#cd66d3");
+    ctx.fillStyle = starGrad; ctx.fill();
+    drawBadgeIconCanvas(ctx, "avaliadora", 62, badgeBoxY + 20, 11, true);
+    ctx.fillStyle = "#b82e78";
+    ctx.fillText(`CONQUISTAS E BADGES — ${unlockedBadgesImg.length} de ${allBadgesImg.length} desbloqueadas`, 80, badgeBoxY + 25);
 
     const cellW = (canvasWidth - 72 - 24) / badgeCols;
     displayBadges.forEach((b, idx) => {
@@ -1849,9 +2005,8 @@ async function renderChecklistCanvas() {
       }
       ctx.fill();
 
+      drawBadgeIconCanvas(ctx, b.id, cx, cy, 17, b.unlocked);
       ctx.textAlign = "center";
-      ctx.font = "17px Arial, sans-serif";
-      ctx.fillText(b.icon, cx, cy + 6);
 
       ctx.fillStyle = b.unlocked ? "#2a1745" : "#9c88b3";
       ctx.font = "bold 11px Arial, sans-serif";
@@ -1900,7 +2055,7 @@ async function renderChecklistCanvas() {
 
   ctx.fillStyle = "#fff0f8";
   ctx.font = "15px Arial, sans-serif";
-  ctx.fillText("Monte sua lista de Thai GLs, acompanhe lançamentos e compartilhe com suas amigas 🌷", canvasWidth / 2, footerY + 59);
+  ctx.fillText("Monte sua lista de Thai GLs, acompanhe lançamentos e compartilhe com suas amigas", canvasWidth / 2, footerY + 59);
 
   const dataUrl = canvas.toDataURL("image/png");
   checklistState.generatedDataUrl = dataUrl;

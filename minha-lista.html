@@ -398,48 +398,64 @@ table.list-table tbody tr.clickable-row:hover .table-title-text {
   transform: translateY(-1px);
 }
 
+/* Modal checklist: estrutura fixa p/ iOS — backdrop sem rolagem própria,
+   header (X) sempre visível, só o corpo rola. z-index acima das navs (999/1000). */
 .checklist-modal-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(7, 4, 13, 0.88);
   backdrop-filter: blur(6px);
-  z-index: 250;
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
-  overflow-y: auto;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
 }
+.checklist-modal-backdrop[hidden] { display: none; }
 
 .checklist-modal {
   width: 100%;
   max-width: 740px;
+  height: 100%;
   max-height: 92vh;
   max-height: 92dvh;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid #6a4285;
   border-radius: 20px;
-  padding: 0 22px 22px;
+  padding: 0;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
 }
 
-/* Topo fixo: X de fechar visível ao rolar o modal (mobile) */
+/* Header fixo (fora da área que rola): X sempre visível */
 .checklist-modal-top {
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 0 -22px 14px;
+  margin: 0;
   padding: 14px 22px 12px;
   background: var(--surface);
   border-bottom: 1px solid rgba(245, 93, 171, 0.25);
   border-radius: 20px 20px 0 0;
+}
+
+/* Corpo: única área rolável do modal */
+.checklist-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 14px 22px 22px;
 }
 
 .checklist-modal-top h3 {
@@ -460,9 +476,10 @@ table.list-table tbody tr.clickable-row:hover .table-title-text {
   -webkit-tap-highlight-color: transparent;
 }
 @media (max-width: 560px) {
-  .checklist-modal-backdrop { padding: 8px; }
-  .checklist-modal { max-height: 96dvh; padding: 0 14px 16px; border-radius: 16px; }
-  .checklist-modal-top { margin: 0 -14px 12px; padding: 10px 14px; border-radius: 16px 16px 0 0; }
+  .checklist-modal-backdrop { padding: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .checklist-modal { max-height: 96dvh; max-height: 96svh; border-radius: 16px; }
+  .checklist-modal-top { padding: 10px 14px; border-radius: 16px 16px 0 0; }
+  .checklist-modal-body { padding: 12px 14px 16px; }
   .checklist-modal-top h3 { font-size: 16px; }
 }
 
@@ -895,6 +912,7 @@ h1{font-size:clamp(24px,6vw,34px)}
       <button type="button" class="modal-close-btn" id="close-checklist-btn" aria-label="Fechar">✕</button>
     </div>
 
+    <div class="checklist-modal-body" id="checklist-modal-body">
     <div class="checklist-bg-picker">
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:#ffffff;font-weight:bold;">
         <input type="checkbox" id="checklist-show-badges" checked style="width:16px;height:16px;accent-color:var(--pink);cursor:pointer;">
@@ -922,6 +940,7 @@ h1{font-size:clamp(24px,6vw,34px)}
     </div>
 
     <div class="checklist-share-status" id="checklist-share-status"></div>
+    </div><!-- /checklist-modal-body -->
   </div>
 </div>
 
@@ -2080,9 +2099,35 @@ const shareXLink = document.getElementById("share-x-link");
 const shareIgBtn = document.getElementById("share-ig-btn");
 const checklistShareStatus = document.getElementById("checklist-share-status");
 
+/* Trava de rolagem do fundo (iOS ignora só overflow:hidden no body):
+   fixa o body na posição atual e restaura ao fechar. */
+let checklistScrollY = 0;
+function lockBodyScroll() {
+  checklistScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+  document.body.style.position = "fixed";
+  document.body.style.top = `-${checklistScrollY}px`;
+  document.body.style.left = "0";
+  document.body.style.right = "0";
+  document.body.style.width = "100%";
+}
+function unlockBodyScroll() {
+  document.documentElement.style.overflow = "";
+  document.body.style.overflow = "";
+  document.body.style.position = "";
+  document.body.style.top = "";
+  document.body.style.left = "";
+  document.body.style.right = "";
+  document.body.style.width = "";
+  window.scrollTo(0, checklistScrollY);
+}
+
 openChecklistBtn.addEventListener("click", async () => {
   checklistBackdrop.hidden = false;
-  document.body.style.overflow = "hidden";
+  lockBodyScroll();
+  const modalBody = document.getElementById("checklist-modal-body");
+  if (modalBody) modalBody.scrollTop = 0;
   await prepareChecklistData();
   await renderChecklistCanvas();
 });
@@ -2093,7 +2138,7 @@ checklistShowBadges.addEventListener("change", async () => {
 
 function closeChecklistModal() {
   checklistBackdrop.hidden = true;
-  document.body.style.overflow = "";
+  unlockBodyScroll();
 }
 
 closeChecklistBtn.addEventListener("click", closeChecklistModal);

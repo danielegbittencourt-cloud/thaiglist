@@ -1094,7 +1094,7 @@ function renderRankList(containerId, items, unitSingular, unitPlural) {
           <span class="rank-pos">${idx + 1}º</span>
           <a href="${profileHref}" class="user-profile-link" title="Visitar perfil de ${escapeHtml(item.name)}">
             ${renderAvatar(item.avatar_url, item.name, "user-avatar-sm")}
-            <span class="rank-name">${escapeHtml(item.name)}</span>
+            <span class="rank-name">${escapeHtml(item.name)}</span><span class="tg-mini-slot" data-uid="${escapeHtml(item.id)}"></span>
           </a>
         </div>
         <span class="rank-value">${count} ${label}</span>
@@ -1125,7 +1125,7 @@ function renderWeeklySection(weeklyAdders) {
         <div class="podium-medal">${medals[i]} ${i + 1}º Lugar</div>
         <a href="${profileHref}" class="podium-profile-link" title="Visitar perfil de ${escapeHtml(u.name)}">
           ${renderAvatar(u.avatar_url, u.name, "user-avatar-lg")}
-          <p class="podium-name">${escapeHtml(u.name)}</p>
+          <p class="podium-name">${escapeHtml(u.name)}<span class="tg-mini-slot" data-uid="${escapeHtml(u.id)}"></span></p>
         </a>
         <span class="podium-score">+${count} ${count === 1 ? "GL na semana" : "GLs na semana"}</span>
       </div>
@@ -1196,6 +1196,21 @@ async function loadCommunityData() {
   renderRankList("list-watchers", data.top_watchers || [], "ep assistido", "eps assistidos");
   renderRankList("list-raters", data.top_raters || [], "avaliação", "avaliações");
   renderRankList("list-commenters", data.top_commenters || [], "comentário", "comentários");
+  injectMiniBadges();
+}
+
+/* Mini-badges (máx. 3) ao lado do nome nos rankings */
+async function injectMiniBadges() {
+  if (!window.TGBadges) return;
+  const slots = [...document.querySelectorAll(".tg-mini-slot[data-uid]")];
+  const ids = [...new Set(slots.map(el => el.dataset.uid).filter(Boolean))].slice(0, 30);
+  for (const uid of ids) {
+    try {
+      const badges = await window.TGBadges.loadForUser(db, uid, {});
+      const html = window.TGBadges.miniHtml(badges);
+      if (html) slots.filter(el => el.dataset.uid === uid).forEach(el => { el.innerHTML = html; });
+    } catch (e) { /* sem mini-badge, sem poluir */ }
+  }
 }
 
 async function setupUserPrivacyControl() {
@@ -1680,5 +1695,6 @@ async function setupCoupleVoting() {
   });
 })();
 </script>
+<script src="badges.js"></script>
 <script src="i18n.js"></script></body>
 </html>

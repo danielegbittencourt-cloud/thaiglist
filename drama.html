@@ -2134,6 +2134,8 @@ loadDrama();
     btn.addEventListener('click',async function(){
       var title=(document.querySelector('.information h2')||{}).textContent||'ThaiGList';
       var data={title:title+' — ThaiGList',text:'Olha esse GL no ThaiGList: '+title+' 💜',url:location.href};
+      var dramaId=new URLSearchParams(location.search).get('id');
+      if(window.TGBadges&&typeof db!=='undefined')window.TGBadges.recordShare(db,dramaId);
       if(navigator.share){ try{await navigator.share(data)}catch(e){} return; }
       try{ await navigator.clipboard.writeText(data.url);
         btn.innerHTML='<span class="share-ico" aria-hidden="true">✓</span> Link copiado!';
@@ -2200,5 +2202,6 @@ loadDrama();
   });
 })();
 </script>
+<script src="badges.js"></script>
 <script src="i18n.js"></script></body>
 </html>

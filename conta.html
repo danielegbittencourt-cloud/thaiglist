@@ -926,7 +926,7 @@ h1{font-size:clamp(24px,6vw,34px)}
           <span id="badges-counter" style="font-size: 12.5px; color: var(--muted);">0 desbloqueadas</span>
         </div>
 
-        <div class="badges-grid" id="badges-grid"></div>
+        <div id="badges-root"></div>
       </div>
 
     </section>
@@ -1080,77 +1080,17 @@ function buildSocialLink(platform, rawValue) {
   return a;
 }
 
-function renderBadges(stats, commentsCount, profile) {
-  const badges = [
-    {
-      icon: "🌷",
-      title: "Primeiros Passos",
-      desc: "Adicionou o 1º GL na lista",
-      unlocked: stats.total >= 1
-    },
-    {
-      icon: "🎬",
-      title: "Maratonista GL",
-      desc: "Concluiu 5 ou mais séries",
-      unlocked: stats.completed >= 5
-    },
-    {
-      icon: "👑",
-      title: "Rainha dos GLs",
-      desc: "Concluiu 15 ou mais séries",
-      unlocked: stats.completed >= 15
-    },
-    {
-      icon: "📚",
-      title: "Colecionadora",
-      desc: "20+ dramas salvos na lista",
-      unlocked: stats.total >= 20
-    },
-    {
-      icon: "💬",
-      title: "Crítica da Comunidade",
-      desc: "Publicou 1 ou mais avaliações",
-      unlocked: commentsCount >= 1
-    },
-    {
-      icon: "💕",
-      title: "Shipper Oficial",
-      desc: "Definiu um casal preferido",
-      unlocked: Boolean((profile?.favorite_ship || "").trim())
-    }
-  ];
-
-  const grid = document.getElementById("badges-grid");
+async function renderBadgesSection(targetUserId, profile, isOwnProfile) {
+  const root = document.getElementById("badges-root");
   const counter = document.getElementById("badges-counter");
-  grid.innerHTML = "";
-
-  let unlockedCount = 0;
-
-  badges.forEach(b => {
-    if (b.unlocked) unlockedCount++;
-
-    const card = document.createElement("div");
-    card.className = "badge-item" + (b.unlocked ? "" : " locked");
-
-    const icon = document.createElement("div");
-    icon.className = "badge-icon";
-    icon.textContent = b.icon;
-
-    const info = document.createElement("div");
-    const title = document.createElement("div");
-    title.className = "badge-title";
-    title.textContent = b.title;
-
-    const desc = document.createElement("div");
-    desc.className = "badge-desc";
-    desc.textContent = b.desc;
-
-    info.append(title, desc);
-    card.append(icon, info);
-    grid.appendChild(card);
-  });
-
-  counter.textContent = `${unlockedCount} de ${badges.length} desbloqueadas`;
+  if (!root || !window.TGBadges) return;
+  try {
+    const badges = await window.TGBadges.loadForUser(db, targetUserId, { profile });
+    const unlocked = window.TGBadges.render(root, badges);
+    const lang = window.TGBadges.LANG();
+    counter.textContent = unlocked + " " + window.TGBadges.T[lang].of + " " + badges.length + " " + window.TGBadges.T[lang].unlocked;
+    if (isOwnProfile) window.TGBadges.toastNew(targetUserId, badges);
+  } catch (e) { console.error("Badges:", e); }
 }
 
 async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
@@ -1321,7 +1261,7 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   const totalReviews = commentsCount || 0;
   document.getElementById("stat-reviews").textContent = totalReviews;
 
-  renderBadges(stats, totalReviews, profile);
+  renderBadgesSection(targetUserId, profile, isOwnProfile);
 
   document.getElementById("own-account-actions").hidden = !isOwnProfile;
   document.getElementById("view-full-list-link").hidden = !isOwnProfile;
@@ -1514,5 +1454,6 @@ initAccountPage();
   });
 })();
 </script>
+<script src="badges.js"></script>
 <script src="i18n.js"></script></body>
 </html>

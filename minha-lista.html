@@ -834,6 +834,12 @@ h1{font-size:clamp(24px,6vw,34px)}
           <div class="pa-status" id="premiere-alert-status" role="status"></div>
         </div>
       </section>
+      <section class="premiere-alert" id="badges-section" style="border-radius:16px">
+        <div style="width:100%">
+          <div class="tg-badges-head"><span>🏆 Badges e conquistas</span><span id="badges-counter-ml" style="font-size:12.5px;color:var(--muted)"></span></div>
+          <div id="badges-root-ml"></div>
+        </div>
+      </section>
       <div class="toolbar">
         <div class="status-tabs" id="status-tabs">
           <button type="button" class="status-tab active" data-status="all">Todos</button>
@@ -1253,6 +1259,15 @@ async function loadMyList() {
   myEntries = data || [];
   renderMyList();
   initPremiereAlert();
+  if (window.TGBadges) {
+    window.TGBadges.loadForUser(db, currentUser.id, {}).then(badges => {
+      const unlocked = window.TGBadges.render(document.getElementById("badges-root-ml"), badges);
+      const lang = window.TGBadges.LANG();
+      document.getElementById("badges-counter-ml").textContent =
+        unlocked + " " + window.TGBadges.T[lang].of + " " + badges.length + " " + window.TGBadges.T[lang].unlocked;
+      window.TGBadges.toastNew(currentUser.id, badges);
+    }).catch(e => console.error("Badges:", e));
+  }
 }
 
 document.querySelectorAll("#status-tabs .status-tab").forEach(btn => {
@@ -2102,5 +2117,6 @@ loadMyList();
   });
 })();
 </script>
+<script src="badges.js"></script>
 <script src="i18n.js"></script></body>
 </html>

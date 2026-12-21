@@ -2634,7 +2634,8 @@ function parseAirDay(rawDay) {
 //   (mesma correção já existente no fetch_agenda.py local).
 const SCHEDULE_EXCEPTIONS = {
   "Built in Love": { skipDates: ["2026-12-16"], offsetFrom: "2026-12-16", offset: -1, epLabels: { 9: "final", 10: "especial" } },
-  "Love On Hire": { skipDates: [], offsetFrom: "2026-10-22", offset: 1, epLabels: { 10: "final" } }
+  "Love On Hire": { skipDates: [], offsetFrom: "2026-10-22", offset: 1, epLabels: { 10: "final" } },
+  "Dangerous Queen Special Edition": { skipDates: [], offsetFrom: "2026-12-27", offset: 0, epLabels: { 1: "estreia" } }
 };
 function isoDateOf(dateObj) {
   return dateObj.getFullYear() + "-" + String(dateObj.getMonth() + 1).padStart(2, "0") + "-" + String(dateObj.getDate()).padStart(2, "0");
@@ -2883,7 +2884,12 @@ const SHORT_DAY_NAMES = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 function isDramaScheduledOnWeekDate(item, targetDate) {
   if (isSkippedAirDate(item, targetDate)) return false;
-  if (getEffectiveStatus(item) !== "em andamento") return false;
+  // Estreias ("Em breve" com premiere_date) entram na agenda a partir da
+  // data de estreia — ex.: Dangerous Queen Special Edition, dom 27/12/2026
+  // 10:30. Antes da estreia, o corte por premiere_date abaixo exclui.
+  const effStatus = getEffectiveStatus(item);
+  const isPremiereWindow = effStatus !== "finalizada" && Boolean(item.premiere_date);
+  if (effStatus !== "em andamento" && !isPremiereWindow) return false;
   if (parseAirDay(item.air_day) !== targetDate.getDay()) return false;
 
   const dayEnd = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate(), 23, 59, 59).getTime();

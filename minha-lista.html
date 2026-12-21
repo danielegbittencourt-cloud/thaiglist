@@ -1291,15 +1291,6 @@ document.querySelectorAll("#view-switcher .view-btn").forEach(btn => {
 // CHECKLIST EM IMAGEM (MINHA LISTA)
 // ========================================
 
-const BADGE_DEFINITIONS = [
-  { icon: "🌷", title: "Primeiros Passos", desc: "1º GL na lista", check: (s, c, p) => s.total >= 1 },
-  { icon: "🎬", title: "Maratonista GL", desc: "5+ concluídos", check: (s, c, p) => s.completed >= 5 },
-  { icon: "👑", title: "Rainha dos GLs", desc: "15+ concluídos", check: (s, c, p) => s.completed >= 15 },
-  { icon: "📚", title: "Colecionadora", desc: "20+ na lista", check: (s, c, p) => s.total >= 20 },
-  { icon: "💬", title: "Crítica da Comunidade", desc: "1+ avaliação", check: (s, c, p) => c >= 1 },
-  { icon: "💕", title: "Shipper Oficial", desc: "Casal definido", check: (s, c, p) => Boolean((p?.favorite_ship || "").trim()) }
-];
-
 let checklistState = {
   displayName: "Fã do ThaiGList",
   allBadges: [],
@@ -1410,29 +1401,23 @@ function truncateCanvasText(ctx, text, maxWidth) {
 async function prepareChecklistData() {
   if (!currentUser) return;
 
-  const [profRes, commentsRes, dramasRes] = await Promise.all([
+  const [profRes, dramasRes] = await Promise.all([
     db.from("profiles").select("display_name, favorite_ship").eq("id", currentUser.id).maybeSingle(),
-    db.from("drama_comments").select("id", { count: "exact", head: true }).eq("user_id", currentUser.id),
     db.from("dramas").select("id, title, year, status, episodes, premiere_date, end_date").order("title")
   ]);
 
   const prof = profRes.data || null;
-  const commentsCount = commentsRes.count || 0;
   const allDramas = dramasRes.data || [];
 
-  const stats = {
-    total: myEntries.length,
-    completed: myEntries.filter(r => r.status === "completed").length,
-    watching: myEntries.filter(r => r.status === "watching").length,
-    want: myEntries.filter(r => r.status === "want_to_watch").length
-  };
-
-  const allBadges = BADGE_DEFINITIONS.map(b => ({
-    icon: b.icon,
-    title: b.title,
-    desc: b.desc,
-    unlocked: b.check(stats, commentsCount, prof)
-  }));
+  // Badges do sistema novo (25, ícones únicos) — mesma fonte do perfil
+  let allBadges = [];
+  if (window.TGBadges) {
+    try {
+      const lang = window.TGBadges.LANG();
+      const badges = await window.TGBadges.loadForUser(db, currentUser.id, {});
+      allBadges = badges.map(b => ({ icon: b.icon, title: b[lang][0], unlocked: b.unlocked }));
+    } catch (e) { console.error("Badges checklist:", e); }
+  }
 
   const completedDramas = [];
   const airingDramas = [];
@@ -1454,14 +1439,14 @@ async function prepareChecklistData() {
 }
 
 function getBlockHeight(itemCount) {
-  const rowHeight = 25;
-  const groupHeaderHeight = 36;
-  return groupHeaderHeight + itemCount * rowHeight + 14;
+  const rowHeight = 28;
+  const groupHeaderHeight = 38;
+  return groupHeaderHeight + itemCount * rowHeight + 16;
 }
 
 function drawYearOrSectionBlock(ctx, xCol, cursorY, colWidth, grp, statusByDramaId, forcedHeight) {
-  const rowHeight = 25;
-  const groupHeaderHeight = 36;
+  const rowHeight = 28;
+  const groupHeaderHeight = 38;
   const naturalHeight = getBlockHeight(grp.items.length);
   const boxHeight = Math.max(naturalHeight, forcedHeight || 0);
   const isAiringBlock = Boolean(grp.isAiring);
@@ -1495,20 +1480,35 @@ function drawYearOrSectionBlock(ctx, xCol, cursorY, colWidth, grp, statusByDrama
   ctx.fill();
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 15px Arial, sans-serif";
-  const countText = grp.subLabel ? grp.subLabel : `(${grp.items.length})`;
-  ctx.fillText(`${grp.label} ${countText}`, xCol + 14, cursorY + 23);
+  ctx.font = "bold 16.5px Arial, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText(grp.label, xCol + 14, cursorY + 25);
+  const countText = grp.subLabel ? grp.subLabel : String(grp.items.length);
+  ctx.font = "bold 12.5px Arial, sans-serif";
+  const pillW = ctx.measureText(countText).width + 18;
+  drawRoundedRect(ctx, xCol + colWidth - pillW - 10, cursorY + 8, pillW, 22, 11);
+  ctx.fillStyle = "rgba(255,255,255,0.22)";
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.fillText(countText, xCol + colWidth - pillW / 2 - 10, cursorY + 23);
+  ctx.textAlign = "left";
 
-  let itemY = cursorY + groupHeaderHeight + 19;
+  let itemY = cursorY + groupHeaderHeight + 21;
 
-  grp.items.forEach(item => {
+  grp.items.forEach((item, itemIdx) => {
+    // Faixa alternada bem suave pra acompanhar a linha no celular
+    if (itemIdx % 2 === 1) {
+      ctx.fillStyle = "rgba(168, 117, 245, 0.07)";
+      ctx.fillRect(xCol + 6, itemY - 17, colWidth - 12, rowHeight);
+    }
     const userStatus = statusByDramaId.get(item.id);
     const isChecked = userStatus === "completed" || userStatus === "watching";
     const isCompleted = userStatus === "completed";
 
-    const boxSize = 14;
+    const boxSize = 16;
     const boxX = xCol + 13;
-    const boxY = itemY - 11;
+    const boxY = itemY - 12;
 
     drawRoundedRect(ctx, boxX, boxY, boxSize, boxSize, 3.5);
     if (isCompleted) {
@@ -1521,9 +1521,9 @@ function drawYearOrSectionBlock(ctx, xCol, cursorY, colWidth, grp, statusByDrama
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(boxX + 3, boxY + 7);
-      ctx.lineTo(boxX + 6, boxY + 10.5);
-      ctx.lineTo(boxX + 11.5, boxY + 3.5);
+      ctx.moveTo(boxX + 3.5, boxY + 8);
+      ctx.lineTo(boxX + 7, boxY + 12);
+      ctx.lineTo(boxX + 13, boxY + 4);
       ctx.stroke();
     } else if (isChecked) {
       ctx.fillStyle = "#8b5cf6";
@@ -1535,9 +1535,9 @@ function drawYearOrSectionBlock(ctx, xCol, cursorY, colWidth, grp, statusByDrama
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(boxX + 3, boxY + 7);
-      ctx.lineTo(boxX + 6, boxY + 10.5);
-      ctx.lineTo(boxX + 11.5, boxY + 3.5);
+      ctx.moveTo(boxX + 3.5, boxY + 8);
+      ctx.lineTo(boxX + 7, boxY + 12);
+      ctx.lineTo(boxX + 13, boxY + 4);
       ctx.stroke();
     } else {
       ctx.fillStyle = "#faf6ff";
@@ -1547,17 +1547,23 @@ function drawYearOrSectionBlock(ctx, xCol, cursorY, colWidth, grp, statusByDrama
       ctx.stroke();
     }
 
-    const maxTitleW = colWidth - 38 - (isAiringBlock ? 54 : 0);
-    ctx.fillStyle = isChecked ? "#1d0c2e" : "#3a294d";
-    ctx.font = (isChecked ? "bold " : "") + "13px Arial, sans-serif";
+    const maxTitleW = colWidth - 42 - (isAiringBlock ? 58 : 0);
+    ctx.fillStyle = isChecked ? "#1d0c2e" : "#453058";
+    ctx.font = (isChecked ? "bold " : "") + "15px Arial, sans-serif";
     const clippedTitle = truncateCanvasText(ctx, item.title || "Sem título", maxTitleW);
-    ctx.fillText(clippedTitle, boxX + boxSize + 8, itemY);
+    ctx.fillText(clippedTitle, boxX + boxSize + 9, itemY);
 
     if (isAiringBlock) {
       const titleW = ctx.measureText(clippedTitle).width;
+      const pillX = boxX + boxSize + 15 + titleW;
+      drawRoundedRect(ctx, pillX, itemY - 13, 50, 18, 9);
       ctx.fillStyle = "#e64596";
-      ctx.font = "bold 10px Arial, sans-serif";
-      ctx.fillText(" NO AR", boxX + boxSize + 10 + titleW, itemY);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 10.5px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("NO AR", pillX + 25, itemY);
+      ctx.textAlign = "left";
     }
 
     itemY += rowHeight;
@@ -1614,6 +1620,24 @@ function buildBalancedColumns(yearBlocks, airingBlock, numCols) {
   return colGroups;
 }
 
+function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = "";
+  words.forEach(w => {
+    const test = line ? line + " " + w : w;
+    if (ctx.measureText(test).width <= maxWidth || !line) line = test;
+    else { lines.push(line); line = w; }
+  });
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    const kept = lines.slice(0, maxLines);
+    kept[maxLines - 1] = truncateCanvasText(ctx, lines.slice(maxLines - 1).join(" "), maxWidth);
+    return kept;
+  }
+  return lines;
+}
+
 async function renderChecklistCanvas() {
   const previewFrame = document.getElementById("checklist-preview-frame");
   const statusEl = document.getElementById("checklist-share-status");
@@ -1662,9 +1686,28 @@ async function renderChecklistCanvas() {
 
   const bodyHeight = Math.max(...naturalColHeights, 240);
   const canvasWidth = 1080;
-  const topHeaderHeight = showBadges ? 256 : 150;
+
+  // Badges exibidos: só os desbloqueados (grade compacta de ícones + legenda);
+  // se nenhum, mostra os primeiros bloqueados em cinza como caminho.
+  const allBadgesImg = checklistState.allBadges || [];
+  const unlockedBadgesImg = allBadgesImg.filter(b => b.unlocked);
+  const displayBadges = unlockedBadgesImg.length ? unlockedBadgesImg : allBadgesImg.slice(0, 9);
+  const badgeCols = 9;
+  const badgeRows = Math.max(1, Math.ceil(displayBadges.length / badgeCols));
+  const badgeBoxY = 204;
+  const badgeBoxH = 38 + badgeRows * 66 + 10;
+  const hasBadgeBox = showBadges && displayBadges.length > 0;
+  const topHeaderHeight = hasBadgeBox ? badgeBoxY + badgeBoxH + 22 : 212;
   const bottomFooterHeight = 118;
   const canvasHeight = topHeaderHeight + bodyHeight + bottomFooterHeight;
+
+  // Logo oficial (mesma origem, não contamina o canvas)
+  const logoImg = await new Promise(resolve => {
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => resolve(null);
+    im.src = "logo_transparente.png";
+  });
 
   const canvas = document.createElement("canvas");
   canvas.width = canvasWidth;
@@ -1700,39 +1743,80 @@ async function renderChecklistCanvas() {
   ctx.fillStyle = topBarGrad;
   ctx.fillRect(0, 0, canvasWidth, 12);
 
-  // Cabeçalho escuro/contrastante sobre o fundo claro
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#c92e7e";
-  ctx.font = "bold 16px Arial, sans-serif";
-  ctx.fillText("ThaiGList 🌷 • Checklist Oficial de GLs", canvasWidth / 2, 44);
+  // Cabeçalho cinema rosa: cartão escuro com a logo bem visível à esquerda
+  const headerY = 26, headerH = 162;
+  ctx.save();
+  ctx.shadowColor = "rgba(95, 53, 138, 0.22)";
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetY = 5;
+  drawRoundedRect(ctx, 36, headerY, canvasWidth - 72, headerH, 20);
+  const headerGrad = ctx.createLinearGradient(36, headerY, canvasWidth - 36, headerY + headerH);
+  headerGrad.addColorStop(0, "#171126");
+  headerGrad.addColorStop(0.6, "#241138");
+  headerGrad.addColorStop(1, "#33154d");
+  ctx.fillStyle = headerGrad;
+  ctx.fill();
+  ctx.restore();
+  drawRoundedRect(ctx, 36, headerY, canvasWidth - 72, headerH, 20);
+  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = "rgba(245, 93, 171, 0.55)";
+  ctx.stroke();
 
-  ctx.fillStyle = "#241138";
-  ctx.font = "bold 38px Georgia, 'Times New Roman', serif";
+  let textX = 72;
+  if (logoImg) {
+    // Recorta a margem transparente da logo pra ela aparecer maior
+    ctx.drawImage(logoImg, 64, 63, 1297, 992, 58, headerY + 20, 160, 122);
+    textX = 246;
+  }
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#ff8cc9";
+  ctx.font = "bold 15px Arial, sans-serif";
+  ctx.fillText("CHECKLIST OFICIAL DE GLS 🌷", textX, headerY + 40);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 41px Arial, sans-serif";
   ctx.fillText(
-    truncateCanvasText(ctx, `Checklist de ${checklistState.displayName}`, 980),
-    canvasWidth / 2,
-    88
+    truncateCanvasText(ctx, `Checklist de ${checklistState.displayName}`, canvasWidth - 72 - textX - 24),
+    textX,
+    headerY + 84
   );
 
   const activeCount = eligible.filter(d => {
     const st = statusByDramaId.get(d.id);
     return st === "completed" || st === "watching";
   }).length;
+  const pct = eligible.length ? Math.round((activeCount / eligible.length) * 100) : 0;
 
-  ctx.fillStyle = "#5c4575";
-  ctx.font = "14.5px Arial, sans-serif";
+  ctx.fillStyle = "#d9c8f5";
+  ctx.font = "15.5px Arial, sans-serif";
   ctx.fillText(
-    `Séries finalizadas e em exibição • ${activeCount} de ${eligible.length} marcadas como assistindo ou concluídas`,
-    canvasWidth / 2,
-    118
+    `${activeCount} de ${eligible.length} séries marcadas como assistindo ou concluídas`,
+    textX,
+    headerY + 112
   );
 
-  // Conquistas e badges (opcional via caixa de seleção)
-  if (showBadges) {
-    const badges = checklistState.allBadges;
-    const badgeBoxY = 134;
-    const badgeBoxH = 98;
-    drawRoundedRect(ctx, 36, badgeBoxY, canvasWidth - 72, badgeBoxH, 14);
+  // Barra de progresso compacta
+  const barX = textX, barY = headerY + 126, barW = canvasWidth - 72 - textX - 92, barH = 12;
+  drawRoundedRect(ctx, barX, barY, barW, barH, 6);
+  ctx.fillStyle = "rgba(255,255,255,0.16)";
+  ctx.fill();
+  if (pct > 0) {
+    drawRoundedRect(ctx, barX, barY, Math.max(barH, barW * pct / 100), barH, 6);
+    const barGrad = ctx.createLinearGradient(barX, barY, barX + barW, barY);
+    barGrad.addColorStop(0, "#f55dab");
+    barGrad.addColorStop(1, "#cd66d3");
+    ctx.fillStyle = barGrad;
+    ctx.fill();
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 16px Arial, sans-serif";
+  ctx.fillText(pct + "%", barX + barW + 14, barY + 11);
+
+  // Conquistas e badges: ícones únicos em círculo + legenda pequena embaixo,
+  // grade compacta no topo, sem atrapalhar o resto da imagem
+  if (hasBadgeBox) {
+    drawRoundedRect(ctx, 36, badgeBoxY, canvasWidth - 72, badgeBoxH, 16);
     ctx.fillStyle = "#ffffff";
     ctx.fill();
     ctx.lineWidth = 1.4;
@@ -1741,26 +1825,40 @@ async function renderChecklistCanvas() {
 
     ctx.textAlign = "left";
     ctx.fillStyle = "#b82e78";
-    ctx.font = "bold 12px Arial, sans-serif";
-    const unlockedTotal = badges.filter(b => b.unlocked).length;
-    ctx.fillText(`🏆 CONQUISTAS E BADGES (${unlockedTotal}/${badges.length} DESBLOQUEADOS)`, 54, badgeBoxY + 22);
+    ctx.font = "bold 13.5px Arial, sans-serif";
+    ctx.fillText(`🏆 CONQUISTAS E BADGES — ${unlockedBadgesImg.length} de ${allBadgesImg.length} desbloqueadas`, 54, badgeBoxY + 25);
 
-    const badgeColW = (canvasWidth - 116) / 3;
-    badges.forEach((b, idx) => {
-      const col = idx % 3;
-      const row = Math.floor(idx / 3);
-      const bx = 54 + col * (badgeColW + 4);
-      const by = badgeBoxY + 42 + row * 26;
+    const cellW = (canvasWidth - 72 - 24) / badgeCols;
+    displayBadges.forEach((b, idx) => {
+      const col = idx % badgeCols;
+      const row = Math.floor(idx / badgeCols);
+      const inRow = Math.min(badgeCols, displayBadges.length - row * badgeCols);
+      const rowOffset = (badgeCols - inRow) * cellW / 2;
+      const cx = 48 + rowOffset + col * cellW + cellW / 2;
+      const cy = badgeBoxY + 38 + row * 66 + 17;
 
-      ctx.fillStyle = b.unlocked ? "#241138" : "#9c88b3";
-      ctx.font = (b.unlocked ? "bold " : "") + "12.5px Arial, sans-serif";
-      const lockMark = b.unlocked ? "✓ " : "🔒 ";
-      ctx.fillText(
-        truncateCanvasText(ctx, `${b.icon} ${b.title} (${lockMark}${b.desc})`, badgeColW - 8),
-        bx,
-        by
-      );
+      ctx.beginPath();
+      ctx.arc(cx, cy, 17, 0, Math.PI * 2);
+      if (b.unlocked) {
+        const chipGrad = ctx.createLinearGradient(cx - 17, cy - 17, cx + 17, cy + 17);
+        chipGrad.addColorStop(0, "#f55dab");
+        chipGrad.addColorStop(1, "#cd66d3");
+        ctx.fillStyle = chipGrad;
+      } else {
+        ctx.fillStyle = "#e9e2f2";
+      }
+      ctx.fill();
+
+      ctx.textAlign = "center";
+      ctx.font = "17px Arial, sans-serif";
+      ctx.fillText(b.icon, cx, cy + 6);
+
+      ctx.fillStyle = b.unlocked ? "#2a1745" : "#9c88b3";
+      ctx.font = "bold 11px Arial, sans-serif";
+      const lines = wrapCanvasLines(ctx, b.title, cellW - 8, 2);
+      lines.forEach((ln, li) => ctx.fillText(ln, cx, cy + 30 + li * 13));
     });
+    ctx.textAlign = "left";
   }
 
   // Desenha as 3 colunas equilibradas e ajusta o último bloco de cada coluna para fechar alinhado no rodapé sem espaço vazio
@@ -1797,11 +1895,11 @@ async function renderChecklistCanvas() {
 
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 18px Arial, sans-serif";
+  ctx.font = "bold 20px Arial, sans-serif";
   ctx.fillText("Faça o seu também! Acesse: thaiglist.pages.dev", canvasWidth / 2, footerY + 33);
 
   ctx.fillStyle = "#fff0f8";
-  ctx.font = "13.5px Arial, sans-serif";
+  ctx.font = "15px Arial, sans-serif";
   ctx.fillText("Monte sua lista de Thai GLs, acompanhe lançamentos e compartilhe com suas amigas 🌷", canvasWidth / 2, footerY + 59);
 
   const dataUrl = canvas.toDataURL("image/png");

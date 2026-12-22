@@ -67,7 +67,7 @@ var D={
 "Quer apoiar meu trabalho? ☕🌷":"¿Quieres apoyar mi trabajo? ☕🌷","Copiar chave":"Copiar clave","Fale comigo 💌":"Escríbeme 💌",
 "Seu nome ou @":"Tu nombre o @","Seu e-mail (para resposta)":"Tu correo (para responderte)","Assunto":"Asunto","Mensagem":"Mensaje",
 "Enviar mensagem 🌷":"Enviar mensaje 🌷","🛍️ Lojinha do ThaiGList":"🛍️ Tiendita de ThaiGList","✨ Destaque":"✨ Destacado",
-"— preço de lançamento":"— precio de lanzamiento","Quero o meu planner 💖":"Quiero mi planner 💖","Achadinhos de fã":"Hallazgos de fan",
+"— valor simbólico":"— valor simbólico","🌷 Em breve":"🌷 Muy pronto","Você trabalha com produtos desse nicho?":"¿Trabajas con productos de este nicho?","Gostaria de anunciar aqui? Em breve a Lojinha do ThaiGList vai abrir espaço pra quem cria e vende coisinhas pensadas pra fãs de GL. Chama a gente pra conversar 💜":"¿Te gustaría anunciar aquí? Muy pronto la Tiendita de ThaiGList abrirá espacio para quienes crean y venden cositas pensadas para fans del GL. Escríbenos para conversar 💜","Chamar no Instagram @thaiglist":"Escribir por Instagram @thaiglist","Enviar e-mail pra gente":"Enviarnos un correo","Valor simbólico pra apoiar o ThaiGList 💜":"Valor simbólico para apoyar a ThaiGList 💜","Quero o meu planner 💖":"Quiero mi planner 💖","Achadinhos de fã":"Hallazgos de fan",
 "ThaiGList — feito por fãs, em português e gratuitamente.":"ThaiGList — hecho por fans, gratis.",
 "Voltar pro catálogo":"Volver al catálogo","← Voltar pro catálogo":"← Volver al catálogo","BRINCADEIRA GL":"JUEGOS GL",
 "Editar Perfil":"Editar Perfil","← Voltar para Minha Conta":"← Volver a Mi Cuenta","Editar perfil ✏️":"Editar perfil ✏️",
@@ -141,8 +141,8 @@ var D={
 "Cositas hechas y elegidas por fans, para fans del GL. ThaiGList es gratis y siempre lo será — la tiendita es solo una forma de apoyar el proyecto y dejar tu colección aún más bonita. 💜",
 "Sua coleção de GL, agora no papel: calendário de 2027, checklist com 98 GLs pra marcar os assistidos, páginas de fan meeting, aniversários das atrizes e planejamento financeiro mês a mês. PDF pra imprimir em casa ou usar no tablet.":
 "Tu colección de GL, ahora en papel: calendario de 2027, checklist con 98 GL para marcar los vistos, páginas de fan meeting, cumpleaños de las actrices y planificación financiera mes a mes. PDF para imprimir en casa o usar en la tablet.",
-"Links de afiliada: comprando por aqui você apoia o ThaiGList sem pagar nada a mais 💜 A gente só indica o que combina com a nossa coleção — nada de produto pirata com foto de atriz.":
-"Enlaces de afiliada: comprando por aquí apoyas a ThaiGList sin pagar nada de más 💜 Solo recomendamos lo que combina con nuestra colección — nada de productos piratas con foto de actriz.",
+"Links de afiliada: comprando por aqui você apoia o ThaiGList sem pagar nada a mais 💜 A gente só indica o que combina com a nossa coleção.":
+"Enlaces de afiliada: comprando por aquí apoyas a ThaiGList sin pagar nada de más 💜 Solo recomendamos lo que combina con nuestra colección.",
 "Três joguinhos GL pra você — descobrir seu ship do dia, responder uns “você prefere?” bem capciosos e girar a roleta da maratona. Sem prêmios, só deboche e coração acelerado.":
 "Tres jueguitos GL para ti — descubrir tu ship del día, responder unos “¿qué prefieres?” bien tramposos y girar la ruleta del maratón. Sin premios, solo diversión y corazón acelerado.",
 "Três joguinhos pra descobrir seu ship, testar seu coração e girar a roleta. Escolhe um jogo aí, vai.":

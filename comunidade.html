@@ -760,9 +760,14 @@ html,body{max-width:100%;overflow-x:clip}
 .tg-ghost-btn{margin-top:14px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
 .tg-ghost-btn:hover{color:#fff;border-color:var(--pink)}
 .tg-note{margin-top:12px;font-size:12.5px;color:#e3d2f7;background:rgba(16,13,24,.55);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
-.tg-topic-head{width:100%;text-align:left;background:none;border:0;color:inherit;cursor:pointer;padding:0;font:inherit}
+.tg-topic-head,.tg-welcome-head{width:100%;max-width:100%;box-sizing:border-box;text-align:left;background:none;border:0;color:inherit;cursor:pointer;padding:0;font:inherit;-webkit-tap-highlight-color:transparent}
+.tg-topic-head:focus-visible,.tg-welcome-head:focus-visible{outline:2px solid var(--pink-soft);outline-offset:4px;border-radius:8px}
+.tg-collapse-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.tg-collapse-title h2{flex:1;min-width:0}
+.tg-chevron{flex:none;color:var(--pink-soft);font-size:18px;line-height:1.2;transition:transform .18s ease}
+.tg-topic-head[aria-expanded="true"] .tg-chevron,.tg-welcome-head[aria-expanded="true"] .tg-chevron{transform:rotate(180deg)}
 .tg-topic-q{font-size:19px;font-weight:bold;color:#fff;margin:2px 0 4px}
-.tg-topic-meta{color:var(--pink-soft);font-size:13px;font-weight:bold}
+.tg-topic-meta,.tg-welcome-meta{display:block;color:var(--pink-soft);font-size:13px;font-weight:bold}
 .tg-reply{display:flex;gap:10px;padding:11px 12px;border-radius:12px;background:var(--surface-2);margin-top:9px;align-items:flex-start}
 .tg-reply-body{flex:1;min-width:0}
 .tg-reply-name{font-weight:bold;color:#fff;font-size:13.5px}
@@ -1005,8 +1010,8 @@ h1{font-size:clamp(24px,6vw,34px)}
 
   <!-- TÓPICO DA SEMANA (piloto, fechado — abre no clique) -->
   <section class="tg-topic" id="tg-topic">
-    <button type="button" class="tg-topic-head" id="tg-topic-toggle" aria-expanded="false">
-      <span class="hero-kicker">💬 Tópico da semana</span>
+    <button type="button" class="tg-topic-head" id="tg-topic-toggle" aria-expanded="false" aria-controls="tg-topic-body">
+      <span class="tg-collapse-title"><span class="hero-kicker">💬 Tópico da semana</span><span class="tg-chevron" aria-hidden="true">▾</span></span>
       <div class="tg-topic-q">Qual GL te trouxe até aqui?</div>
       <p class="sub" style="margin-bottom:6px">Conte qual foi o primeiro que te pegou…</p>
       <span class="tg-topic-meta" id="tg-topic-meta">Carregando respostas... 🌷</span>
@@ -1021,14 +1026,19 @@ h1{font-size:clamp(24px,6vw,34px)}
     </div>
   </section>
 
-  <!-- NOVAS NA CASA + FLORZINHAS -->
+  <!-- NOVAS NA CASA + FLORZINHAS (fechado — abre só no clique) -->
   <section class="tg-welcome" id="tg-welcome">
-    <h2>🌷 Novas na casa</h2>
-    <p class="sub">Tem gente nova chegando. Que tal deixar uma florzinha de boas-vindas? Toda nova história merece flores. 💜</p>
-    <div class="tg-new-grid" id="tg-new-grid"><div class="empty-state">Carregando...</div></div>
-    <div class="tg-note" id="tg-flower-note" hidden></div>
-    <button type="button" class="tg-ghost-btn" id="tg-new-more" hidden>Ver todas →</button>
-    <button type="button" class="tg-ghost-btn" id="tg-optout-btn" hidden></button>
+    <button type="button" class="tg-welcome-head" id="tg-welcome-toggle" aria-expanded="false" aria-controls="tg-welcome-body">
+      <span class="tg-collapse-title"><h2>🌷 Novas na casa</h2><span class="tg-chevron" aria-hidden="true">▾</span></span>
+      <p class="sub" style="margin-bottom:6px">Tem gente nova chegando. Que tal deixar uma florzinha de boas-vindas? Toda nova história merece flores. 💜</p>
+      <span class="tg-welcome-meta" id="tg-welcome-meta">Toque para ver quem chegou 🌷</span>
+    </button>
+    <div id="tg-welcome-body" hidden>
+      <div class="tg-new-grid" id="tg-new-grid" style="margin-top:14px"><div class="empty-state">Carregando...</div></div>
+      <div class="tg-note" id="tg-flower-note" hidden></div>
+      <button type="button" class="tg-ghost-btn" id="tg-new-more" hidden>Ver todas →</button>
+      <button type="button" class="tg-ghost-btn" id="tg-optout-btn" hidden></button>
+    </div>
   </section>
 
   <!-- RANKING SEMANAL -->
@@ -1613,6 +1623,35 @@ function tgDaysAgo(iso) {
   if (d === 1) return tgT("chegou ontem", "llegó ayer");
   return tgT(`chegou há ${d} dias`, `llegó hace ${d} días`);
 }
+function tgUpdateWelcomeMeta() {
+  const meta = document.getElementById("tg-welcome-meta");
+  const body = document.getElementById("tg-welcome-body");
+  if (!meta || !body) return;
+  const n = tgNewcomers.length;
+  if (!body.hidden) {
+    meta.textContent = tgT("Toque para fechar 🌷", "Toca para cerrar 🌷");
+  } else if (n > 0) {
+    meta.textContent = tgT(`${n} ${n === 1 ? "nova" : "novas"} na casa · toque para ver quem chegou 🌷`,
+                           `${n} ${n === 1 ? "nueva" : "nuevas"} en la casa · toca para ver quién llegó 🌷`);
+  } else {
+    meta.textContent = tgT("Toque para ver quem chegou 🌷", "Toca para ver quién llegó 🌷");
+  }
+}
+function setupWelcomeToggle() {
+  const toggle = document.getElementById("tg-welcome-toggle");
+  const body = document.getElementById("tg-welcome-body");
+  if (!toggle || !body) return;
+  /* Nasce fechado: só abre quando a pessoa toca pra ver quem chegou. */
+  body.hidden = true;
+  toggle.setAttribute("aria-expanded", "false");
+  tgUpdateWelcomeMeta();
+  toggle.addEventListener("click", () => {
+    const open = body.hidden;
+    body.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    tgUpdateWelcomeMeta();
+  });
+}
 
 async function loadWelcomeWall() {
   const grid = document.getElementById("tg-new-grid");
@@ -1667,7 +1706,7 @@ function renderWelcomeWall() {
   const moreBtn = document.getElementById("tg-new-more");
   if (!tgNewcomers.length) {
     grid.innerHTML = `<div class="empty-state">${tgT("Ninguém novo por aqui nos últimos dias 🌷", "Nadie nuevo por aquí en los últimos días 🌷")}</div>`;
-    moreBtn.hidden = true; return;
+    moreBtn.hidden = true; tgUpdateWelcomeMeta(); return;
   }
   const visible = tgShowAllNew ? tgNewcomers : tgNewcomers.slice(0, 6);
   grid.innerHTML = visible.map(p => {
@@ -1693,6 +1732,7 @@ function renderWelcomeWall() {
     b.addEventListener("click", () => sendFlower(b.dataset.flower, b)));
   moreBtn.hidden = tgNewcomers.length <= 6;
   moreBtn.textContent = tgShowAllNew ? tgT("Ver menos ↑", "Ver menos ↑") : tgT("Ver todas →", "Ver todas →");
+  tgUpdateWelcomeMeta();
 }
 
 async function sendFlower(recipientId, btn) {
@@ -1802,10 +1842,17 @@ async function deleteReply(id) {
 function setupTopic() {
   const toggle = document.getElementById("tg-topic-toggle");
   const body = document.getElementById("tg-topic-body");
+  /* Nasce fechado: só abre no clique. */
+  body.hidden = true;
+  toggle.setAttribute("aria-expanded", "false");
   toggle.addEventListener("click", () => {
     const open = body.hidden;
     body.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
+    const meta = document.getElementById("tg-topic-meta");
+    if (meta) meta.textContent = open
+      ? meta.textContent.replace("toque para abrir", "toque para fechar").replace("toca para abrir", "toca para cerrar")
+      : meta.textContent.replace("toque para fechar", "toque para abrir").replace("toca para cerrar", "toca para abrir");
   });
   document.getElementById("tg-new-more").addEventListener("click", () => {
     tgShowAllNew = !tgShowAllNew; renderWelcomeWall();
@@ -1859,6 +1906,7 @@ function setupTopic() {
   await setupCoupleVoting();
   await loadCommunityData();
   setupTopic();
+  setupWelcomeToggle();
   await loadWelcomeWall();
   await loadTopic();
 })();

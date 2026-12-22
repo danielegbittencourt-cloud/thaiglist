@@ -1134,11 +1134,19 @@ async function renderBadgesSection(targetUserId, profile, isOwnProfile) {
 }
 
 async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
-  let { data: profile } = await db
+  let { data: profile, error: profileError } = await db
     .from("profiles")
-    .select("id, display_name, avatar_url, bio, instagram, twitter_x, x_handle, tiktok, favorite_ship, favorite_drama, favorite_drama_id, public_profile")
+    .select("id, display_name, avatar_url, bio, instagram, twitter_x, tiktok, favorite_ship, favorite_drama, favorite_drama_id, public_profile")
     .eq("id", targetUserId)
     .maybeSingle();
+
+  if (profileError) {
+    console.error("Erro ao carregar perfil:", profileError);
+    loadingBox.hidden = false;
+    loadingBox.innerHTML = "<p style='margin:0;'>Não foi possível carregar este perfil agora. Tente novamente em instantes. 🌷</p>";
+    profileBox.hidden = true;
+    return;
+  }
 
   if (isOwnProfile && !profile && authUser) {
     const googleName =
@@ -1199,7 +1207,7 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   const socialsEl = document.getElementById("profile-socials");
   socialsEl.innerHTML = "";
   const igLink = buildSocialLink("instagram", profile?.instagram);
-  const xLink = buildSocialLink("x", profile?.twitter_x || profile?.x_handle);
+  const xLink = buildSocialLink("x", profile?.twitter_x);
   const ttLink = buildSocialLink("tiktok", profile?.tiktok);
 
   [igLink, xLink, ttLink].forEach(el => { if (el) socialsEl.appendChild(el); });
@@ -1252,7 +1260,7 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   // Resumo da lista + episódios assistidos
   const { data: listRows } = await db
     .from("user_drama_list")
-    .select("drama_id, status, episodes_watched, current_episode")
+    .select("drama_id, status, episodes_watched")
     .eq("user_id", targetUserId);
 
   const rows = listRows || [];
@@ -1269,7 +1277,7 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
 
   let episodesWatched = 0;
   rows.forEach(r => {
-    const epProgress = Number(r.episodes_watched ?? r.current_episode ?? 0) || 0;
+    const epProgress = Number(r.episodes_watched ?? 0) || 0;
     const totalEps = Number(dramasById.get(r.drama_id)?.episodes) || 0;
     if (r.status === "completed") {
       episodesWatched += epProgress > 0 ? Math.max(epProgress, totalEps) : totalEps;

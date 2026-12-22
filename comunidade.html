@@ -744,7 +744,8 @@ footer {
 }
 
 /* Florzinhas + Tópico da semana (22/12/2026) */
-.tg-welcome,.tg-topic{margin-bottom:24px;border-radius:20px;padding:20px;background:linear-gradient(145deg,rgba(46,26,74,.94),rgba(26,17,44,.96));border:1px solid #754799;box-shadow:0 10px 30px rgba(0,0,0,.38)}
+html,body{max-width:100%;overflow-x:clip}
+.tg-welcome,.tg-topic{max-width:100%;overflow:hidden;margin-bottom:24px;border-radius:20px;padding:20px;background:linear-gradient(145deg,rgba(46,26,74,.94),rgba(26,17,44,.96));border:1px solid #754799;box-shadow:0 10px 30px rgba(0,0,0,.38)}
 .tg-welcome h2,.tg-topic h2{margin:0 0 4px;font-size:20px;color:#fff}
 .tg-welcome .sub,.tg-topic .sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
 .tg-new-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -768,11 +769,11 @@ footer {
 .tg-reply-text{color:#e9def7;font-size:14px;overflow-wrap:anywhere}
 .tg-reply-del{flex:none;background:none;border:0;color:var(--muted);cursor:pointer;font-size:15px;padding:2px 4px}
 .tg-reply-del:hover{color:#ff94cc}
-.tg-topic-form{display:flex;gap:9px;margin-top:14px}
-.tg-topic-form input{flex:1;min-width:0;padding:12px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:#fff;font-size:14px}
+.tg-topic-form{display:flex;gap:9px;margin-top:14px;max-width:100%}
+.tg-topic-form input{flex:1 1 auto;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:12px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:#fff;font-size:16px;line-height:1.35}
 .tg-topic-form button{flex:none;border:0;border-radius:999px;padding:12px 18px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#f55dab,#cd66d3);cursor:pointer}
 .tg-topic-form button:disabled{opacity:.6}
-@media(max-width:640px){.tg-new-grid{grid-template-columns:1fr}.tg-welcome,.tg-topic{padding:16px}.tg-topic-form{flex-direction:column}.tg-topic-form button{width:100%}}
+@media(max-width:640px){.tg-new-grid{grid-template-columns:minmax(0,1fr)}.tg-welcome,.tg-topic{padding:16px}.tg-topic-form{flex-direction:column}.tg-topic-form input,.tg-topic-form button{width:100%;max-width:100%}}
 </style>
 <style id="paginas-internas">
 /* ===== PÁGINAS INTERNAS — visual da inicial (16/12/2026) ===== */

@@ -300,82 +300,38 @@ main {
   cursor: pointer;
 }
 
+/* Remover discreto: só um sinal de menos pequeno (pedido da Nelly, 22/12).
+   A confirmação continua antes de excluir. */
 .remove-btn {
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 92, 138, 0.45);
-  background: rgba(255, 92, 138, 0.14);
-  color: #ffa6c0;
-  font-size: 12px;
-  font-weight: bold;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 166, 192, 0.28);
+  background: rgba(255, 92, 138, 0.07);
+  color: rgba(255, 166, 192, 0.82);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
   cursor: pointer;
 }
 
-.remove-btn:hover {
-  background: rgba(255, 92, 138, 0.28);
-}
-
-/* MODO TABELA */
-.list-table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--surface-light);
-}
-
-table.list-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 14px;
-}
-
-table.list-table thead {
-  background: #171222;
-  color: var(--muted);
-  font-size: 12px;
-  text-transform: uppercase;
-}
-
-table.list-table th,
-table.list-table td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
-
-table.list-table tbody tr.clickable-row {
-  cursor: pointer;
-  transition: background 0.16s ease;
-}
-
-table.list-table tbody tr.clickable-row:hover {
-  background: var(--surface-hover);
-}
-
-table.list-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.table-thumb {
-  width: 42px;
-  height: 60px;
-  border-radius: 6px;
-  object-fit: cover;
-  display: block;
-}
-
-.table-title-text {
+.remove-btn:hover,
+.remove-btn:focus-visible {
+  background: rgba(255, 92, 138, 0.18);
+  border-color: rgba(255, 166, 192, 0.55);
   color: #ffffff;
-  font-weight: bold;
+  outline: none;
 }
 
-table.list-table tbody tr.clickable-row:hover .table-title-text {
-  color: #ff9dd0;
-  text-decoration: underline;
+.remove-btn:disabled {
+  opacity: 0.45;
+  cursor: wait;
 }
-
 
 .checklist-btn {
   display: inline-flex;
@@ -880,7 +836,6 @@ h1{font-size:clamp(24px,6vw,34px)}
           <span class="exibir-label">Exibir</span>
           <button type="button" class="view-btn active" data-view="cards">⊞ Cards</button>
           <button type="button" class="view-btn" data-view="list">☰ Lista</button>
-          <button type="button" class="view-btn" data-view="table">▤ Tabela</button>
           <button type="button" class="checklist-btn" id="open-checklist-btn">🖼️ Gerar Checklist</button>
         </div>
       </div>
@@ -1044,11 +999,18 @@ async function revalidateSessionUserId() {
   const removeBtn = document.createElement("button");
   removeBtn.type = "button";
   removeBtn.className = "remove-btn";
-  removeBtn.textContent = "Remover";
+  removeBtn.textContent = "−";
+  const removeTitle = entry.dramas?.title || entry.title || "esta série";
+  // Rótulos em PT; o i18n.js traduz title/aria-label ao trocar pra ES.
+  removeBtn.title = "Remover da lista";
+  removeBtn.setAttribute("aria-label", `Remover "${removeTitle}" da sua lista`);
 
   removeBtn.addEventListener("click", async () => {
-    const title = entry.dramas?.title || entry.title || "esta série";
-    if (!window.confirm(`Remover "${title}" da sua lista?`)) return;
+    const title = removeTitle;
+    const confirmText = safeStorage.getItem("tg_lang") === "es"
+      ? `¿Quitar "${title}" de tu lista?`
+      : `Remover "${title}" da sua lista?`;
+    if (!window.confirm(confirmText)) return;
     removeBtn.disabled = true;
     const { error } = await db
       .from("user_drama_list")
@@ -1082,69 +1044,6 @@ function renderMyList() {
     p.style.color = "var(--muted)";
     p.textContent = "Nenhum drama encontrado nesta categoria 🌷";
     container.appendChild(p);
-    return;
-  }
-
-  // MODO TABELA: linha inteira clicável
-  if (activeView === "table") {
-    container.className = "";
-    const wrap = document.createElement("div");
-    wrap.className = "list-table-wrap";
-
-    const table = document.createElement("table");
-    table.className = "list-table";
-    table.innerHTML = `
-      <thead>
-        <tr>
-          <th>Capa</th>
-          <th>Título</th>
-          <th>Ano</th>
-          <th>Situação na lista</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    `;
-
-    const tbody = table.querySelector("tbody");
-
-    filtered.forEach(entry => {
-      const d = entry.dramas || {};
-      const tr = document.createElement("tr");
-      tr.className = "clickable-row";
-      tr.title = `Abrir detalhes de ${d.title || "drama"}`;
-      tr.addEventListener("click", () => goToDrama(entry.drama_id));
-      attachKeyboardOpen(tr, entry.drama_id);
-
-      const tdImg = document.createElement("td");
-      if (d.poster_url) {
-        const img = document.createElement("img");
-        img.className = "table-thumb";
-        img.src = d.poster_url;
-        img.alt = d.title || "Capa";
-        img.loading = "lazy";
-        tdImg.appendChild(img);
-      } else {
-        tdImg.textContent = "🌷";
-      }
-
-      const tdTitle = document.createElement("td");
-      const titleSpan = document.createElement("span");
-      titleSpan.className = "table-title-text";
-      titleSpan.textContent = d.title || "Sem título";
-      tdTitle.appendChild(titleSpan);
-
-      const tdYear = document.createElement("td");
-      tdYear.textContent = d.year || "—";
-
-      const tdActions = document.createElement("td");
-      tdActions.appendChild(buildRowControls(entry));
-
-      tr.append(tdImg, tdTitle, tdYear, tdActions);
-      tbody.appendChild(tr);
-    });
-
-    wrap.appendChild(table);
-    container.appendChild(wrap);
     return;
   }
 

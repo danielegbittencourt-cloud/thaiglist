@@ -80,7 +80,7 @@ var D={
 "Mostrar meu nome e foto nas avaliações e comentários":"Mostrar mi nombre y foto en reseñas y comentarios",
 "E-mail da conta (somente leitura)":"Correo de la cuenta (solo lectura)","Salvar alterações 🌷":"Guardar cambios 🌷","Cancelar":"Cancelar",
 "Seu nome no ThaiGList":"Tu nombre en ThaiGList","Conte um pouco sobre seus gostos em GLs...":"Cuéntanos un poco sobre tus gustos en GL...",
-"Remover":"Quitar","Salvar na Minha Lista":"Guardar en Mi Lista","Adicionar à lista":"Agregar a la lista",
+"Remover":"Quitar","Remover da lista":"Quitar de la lista","Salvar na Minha Lista":"Guardar en Mi Lista","Adicionar à lista":"Agregar a la lista",
 "Não salvou — faça login de novo 🌷":"No se guardó — inicia sesión de nuevo 🌷",
 "Quero assistir ♡":"Quiero ver ♡","Assistindo ▶":"Viendo ▶","Concluído ✓":"Terminado ✓",
 "Em andamento":"En emisión","Finalizada":"Finalizada","Em breve":"Muy pronto","Onde assistir":"Dónde ver",
@@ -163,7 +163,8 @@ var D={
 var P=[[/^(\d+) séries?$/,"$1 series"],[/^(\d+) episódios?$/,"$1 episodios"],[/^EP(\d+) hoje$/,"EP$1 hoy"],
 [/^Hoje às (\d+h\d*)$/,"Hoy a las $1"],[/^Amanhã às (\d+h\d*)$/,"Mañana a las $1"],
 [/^(\d+) desbloqueadas$/,"$1 desbloqueadas"],[/^Filtrar \((\d+)\)$/,"Filtrar ($1)"],
-[/^Remover "(.+)" da sua lista\?$/,'¿Quitar "$1" de tu lista?']];
+[/^Remover "(.+)" da sua lista\?$/,'¿Quitar "$1" de tu lista?'],
+[/^Remover "(.+)" da sua lista$/,'Quitar "$1" de tu lista']];
 var lang=localStorage.getItem("tg_lang")||"pt";
 function tr(s){var t=s.trim().replace(/\s+/g," ");if(!t)return s;
  var lead=/^\s/.test(s)?" ":"",trail=/\s$/.test(s)?" ":"";
@@ -173,11 +174,19 @@ function walk(root){if(lang!=="es")return;
  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var n;
  while(n=w.nextNode()){if(n.parentElement&&/SCRIPT|STYLE/.test(n.parentElement.tagName))continue;
   if(!n.__pt)n.__pt=n.nodeValue;var v=tr(n.__pt);if(v!==n.nodeValue)n.nodeValue=v;}
- root.querySelectorAll&&root.querySelectorAll("[placeholder]").forEach(function(el){
-  if(!el.__ph)el.__ph=el.placeholder;el.placeholder=tr(el.__ph);});}
+ var els=[];
+ if(root.nodeType===1)els.push(root);
+ if(root.querySelectorAll)root.querySelectorAll("[placeholder],[title],[aria-label]").forEach(function(el){els.push(el);});
+ els.forEach(function(el){
+  if(el.hasAttribute&&el.hasAttribute("placeholder")){if(!el.__ph)el.__ph=el.placeholder;el.placeholder=tr(el.__ph);}
+  if(el.hasAttribute&&el.hasAttribute("title")){if(!el.__ti)el.__ti=el.title;el.title=tr(el.__ti);}
+  if(el.hasAttribute&&el.hasAttribute("aria-label")){if(!el.__al)el.__al=el.getAttribute("aria-label");el.setAttribute("aria-label",tr(el.__al));}});}
 function restore(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;
  while(n=w.nextNode()){if(n.__pt)n.nodeValue=n.__pt;}
- document.querySelectorAll("[placeholder]").forEach(function(el){if(el.__ph)el.placeholder=el.__ph;});}
+ document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(function(el){
+  if(el.__ph)el.placeholder=el.__ph;
+  if(el.__ti)el.title=el.__ti;
+  if(el.__al)el.setAttribute("aria-label",el.__al);});}
 function apply(){document.documentElement.lang=lang==="es"?"es":"pt-BR";
  document.querySelectorAll(".tg-lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang);});
  if(lang==="es")walk(document.body);else restore();}

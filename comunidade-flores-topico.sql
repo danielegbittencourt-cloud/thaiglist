@@ -3,9 +3,26 @@
 -- Seguro rodar de novo. Até rodar, a Comunidade usa fallback neste aparelho
 -- (a flor/resposta fica guardada só no aparelho de quem enviou, com aviso na tela).
 
--- 1) Opt-out do mural de boas-vindas + flag de moderação
+-- 1) Autorização/opt-out do mural de boas-vindas + flag de moderação
+-- Quem se cadastrou a partir de 15/12/2026 20:45 (Brasília) só aparece no
+-- mural depois de autorizar: consent true=autorizou, false=não, null=sem resposta.
 alter table public.profiles
-  add column if not exists welcome_wall_opt_out boolean not null default false;
+  add column if not exists welcome_wall_opt_out boolean not null default true;
+alter table public.profiles
+  alter column welcome_wall_opt_out set default true;
+alter table public.profiles
+  add column if not exists welcome_wall_consent boolean;
+update public.profiles
+set welcome_wall_consent = false
+where welcome_wall_opt_out = true and welcome_wall_consent is null
+  and created_at < timestamptz '2026-12-15 23:45:00+00';
+update public.profiles set welcome_wall_opt_out = true
+where welcome_wall_consent = false;
+update public.profiles set welcome_wall_opt_out = false
+where welcome_wall_consent = true;
+update public.profiles set welcome_wall_opt_out = true
+where created_at >= timestamptz '2026-12-15 23:45:00+00'
+  and welcome_wall_consent is null;
 alter table public.profiles
   add column if not exists is_admin boolean not null default false;
 
@@ -28,7 +45,8 @@ drop policy if exists "welcome_flowers_select_public" on public.welcome_flowers;
 create policy "welcome_flowers_select_public" on public.welcome_flowers
   for select using (true);
 
--- Só envia a própria flor, e só pra perfil público que não saiu do mural.
+-- Só envia a própria flor, e só pra perfil público visível no mural.
+-- Cadastro desta semana precisa ter autorizado explicitamente.
 drop policy if exists "welcome_flowers_insert_own" on public.welcome_flowers;
 create policy "welcome_flowers_insert_own" on public.welcome_flowers
   for insert to authenticated with check (
@@ -37,7 +55,11 @@ create policy "welcome_flowers_insert_own" on public.welcome_flowers
       select 1 from public.profiles p
       where p.id = recipient_id
         and p.public_profile = true
-        and coalesce(p.welcome_wall_opt_out, false) = false
+        and coalesce(p.welcome_wall_opt_out, true) = false
+        and (
+          p.created_at < timestamptz '2026-12-15 23:45:00+00'
+          or p.welcome_wall_consent = true
+        )
     )
   );
 -- Sem update/delete: flor enviada fica (gesto de boas-vindas, não moeda).

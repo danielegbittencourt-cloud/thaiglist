@@ -769,6 +769,11 @@ html,body{max-width:100%;overflow-x:clip}
 .tg-topic-q{font-size:19px;font-weight:bold;color:#fff;margin:2px 0 4px}
 .tg-topic-meta,.tg-welcome-meta{display:block;color:var(--pink-soft);font-size:13px;font-weight:bold}
 .tg-welcome-privacy{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.45}
+.tg-consent{margin-top:14px;padding:14px;border-radius:14px;background:rgba(240,91,168,.10);border:1px solid rgba(240,91,168,.35)}
+.tg-consent strong{color:#fff}.tg-consent p{margin:6px 0 12px;color:var(--muted);font-size:13px;line-height:1.5}
+.tg-consent-actions{display:flex;flex-wrap:wrap;gap:10px}.tg-consent-actions button{flex:1 1 180px;border-radius:999px;padding:10px 14px;font-weight:bold;cursor:pointer;font-size:14px}
+.tg-consent-yes{border:0;background:linear-gradient(90deg,#f55dab,#cd66d3);color:#fff}.tg-consent-no{border:1px solid var(--border);background:transparent;color:var(--muted)}
+.tg-consent-actions button:disabled{opacity:.65;cursor:default}
 .tg-reply{display:flex;gap:10px;padding:11px 12px;border-radius:12px;background:var(--surface-2);margin-top:9px;align-items:flex-start}
 .tg-reply-body{flex:1;min-width:0}
 .tg-reply-name{font-weight:bold;color:#fff;font-size:13.5px}
@@ -1044,7 +1049,7 @@ avatar.src=foto;}
   <section class="hero">
     <span class="hero-kicker">THAIGLIST • COMUNIDADE & RANKINGS</span>
     <h1>Destaques da Comunidade 🌷</h1>
-    <p>Acompanhe quem mais está maratonando, avaliando e comentando Thai GLs, além dos destaques da semana. Clique na foto ou nome para visitar perfis públicos!</p>
+    <p>Acompanhe quem mais está maratonando, avaliando e comentando Thai GLs, além dos destaques da semana. Rankings e tópico são abertos para leitura; perfis, listas e interações são só para quem está logada. 🌷</p>
 
     <div class="privacy-bar" id="privacy-bar">
       <span>🔒 Apenas membros com <strong>perfil público</strong> ativado aparecem nos rankings.</span>
@@ -1080,9 +1085,17 @@ avatar.src=foto;}
       <span class="tg-collapse-title"><h2>🌷 Novas na casa</h2><span class="tg-chevron" aria-hidden="true">▾</span></span>
       <p class="sub" style="margin-bottom:6px">Tem gente nova chegando. Que tal deixar uma florzinha de boas-vindas? Toda nova história merece flores. 💜</p>
       <span class="tg-welcome-meta" id="tg-welcome-meta">Toque para ver quem chegou 🌷</span>
-      <span class="tg-welcome-privacy">Só aparece aqui quem permitiu aparecer no mural. 💜</span>
+      <span class="tg-welcome-privacy">Quem se cadastrou nesta semana só aparece aqui depois de autorizar. 💜</span>
     </button>
     <div id="tg-welcome-body" hidden>
+      <div class="tg-consent" id="tg-consent" hidden>
+        <strong id="tg-consent-title"></strong>
+        <p id="tg-consent-text"></p>
+        <div class="tg-consent-actions">
+          <button type="button" class="tg-consent-yes" id="tg-consent-yes"></button>
+          <button type="button" class="tg-consent-no" id="tg-consent-no"></button>
+        </div>
+      </div>
       <div class="tg-new-grid" id="tg-new-grid" style="margin-top:14px"><div class="empty-state">Carregando...</div></div>
       <div class="tg-note" id="tg-flower-note" hidden></div>
       <button type="button" class="tg-ghost-btn" id="tg-new-more" hidden>Ver todas →</button>
@@ -1212,7 +1225,7 @@ function renderRankList(containerId, items, unitSingular, unitPlural) {
       <div class="rank-row">
         <div class="rank-left">
           <span class="rank-pos">${idx + 1}º</span>
-          <a href="${profileHref}" class="user-profile-link" title="Visitar perfil de ${escapeHtml(item.name)}">
+          <a href="${profileHref}" class="user-profile-link" data-profile-link title="Visitar perfil de ${escapeHtml(item.name)}">
             ${renderAvatar(item.avatar_url, item.name, "user-avatar-sm")}
             <span class="rank-name">${escapeHtml(item.name)}</span><span class="tg-mini-slot" data-uid="${escapeHtml(item.id)}"></span>
           </a>
@@ -1243,7 +1256,7 @@ function renderWeeklySection(weeklyAdders) {
     return `
       <div class="podium-card rank-${i + 1}">
         <div class="podium-medal">${medals[i]} ${i + 1}º Lugar</div>
-        <a href="${profileHref}" class="podium-profile-link" title="Visitar perfil de ${escapeHtml(u.name)}">
+        <a href="${profileHref}" class="podium-profile-link" data-profile-link title="Visitar perfil de ${escapeHtml(u.name)}">
           ${renderAvatar(u.avatar_url, u.name, "user-avatar-lg")}
           <p class="podium-name">${escapeHtml(u.name)}<span class="tg-mini-slot" data-uid="${escapeHtml(u.id)}"></span></p>
         </a>
@@ -1263,7 +1276,7 @@ function renderWeeklySection(weeklyAdders) {
         <div class="rank-row">
           <div class="rank-left">
             <span class="rank-pos">${pos}º</span>
-            <a href="${profileHref}" class="user-profile-link" title="Visitar perfil de ${escapeHtml(u.name)}">
+            <a href="${profileHref}" class="user-profile-link" data-profile-link title="Visitar perfil de ${escapeHtml(u.name)}">
               ${renderAvatar(u.avatar_url, u.name, "user-avatar-sm")}
               <span class="rank-name">${escapeHtml(u.name)}</span>
             </a>
@@ -1546,10 +1559,7 @@ async function setupCoupleVoting() {
   });
 
   openBtn.addEventListener("click", async () => {
-    if (!currentUser) {
-      alert("Faça login na sua conta para votar no casal preferido da semana! 🌷");
-      return;
-    }
+    if (!(await tgRequireLogin("votar no casal preferido da semana", "votar por la pareja favorita de la semana"))) return;
     feedback.textContent = "";
     inputEl.value = "";
     selectedDramaId = null;
@@ -1571,10 +1581,7 @@ async function setupCoupleVoting() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!currentUser) {
-      feedback.textContent = "Faça login na sua conta para votar.";
-      return;
-    }
+    if (!(await tgRequireLogin("votar no casal preferido da semana", "votar por la pareja favorita de la semana"))) return;
 
     const coupleName = inputEl.value.trim();
     if (!coupleName) return;
@@ -1656,8 +1663,51 @@ async function setupCoupleVoting() {
 const TG_TOPIC_KEY = "qual-gl-te-trouxe-2026-12-22";
 const tgES = () => (localStorage.getItem("tg_lang") || "pt") === "es";
 const tgT = (pt, es) => tgES() ? es : pt;
+async function tgRequireLogin(actionPt, actionEs, returnTo) {
+  if (!currentUser) {
+    try {
+      const { data } = await db.auth.getSession();
+      currentUser = data?.session?.user || null;
+    } catch (e) {}
+  }
+  if (currentUser) return true;
+  const message = tgT(
+    `🔒 Entre na sua conta para ${actionPt} 🌷\n\nQuer entrar agora?`,
+    `🔒 Entra a tu cuenta para ${actionEs} 🌷\n\n¿Quieres entrar ahora?`
+  );
+  if (confirm(message)) {
+    location.href = returnTo
+      ? `conta.html?next=${encodeURIComponent(returnTo)}`
+      : "conta.html";
+  }
+  return false;
+}
+function setupProfileLoginGate() {
+  document.addEventListener("click", async (e) => {
+    const link = e.target.closest?.("[data-profile-link]");
+    if (!link) return;
+    if (currentUser) return;
+    e.preventDefault();
+    const href = link.getAttribute("href");
+    if (await tgRequireLogin(
+      "ver perfis e listas da Comunidade",
+      "ver perfiles y listas de la Comunidad",
+      href
+    )) {
+      location.href = href;
+    }
+  });
+}
 let tgNewcomers = [], tgShowAllNew = false, tgFlowerCounts = {}, tgSentFlowers = new Set();
 let tgFlowersOnline = true, tgTopicOnline = true, tgIsAdmin = false, tgOptOut = false;
+let tgConsent = null, tgConsentOnline = true, tgCurrentProfileCreatedAt = null;
+/* Cadastros a partir da semana da implantação só entram no mural com
+   autorização explícita. Antes disso, a visualização fica fechada. */
+const TG_WELCOME_CONSENT_CUTOFF = Date.parse("2026-12-15T23:45:00Z");
+const tgNeedsWelcomeConsent = iso => {
+  const created = iso ? Date.parse(iso) : NaN;
+  return !isNaN(created) && created >= TG_WELCOME_CONSENT_CUTOFF;
+};
 
 function tgLocalSent() {
   try { return new Set(JSON.parse(localStorage.getItem("tg_flowers_sent") || "[]")); }
@@ -1712,16 +1762,63 @@ async function loadWelcomeWall() {
   if (error) { grid.innerHTML = `<div class="empty-state">${tgT("Não foi possível carregar agora 🌷", "No se pudo cargar ahora 🌷")}</div>`; return; }
   tgNewcomers = (data || []).filter(p => (p.display_name || "").trim());
 
-  /* Opt-out do mural (coluna nova; se ainda não existir, ignora sem quebrar) */
+  /* Autorização explícita do mural. Sem a coluna de consentimento (SQL ainda
+     não rodado), quem se cadastrou nesta semana continua oculto: a regra é
+     fechar a visualização antes da autorização, nunca o contrário. */
+  const consentById = new Map();
+  let opts = null;
   try {
-    const { data: opts, error: optErr } = await db.from("profiles")
-      .select("id, welcome_wall_opt_out").in("id", tgNewcomers.map(p => p.id));
-    if (!optErr && opts) {
-      const out = new Set(opts.filter(o => o.welcome_wall_opt_out).map(o => o.id));
-      tgNewcomers = tgNewcomers.filter(p => !out.has(p.id));
-      if (currentUser) tgOptOut = out.has(currentUser.id);
+    const consentQuery = await db.from("profiles")
+      .select("id, welcome_wall_opt_out, welcome_wall_consent")
+      .in("id", tgNewcomers.map(p => p.id));
+    if (!consentQuery.error) {
+      opts = consentQuery.data || [];
+      tgConsentOnline = true;
+    } else {
+      tgConsentOnline = false;
+      const optQuery = await db.from("profiles")
+        .select("id, welcome_wall_opt_out").in("id", tgNewcomers.map(p => p.id));
+      if (!optQuery.error) opts = optQuery.data || [];
     }
-  } catch (e) {}
+  } catch (e) { tgConsentOnline = false; }
+  if (opts) {
+    const out = new Set(opts.filter(o => o.welcome_wall_opt_out).map(o => o.id));
+    opts.forEach(o => consentById.set(o.id, o.welcome_wall_consent ?? null));
+    tgNewcomers = tgNewcomers.filter(p =>
+      !out.has(p.id) &&
+      (!tgNeedsWelcomeConsent(p.created_at) || consentById.get(p.id) === true));
+    if (currentUser && consentById.has(currentUser.id)) {
+      tgOptOut = out.has(currentUser.id);
+      tgConsent = consentById.get(currentUser.id);
+    }
+  } else {
+    /* Se nem o opt-out carregar, só mantém quem não depende de autorização. */
+    tgNewcomers = tgNewcomers.filter(p => !tgNeedsWelcomeConsent(p.created_at));
+  }
+
+  /* Estado da própria usuária, mesmo se ela ainda não estiver visível no mural. */
+  if (currentUser) {
+    try {
+      let meQuery = await db.from("profiles")
+        .select("created_at, welcome_wall_opt_out, welcome_wall_consent")
+        .eq("id", currentUser.id).maybeSingle();
+      if (meQuery.error) {
+        tgConsentOnline = false;
+        meQuery = await db.from("profiles")
+          .select("created_at, welcome_wall_opt_out")
+          .eq("id", currentUser.id).maybeSingle();
+      }
+      if (!meQuery.error && meQuery.data) {
+        tgCurrentProfileCreatedAt = meQuery.data.created_at || currentUser.created_at || null;
+        tgOptOut = !!meQuery.data.welcome_wall_opt_out;
+        tgConsent = meQuery.data.welcome_wall_consent ?? null;
+      } else {
+        tgCurrentProfileCreatedAt = currentUser.created_at || null;
+      }
+    } catch (e) {
+      tgCurrentProfileCreatedAt = currentUser.created_at || null;
+    }
+  }
   if (currentUser && localStorage.getItem("tg_welcome_optout") === "1") {
     tgOptOut = true;
     tgNewcomers = tgNewcomers.filter(p => p.id !== currentUser.id);
@@ -1754,7 +1851,7 @@ function renderWelcomeWall() {
   const grid = document.getElementById("tg-new-grid");
   const moreBtn = document.getElementById("tg-new-more");
   if (!tgNewcomers.length) {
-    grid.innerHTML = `<div class="empty-state">${tgT("Ninguém novo por aqui nos últimos dias 🌷", "Nadie nuevo por aquí en los últimos días 🌷")}</div>`;
+    grid.innerHTML = `<div class="empty-state">${tgT("Ninguém novo autorizado por aqui ainda 🌷", "Nadie nuevo autorizado por aquí todavía 🌷")}</div>`;
     moreBtn.hidden = true; tgUpdateWelcomeMeta(); return;
   }
   const visible = tgShowAllNew ? tgNewcomers : tgNewcomers.slice(0, 6);
@@ -1770,9 +1867,9 @@ function renderWelcomeWall() {
       ? `<span class="tg-flower-count">🌷 ${count}</span>`
       : `<button type="button" class="tg-flower-btn" data-flower="${escapeHtml(p.id)}" ${sent ? "disabled" : ""}>${sent ? tgT("🌷 Flor enviada", "🌷 Flor enviada") : tgT("🌷 Enviar flor", "🌷 Enviar flor")}</button>`;
     return `<div class="tg-new-card">
-      <a href="${getProfileUrl(p.id)}">${renderAvatar(p.avatar_url, name, "user-avatar-sm")}</a>
+      <a href="${getProfileUrl(p.id)}" data-profile-link>${renderAvatar(p.avatar_url, name, "user-avatar-sm")}</a>
       <div class="tg-new-info">
-        <a class="tg-new-name" href="${getProfileUrl(p.id)}">${escapeHtml(name)}</a>
+        <a class="tg-new-name" href="${getProfileUrl(p.id)}" data-profile-link>${escapeHtml(name)}</a>
         <span class="tg-new-sub">${escapeHtml(sub)}</span>
         <span class="tg-flower-count">🌷 ${count} · ${tgDaysAgo(p.created_at)}</span>
       </div>${btn}</div>`;
@@ -1785,11 +1882,7 @@ function renderWelcomeWall() {
 }
 
 async function sendFlower(recipientId, btn) {
-  if (!currentUser) {
-    if (confirm(tgT("Entre na sua conta para enviar uma florzinha 🌷", "Entra a tu cuenta para enviar una florcita 🌷")))
-      location.href = "conta.html";
-    return;
-  }
+  if (!(await tgRequireLogin("enviar uma florzinha", "enviar una florcita"))) return;
   btn.disabled = true;
   let ok = false;
   if (tgFlowersOnline) {
@@ -1809,22 +1902,92 @@ async function sendFlower(recipientId, btn) {
   renderWelcomeWall();
 }
 
+async function answerWelcomeConsent(yes) {
+  if (!currentUser) return false;
+  const yesBtn = document.getElementById("tg-consent-yes");
+  const noBtn = document.getElementById("tg-consent-no");
+  const optBtn = document.getElementById("tg-optout-btn");
+  [yesBtn, noBtn, optBtn].forEach(b => { if (b) b.disabled = true; });
+
+  let saved = false;
+  let activationPending = false;
+  try {
+    const { error } = await db.from("profiles")
+      .update({ welcome_wall_consent: yes, welcome_wall_opt_out: !yes })
+      .eq("id", currentUser.id);
+    if (!error) {
+      saved = true;
+      tgConsentOnline = true;
+    } else {
+      /* Antes do SQL de ativação, guarda a escolha no opt-out + conta. O mural
+         continua fechado pra cadastros desta semana até a ativação. */
+      const fallback = await db.from("profiles")
+        .update({ welcome_wall_opt_out: !yes }).eq("id", currentUser.id);
+      saved = !fallback.error;
+      activationPending = saved;
+      tgConsentOnline = false;
+    }
+  } catch (e) {}
+
+  if (!saved) {
+    const note = document.getElementById("tg-flower-note");
+    note.hidden = false;
+    note.textContent = tgT("Não consegui salvar agora. Tente de novo em instantes. 🌷",
+                           "No pude guardar ahora. Inténtalo de nuevo en unos instantes. 🌷");
+    [yesBtn, noBtn, optBtn].forEach(b => { if (b) b.disabled = false; });
+    return false;
+  }
+
+  tgConsent = yes;
+  tgOptOut = !yes;
+  try { localStorage.setItem("tg_welcome_optout", tgOptOut ? "1" : "0"); } catch (e) {}
+  try { localStorage.setItem("tg_welcome_wall_answered_" + currentUser.id, yes ? "sim" : "nao"); } catch (e) {}
+  try { await db.auth.updateUser({ data: { welcome_wall_answered: true, welcome_wall_choice: yes ? "sim" : "nao" } }); } catch (e) {}
+  await loadWelcomeWall();
+  if (activationPending && yes) {
+    const note = document.getElementById("tg-flower-note");
+    note.hidden = false;
+    note.textContent = tgT("🌷 Autorização guardada. Sua aparição no mural será liberada assim que a ativação terminar.",
+                           "🌷 Autorización guardada. Tu aparición en el mural se liberará en cuanto termine la activación.");
+  }
+  return true;
+}
+
 function setupOptOutButton() {
   const btn = document.getElementById("tg-optout-btn");
-  if (!currentUser) { btn.hidden = true; return; }
+  const panel = document.getElementById("tg-consent");
+  if (!currentUser) { btn.hidden = true; panel.hidden = true; return; }
+
+  const createdMs = tgCurrentProfileCreatedAt ? Date.parse(tgCurrentProfileCreatedAt) : NaN;
+  const withinWallWindow = !isNaN(createdMs) && Date.now() - createdMs <= 30 * 864e5;
+  const needsConsent = tgNeedsWelcomeConsent(tgCurrentProfileCreatedAt) && withinWallWindow;
+
+  if (needsConsent && tgConsent === null) {
+    document.getElementById("tg-consent-title").textContent =
+      tgT("🌷 Você chegou nesta semana", "🌷 Llegaste esta semana");
+    document.getElementById("tg-consent-text").textContent =
+      tgT("Deseja aparecer no mural de boas-vindas? Antes da sua autorização, seu nome e foto não aparecem aqui.",
+          "¿Deseas aparecer en el mural de bienvenida? Antes de tu autorización, tu nombre y foto no aparecen aquí.");
+    const yesBtn = document.getElementById("tg-consent-yes");
+    const noBtn = document.getElementById("tg-consent-no");
+    yesBtn.textContent = tgT("Sim, quero aparecer 🌷", "Sí, quiero aparecer 🌷");
+    noBtn.textContent = tgT("Não, prefiro não aparecer", "No, prefiero no aparecer");
+    yesBtn.disabled = false;
+    noBtn.disabled = false;
+    yesBtn.onclick = () => answerWelcomeConsent(true);
+    noBtn.onclick = () => answerWelcomeConsent(false);
+    panel.hidden = false;
+    btn.hidden = true;
+    return;
+  }
+
+  panel.hidden = true;
   btn.hidden = false;
+  btn.disabled = false;
   btn.textContent = tgOptOut
-    ? tgT("🌷 Voltar a aparecer no mural de boas-vindas", "🌷 Volver a aparecer en el mural de bienvenida")
+    ? tgT("🌷 Autorizar aparecer no mural de boas-vindas", "🌷 Autorizar aparecer en el mural de bienvenida")
     : tgT("Não quero aparecer no mural de boas-vindas", "No quiero aparecer en el mural de bienvenida");
-  btn.onclick = async () => {
-    tgOptOut = !tgOptOut;
-    try { localStorage.setItem("tg_welcome_optout", tgOptOut ? "1" : "0"); } catch (e) {}
-    /* Mudar aqui também conta como resposta: a pergunta do primeiro acesso não repete. */
-    try { localStorage.setItem("tg_welcome_wall_answered_" + currentUser.id, tgOptOut ? "nao" : "sim"); } catch (e) {}
-    try { await db.from("profiles").update({ welcome_wall_opt_out: tgOptOut }).eq("id", currentUser.id); } catch (e) {}
-    try { await db.auth.updateUser({ data: { welcome_wall_answered: true, welcome_wall_choice: tgOptOut ? "nao" : "sim" } }); } catch (e) {}
-    await loadWelcomeWall();
-  };
+  btn.onclick = () => answerWelcomeConsent(tgOptOut);
 }
 
 /* ----- Tópico da semana ----- */
@@ -1909,17 +2072,21 @@ function setupTopic() {
   document.getElementById("tg-new-more").addEventListener("click", () => {
     tgShowAllNew = !tgShowAllNew; renderWelcomeWall();
   });
+  const topicInput = document.getElementById("tg-topic-input");
+  if (!currentUser) {
+    topicInput.placeholder = tgT("Entre na sua conta para responder 🌷", "Entra a tu cuenta para responder 🌷");
+    topicInput.addEventListener("focus", async () => {
+      topicInput.blur();
+      await tgRequireLogin("responder ao tópico da semana", "responder al tema de la semana");
+    });
+  }
   document.getElementById("tg-topic-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const input = document.getElementById("tg-topic-input");
     const sendBtn = document.getElementById("tg-topic-send");
+    if (!(await tgRequireLogin("responder ao tópico da semana", "responder al tema de la semana"))) return;
     const text = input.value.trim().slice(0, 280);
     if (!text) return;
-    if (!currentUser) {
-      if (confirm(tgT("Entre na sua conta para responder 🌷", "Entra a tu cuenta para responder 🌷")))
-        location.href = "conta.html";
-      return;
-    }
     const last = Number(localStorage.getItem("tg_topic_last") || 0);
     if (Date.now() - last < 20000) {
       alert(tgT("Calma, flor 🌷 Espera uns segundinhos pra responder de novo.",
@@ -1955,6 +2122,7 @@ function setupTopic() {
 
 (async function init() {
   await setupUserPrivacyControl();
+  setupProfileLoginGate();
   await setupCoupleVoting();
   await loadCommunityData();
   setupTopic();

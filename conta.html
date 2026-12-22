@@ -1224,7 +1224,9 @@ document.getElementById("auth-form").addEventListener("submit", async (e) => {
     if (data?.user) {
       await db.from("profiles").upsert({
         id: data.user.id,
-        display_name: fullName || email.split("@")[0]
+        display_name: fullName || email.split("@")[0],
+        /* Nasce fora do mural: só aparece depois de autorizar. */
+        welcome_wall_opt_out: true
       });
     }
     authMsg.textContent = "Conta criada! Verifique seu e-mail ou aguarde o carregamento... 🌷";
@@ -1251,7 +1253,7 @@ document.getElementById("google-login-btn").addEventListener("click", async () =
   googleBtn.disabled = true;
   authMsg.textContent = "Redirecionando para o Google...";
 
-  const redirectTo = window.location.origin + window.location.pathname;
+  const redirectTo = window.location.origin + window.location.pathname + window.location.search;
   const { error } = await db.auth.signInWithOAuth({
     provider: "google",
     options: { redirectTo }
@@ -1306,36 +1308,72 @@ async function renderBadgesSection(targetUserId, profile, isOwnProfile) {
   } catch (e) { console.error("Badges:", e); }
 }
 
-/* Pergunta de boas-vindas (primeiro acesso): deseja aparecer no mural?
-   Resposta salva em profiles.welcome_wall_opt_out (sim=false, não=true) e a
-   marca de "já respondeu" vai no user_metadata + neste aparelho, pra pergunta
-   nunca repetir pra quem já respondeu (em nenhum aparelho). */
+/* Pergunta de boas-vindas: deseja aparecer no mural?
+   - Conta nova: pergunta no primeiro acesso.
+   - Quem se cadastrou nesta semana e ainda não respondeu: pergunta também,
+     e continua oculto do mural até autorizar.
+   A autorização explícita fica em profiles.welcome_wall_consent
+   (true=autorizou, false=não autorizou, null=ainda não respondeu);
+   welcome_wall_opt_out acompanha a escolha. */
 let welcomePromptDone = false;
 async function maybeShowWelcomePrompt(authUser) {
   if (welcomePromptDone || !authUser) return;
+  welcomePromptDone = true;
+
+  const CONSENT_CUTOFF = Date.parse("2026-12-15T23:45:00Z");
   const answeredKey = "tg_welcome_wall_answered_" + authUser.id;
   let answeredLocal = null;
   try { answeredLocal = localStorage.getItem(answeredKey); } catch (e) {}
-  if (answeredLocal || authUser.user_metadata?.welcome_wall_answered) {
-    welcomePromptDone = true;
+
+  let profile = null;
+  let consentOnline = true;
+  try {
+    let query = await db.from("profiles")
+      .select("created_at, welcome_wall_opt_out, welcome_wall_consent")
+      .eq("id", authUser.id).maybeSingle();
+    if (query.error) {
+      consentOnline = false;
+      query = await db.from("profiles")
+        .select("created_at, welcome_wall_opt_out")
+        .eq("id", authUser.id).maybeSingle();
+    }
+    if (!query.error) profile = query.data;
+  } catch (e) { consentOnline = false; }
+
+  const createdIso = profile?.created_at || authUser.created_at;
+  const createdMs = createdIso ? Date.parse(createdIso) : NaN;
+  /* Só quem chegou a partir desta semana precisa autorizar; conta antiga
+     anterior ao corte não é perguntada. Depois de 30 dias, já saiu da
+     janela do mural e a pergunta perde o sentido. */
+  if (isNaN(createdMs) || createdMs < CONSENT_CUTOFF) return;
+  if (Date.now() - createdMs > 30 * 864e5) return;
+
+  const consent = profile?.welcome_wall_consent ?? null;
+  if (consent === true || consent === false) return;
+
+  /* Resposta guardada antes da ativação do consentimento: sincroniza em
+     silêncio, sem perguntar de novo. */
+  const previousChoice = authUser.user_metadata?.welcome_wall_choice || answeredLocal;
+  if (previousChoice === "sim" || previousChoice === "nao") {
+    const yes = previousChoice === "sim";
+    try {
+      await db.from("profiles")
+        .update({ welcome_wall_consent: yes, welcome_wall_opt_out: !yes })
+        .eq("id", authUser.id);
+    } catch (e) {}
     return;
   }
-  /* Quem já saiu do mural pelo botão da Comunidade já escolheu: não pergunta. */
-  try {
-    const { data: opt } = await db.from("profiles")
-      .select("welcome_wall_opt_out").eq("id", authUser.id).maybeSingle();
-    if (opt && opt.welcome_wall_opt_out) { welcomePromptDone = true; return; }
-  } catch (e) {}
-  welcomePromptDone = true;
-
-  /* Só usuária nova: conta criada a partir da estreia da pergunta
-     (22/12/2026 20:31 Brasília). Quem já tinha conta não é perguntado. */
-  const createdMs = authUser.created_at ? Date.parse(authUser.created_at) : NaN;
-  if (isNaN(createdMs) || createdMs < Date.parse("2026-12-22T23:31:00Z")) return;
 
   const overlay = document.getElementById("welcome-overlay");
   const title = document.getElementById("welcome-title");
   const body = document.getElementById("welcome-body");
+  const isBrandNew = createdMs >= Date.parse("2026-12-22T23:31:00Z");
+  title.textContent = isBrandNew
+    ? "🌷 Seja bem-vinda ao ThaiGList!"
+    : "🌷 Uma perguntinha rápida";
+  body.textContent = isBrandNew
+    ? "É o seu primeiro acesso por aqui. Deseja aparecer no mural de boas-vindas da Comunidade?"
+    : "Você se cadastrou nesta semana. Deseja aparecer no mural de boas-vindas da Comunidade?";
   overlay.hidden = false;
 
   const yesBtn = document.getElementById("welcome-yes-btn");
@@ -1346,9 +1384,23 @@ async function maybeShowWelcomePrompt(authUser) {
     yesBtn.disabled = true;
     noBtn.disabled = true;
     msg.hidden = true;
-    const { error } = await db.from("profiles")
-      .update({ welcome_wall_opt_out: !yes }).eq("id", authUser.id);
-    if (error) {
+    let saved = false;
+    let activationPending = !consentOnline;
+    try {
+      const { error } = await db.from("profiles")
+        .update({ welcome_wall_consent: yes, welcome_wall_opt_out: !yes })
+        .eq("id", authUser.id);
+      if (!error) {
+        saved = true;
+        activationPending = false;
+      } else {
+        const fallback = await db.from("profiles")
+          .update({ welcome_wall_opt_out: !yes }).eq("id", authUser.id);
+        saved = !fallback.error;
+        activationPending = saved;
+      }
+    } catch (e) {}
+    if (!saved) {
       yesBtn.disabled = false;
       noBtn.disabled = false;
       msg.textContent = "Não consegui salvar agora. Tente de novo em instantes. 🌷";
@@ -1356,6 +1408,7 @@ async function maybeShowWelcomePrompt(authUser) {
       return;
     }
     try { localStorage.setItem(answeredKey, yes ? "sim" : "nao"); } catch (e) {}
+    try { localStorage.setItem("tg_welcome_optout", yes ? "0" : "1"); } catch (e) {}
     try {
       await db.auth.updateUser({ data: {
         welcome_wall_answered: true,
@@ -1364,8 +1417,10 @@ async function maybeShowWelcomePrompt(authUser) {
     } catch (e) {}
     title.textContent = yes ? "🌷 Prontinho, bem-vinda à casa!" : "💜 Tudo bem, sem mural.";
     body.textContent = yes
-      ? "Você vai aparecer em “Novas na casa”, na Comunidade, e pode receber florzinhas de boas-vindas."
-      : "Você não vai aparecer no mural de boas-vindas. Se mudar de ideia, é só voltar a aparecer pela página Comunidade.";
+      ? (activationPending
+          ? "Sua autorização ficou guardada. Você vai aparecer em “Novas na casa”, na Comunidade, assim que a ativação do mural terminar."
+          : "Você vai aparecer em “Novas na casa”, na Comunidade, e pode receber florzinhas de boas-vindas.")
+      : "Você não vai aparecer no mural de boas-vindas. Se mudar de ideia, é só autorizar pela página Comunidade.";
     document.getElementById("welcome-detail").hidden = true;
     document.getElementById("welcome-actions").hidden = true;
     document.getElementById("welcome-done-actions").hidden = false;
@@ -1508,7 +1563,8 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
       .upsert({
         id: targetUserId,
         display_name: googleName,
-        avatar_url: googleAvatar
+        avatar_url: googleAvatar,
+        welcome_wall_opt_out: true
       })
       .select("*")
       .maybeSingle();
@@ -1733,8 +1789,26 @@ async function initAccountPage() {
 
   navMyList.hidden = !loggedUser;
 
-  if (publicUserId && (!loggedUser || loggedUser.id !== publicUserId)) {
-    await renderProfileView(publicUserId, false, null);
+  const next = new URLSearchParams(window.location.search).get("next");
+  if (loggedUser && next && /^conta\.html\?user=[A-Za-z0-9-]+$/.test(next)) {
+    const nextUserId = new URLSearchParams(next.split("?")[1]).get("user");
+    if (nextUserId && nextUserId !== loggedUser.id) {
+      window.location.replace(next);
+      return;
+    }
+  }
+
+  if (publicUserId && !loggedUser) {
+    loadingBox.hidden = false;
+    loadingBox.innerHTML = "<p style='margin:0;'>🔒 Entre na sua conta para ver perfis e listas da Comunidade. 🌷</p>";
+    profileBox.hidden = true;
+    authBox.hidden = false;
+    authMsg.textContent = "Entre ou crie sua conta para continuar. 🌷";
+    return;
+  }
+
+  if (publicUserId && loggedUser.id !== publicUserId) {
+    await renderProfileView(publicUserId, false, loggedUser);
     return;
   }
 

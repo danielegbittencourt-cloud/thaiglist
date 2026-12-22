@@ -1300,15 +1300,14 @@ async function maybeShowWelcomePrompt(authUser) {
   } catch (e) {}
   welcomePromptDone = true;
 
+  /* Só usuária nova: conta criada a partir da estreia da pergunta
+     (22/12/2026 20:31 Brasília). Quem já tinha conta não é perguntado. */
+  const createdMs = authUser.created_at ? Date.parse(authUser.created_at) : NaN;
+  if (isNaN(createdMs) || createdMs < Date.parse("2026-12-22T23:31:00Z")) return;
+
   const overlay = document.getElementById("welcome-overlay");
   const title = document.getElementById("welcome-title");
   const body = document.getElementById("welcome-body");
-  const createdMs = authUser.created_at ? Date.parse(authUser.created_at) : NaN;
-  const isNewAccount = !isNaN(createdMs) && (Date.now() - createdMs) <= 45 * 24 * 60 * 60 * 1000;
-  if (!isNewAccount) {
-    title.textContent = "🌷 Uma perguntinha rápida";
-    body.textContent = "Deseja aparecer no mural de boas-vindas da Comunidade?";
-  }
   overlay.hidden = false;
 
   const yesBtn = document.getElementById("welcome-yes-btn");

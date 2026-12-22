@@ -132,10 +132,10 @@ h1{font-size:clamp(24px,6vw,34px)}
   .tgl-bottomnav a{
     flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
     padding:7px 2px 5px;border-radius:14px;text-decoration:none;color:#a794c4;
-    font-size:10.5px;font-weight:600;line-height:1.15;letter-spacing:.01em;
+    font-size:9.5px;font-weight:600;line-height:1.15;letter-spacing:0;white-space:nowrap;min-width:0;
     -webkit-tap-highlight-color:transparent;transition:color .15s,background .15s;
   }
-  .tgl-bottomnav a .tgl-bn-icon{font-size:20px;line-height:1;filter:grayscale(.55) opacity(.75);transition:filter .15s,transform .15s}
+  .tgl-bottomnav a .tgl-bn-icon{font-size:18px;line-height:1;filter:grayscale(.55) opacity(.75);transition:filter .15s,transform .15s}
   .tgl-bottomnav a:active{background:rgba(240,91,168,.14)}
   .tgl-bottomnav a.tgl-bn-active{color:#ff9ecd}
   .tgl-bottomnav a.tgl-bn-active .tgl-bn-icon{filter:none;transform:translateY(-1px) scale(1.08)}
@@ -321,7 +321,8 @@ h1{font-size:clamp(24px,6vw,34px)}
   <a href="index.html#catalogo" data-bn="catalogo"><span class="tgl-bn-icon" aria-hidden="true">🎬</span>Catálogo</a>
   <a href="index.html#agenda" data-bn="agenda"><span class="tgl-bn-icon" aria-hidden="true">📅</span>Agenda</a>
   <a href="index.html#no-tiktok" data-bn="tiktok"><span class="tgl-bn-icon" aria-hidden="true">🎵</span>TikTok</a>
-  <a href="minha-lista.html" data-bn="minha-lista"><span class="tgl-bn-icon" aria-hidden="true">💜</span>Minha Lista</a>
+  <a href="comunidade.html" data-bn="comunidade"><span class="tgl-bn-icon" aria-hidden="true">👑</span>Comunidade</a>
+  <a href="minha-lista.html" data-bn="minha-lista" aria-label="Minha Lista"><span class="tgl-bn-icon" aria-hidden="true">💜</span>Lista</a>
 </nav>
 <script id="tgl-bottomnav-ativo">
 /* Acende o item atual da barra inferior; na inicial, acompanha a rolagem */
@@ -337,6 +338,7 @@ h1{font-size:clamp(24px,6vw,34px)}
   }
   var pagina=(location.pathname.split('/').pop()||'index.html');
   if(pagina==='minha-lista.html'){acende('minha-lista');return;}
+  if(pagina==='comunidade.html'){acende('comunidade');return;}
   if(pagina!=='index.html'&&pagina!==''){acende('');return;}
   var secoes=[['catalogo','catalogo'],['agenda','agenda'],['no-tiktok','tiktok']];
   function pelaHash(){

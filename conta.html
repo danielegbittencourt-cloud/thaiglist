@@ -677,10 +677,10 @@ h1{font-size:clamp(24px,6vw,34px)}
   .tgl-bottomnav a{
     flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
     padding:7px 2px 5px;border-radius:14px;text-decoration:none;color:#a794c4;
-    font-size:10.5px;font-weight:600;line-height:1.15;letter-spacing:.01em;
+    font-size:9.5px;font-weight:600;line-height:1.15;letter-spacing:0;white-space:nowrap;min-width:0;
     -webkit-tap-highlight-color:transparent;transition:color .15s,background .15s;
   }
-  .tgl-bottomnav a .tgl-bn-icon{font-size:20px;line-height:1;filter:grayscale(.55) opacity(.75);transition:filter .15s,transform .15s}
+  .tgl-bottomnav a .tgl-bn-icon{font-size:18px;line-height:1;filter:grayscale(.55) opacity(.75);transition:filter .15s,transform .15s}
   .tgl-bottomnav a:active{background:rgba(240,91,168,.14)}
   .tgl-bottomnav a.tgl-bn-active{color:#ff9ecd}
   .tgl-bottomnav a.tgl-bn-active .tgl-bn-icon{filter:none;transform:translateY(-1px) scale(1.08)}
@@ -751,6 +751,30 @@ h1{font-size:clamp(24px,6vw,34px)}
   .tgl-nav #user-name{display:none}
 }
 </style>
+<style id="lista-publica">
+.public-list-details{background:rgba(36,29,50,.55);border-radius:16px;padding:4px 14px}
+.public-list-summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 2px;font-weight:700;color:#f7efff}
+.public-list-summary::-webkit-details-marker{display:none}
+.public-list-summary::after{content:"▾";margin-left:auto;color:#ff9ecd}
+.public-list-details[open ] .public-list-summary::after{content:"▴"}
+.public-list-hint{font-size:11px;font-weight:600;color:#b8a9c9;background:rgba(240,91,168,.16);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.public-list-filters{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 12px}
+.public-list-chip{border:1px solid #4a3866;background:transparent;color:#e9ddf7;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+.public-list-chip.active{background:linear-gradient(90deg,#f55dab,#cd66d3);border-color:transparent;color:#fff}
+.public-list-items{display:flex;flex-direction:column;gap:8px;padding-bottom:14px}
+.public-list-item{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f7efff;background:rgba(16,13,24,.55);border-radius:14px;padding:8px 12px 8px 8px}
+.public-list-item img{width:42px;height:60px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#241d32}
+.public-list-item .pl-thumb-fallback{width:42px;height:60px;border-radius:8px;flex:0 0 auto;background:#241d32;display:flex;align-items:center;justify-content:center}
+.public-list-item .pl-main{min-width:0;flex:1}
+.public-list-item .pl-title{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.public-list-item .pl-sub{font-size:12px;color:#b8a9c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-status{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+.pl-status-watching{background:rgba(168,117,245,.25);color:#d9c2ff}
+.pl-status-completed{background:rgba(240,91,168,.22);color:#ffb3d9}
+.pl-status-want_to_watch{background:rgba(255,255,255,.10);color:#e9ddf7}
+.public-list-empty{color:#b8a9c9;font-size:13.5px;padding:0 2px 14px;margin:0}
+@media(max-width:480px){.public-list-item .pl-title{font-size:13.5px}.pl-status{font-size:10.5px;padding:4px 7px}}
+</style>
 </head>
 
 <body>
@@ -774,6 +798,7 @@ h1{font-size:clamp(24px,6vw,34px)}
       <a href="brincadeira.html">Brincadeira</a>
       <a href="lojinha.html">Lojinha</a>
       <a href="minha-lista.html">Minha Lista</a>
+      <a href="comunidade.html">Comunidade</a>
       <a href="index.html#sobre">Sobre</a>
     </div>
   </div>
@@ -917,6 +942,21 @@ h1{font-size:clamp(24px,6vw,34px)}
             <div class="stat-label">💬 Avaliações feitas</div>
           </div>
         </div>
+      </div>
+
+      <!-- LISTA PÚBLICA (somente leitura, perfil de outra pessoa) -->
+      <div class="section-block" id="public-list-block" hidden>
+        <details class="public-list-details">
+          <summary class="public-list-summary"><span id="public-list-title">📋 Ver a lista dela</span><span class="public-list-hint">somente leitura</span></summary>
+          <div class="public-list-filters" role="group" aria-label="Filtrar por status">
+            <button type="button" class="public-list-chip active" data-filter="all">Todos</button>
+            <button type="button" class="public-list-chip" data-filter="watching">▶ Assistindo</button>
+            <button type="button" class="public-list-chip" data-filter="completed">✓ Concluídos</button>
+            <button type="button" class="public-list-chip" data-filter="want_to_watch">♡ Quero assistir</button>
+          </div>
+          <div id="public-list-items" class="public-list-items"></div>
+          <p id="public-list-empty" class="public-list-empty" hidden>Nenhuma série neste filtro ainda 🌷</p>
+        </details>
       </div>
 
       <!-- BADGES E CONQUISTAS -->
@@ -1096,7 +1136,7 @@ async function renderBadgesSection(targetUserId, profile, isOwnProfile) {
 async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   let { data: profile } = await db
     .from("profiles")
-    .select("*")
+    .select("id, display_name, avatar_url, bio, instagram, twitter_x, x_handle, tiktok, favorite_ship, favorite_drama, favorite_drama_id, public_profile")
     .eq("id", targetUserId)
     .maybeSingle();
 
@@ -1124,7 +1164,7 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
     profile = created || { display_name: googleName, avatar_url: googleAvatar };
   }
 
-  if (!isOwnProfile && profile && profile.public_profile === false) {
+  if (!isOwnProfile && (!profile || profile.public_profile === false)) {
     loadingBox.hidden = false;
     loadingBox.innerHTML = "<p style='margin:0;'>Este perfil é privado. 🔒</p>";
     profileBox.hidden = true;
@@ -1212,7 +1252,7 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   // Resumo da lista + episódios assistidos
   const { data: listRows } = await db
     .from("user_drama_list")
-    .select("*")
+    .select("drama_id, status, episodes_watched, current_episode")
     .eq("user_id", targetUserId);
 
   const rows = listRows || [];
@@ -1222,7 +1262,7 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   if (dramaIds.length > 0) {
     const { data: dramasData } = await db
       .from("dramas")
-      .select("id, episodes")
+      .select("id, title, year, episodes, poster_url, ship")
       .in("id", dramaIds);
     dramasById = new Map((dramasData || []).map(d => [d.id, d]));
   }
@@ -1252,6 +1292,60 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   document.getElementById("stat-want").textContent = stats.want;
   document.getElementById("stat-episodes").textContent = stats.episodes;
 
+  // Lista pública somente leitura (perfil de outra pessoa, já validado como público acima)
+  const publicListBlock = document.getElementById("public-list-block");
+  if (!isOwnProfile && publicListBlock) {
+    publicListBlock.hidden = false;
+    document.getElementById("public-list-title").textContent = "📋 Ver a lista de " + displayName;
+    const statusLabel = { watching: "▶ Assistindo", completed: "✓ Concluído", want_to_watch: "♡ Quero assistir" };
+    const itemsEl = document.getElementById("public-list-items");
+    const emptyEl = document.getElementById("public-list-empty");
+    const sorted = [...rows].sort((a,b) => {
+      const order = { watching:0, want_to_watch:1, completed:2 };
+      const byStatus = (order[a.status] ?? 3) - (order[b.status] ?? 3);
+      if (byStatus) return byStatus;
+      return String(dramasById.get(a.drama_id)?.title || "").localeCompare(String(dramasById.get(b.drama_id)?.title || ""));
+    });
+    function drawPublicList(filter) {
+      itemsEl.innerHTML = "";
+      const visible = sorted.filter(r => filter === "all" || r.status === filter);
+      emptyEl.hidden = visible.length > 0;
+      visible.forEach(r => {
+        const d = dramasById.get(r.drama_id) || {};
+        const a = document.createElement("a");
+        a.className = "public-list-item";
+        a.href = "drama.html?id=" + encodeURIComponent(r.drama_id);
+        if (d.poster_url) {
+          const img = document.createElement("img");
+          img.src = d.poster_url; img.alt = ""; img.loading = "lazy";
+          img.onerror = () => { const f=document.createElement("span"); f.className="pl-thumb-fallback"; f.textContent="🌷"; img.replaceWith(f); };
+          a.appendChild(img);
+        } else {
+          const f = document.createElement("span"); f.className = "pl-thumb-fallback"; f.textContent = "🌷"; a.appendChild(f);
+        }
+        const main = document.createElement("span"); main.className = "pl-main";
+        const t = document.createElement("span"); t.className = "pl-title"; t.textContent = d.title || "Série do catálogo";
+        const sub = document.createElement("span"); sub.className = "pl-sub";
+        sub.textContent = [d.ship, d.year].filter(Boolean).join(" • ");
+        main.append(t, document.createElement("br"), sub);
+        const pill = document.createElement("span");
+        pill.className = "pl-status pl-status-" + (r.status || "");
+        pill.textContent = statusLabel[r.status] || r.status || "";
+        a.append(main, pill);
+        itemsEl.appendChild(a);
+      });
+    }
+    drawPublicList("all");
+    publicListBlock.querySelectorAll(".public-list-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        publicListBlock.querySelectorAll(".public-list-chip").forEach(c => c.classList.toggle("active", c === chip));
+        drawPublicList(chip.dataset.filter);
+      });
+    });
+  } else if (publicListBlock) {
+    publicListBlock.hidden = true;
+  }
+
   // Quantidade de comentários para conquistas e estatísticas
   const { count: commentsCount } = await db
     .from("drama_comments")
@@ -1265,6 +1359,9 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
 
   document.getElementById("own-account-actions").hidden = !isOwnProfile;
   document.getElementById("view-full-list-link").hidden = !isOwnProfile;
+  if (!isOwnProfile) {
+    document.querySelectorAll(".stats-grid a.stat-card").forEach(a => { a.removeAttribute("href"); a.style.cursor = "default"; });
+  }
 
   loadingBox.hidden = true;
   authBox.hidden = true;
@@ -1334,7 +1431,8 @@ initAccountPage();
   <a href="index.html#catalogo" data-bn="catalogo"><span class="tgl-bn-icon" aria-hidden="true">🎬</span>Catálogo</a>
   <a href="index.html#agenda" data-bn="agenda"><span class="tgl-bn-icon" aria-hidden="true">📅</span>Agenda</a>
   <a href="index.html#no-tiktok" data-bn="tiktok"><span class="tgl-bn-icon" aria-hidden="true">🎵</span>TikTok</a>
-  <a href="minha-lista.html" data-bn="minha-lista"><span class="tgl-bn-icon" aria-hidden="true">💜</span>Minha Lista</a>
+  <a href="comunidade.html" data-bn="comunidade"><span class="tgl-bn-icon" aria-hidden="true">👑</span>Comunidade</a>
+  <a href="minha-lista.html" data-bn="minha-lista" aria-label="Minha Lista"><span class="tgl-bn-icon" aria-hidden="true">💜</span>Lista</a>
 </nav>
 <script id="tgl-bottomnav-ativo">
 /* Acende o item atual da barra inferior; na inicial, acompanha a rolagem */
@@ -1350,6 +1448,7 @@ initAccountPage();
   }
   var pagina=(location.pathname.split('/').pop()||'index.html');
   if(pagina==='minha-lista.html'){acende('minha-lista');return;}
+  if(pagina==='comunidade.html'){acende('comunidade');return;}
   if(pagina!=='index.html'&&pagina!==''){acende('');return;}
   var secoes=[['catalogo','catalogo'],['agenda','agenda'],['no-tiktok','tiktok']];
   function pelaHash(){

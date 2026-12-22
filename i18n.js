@@ -4,6 +4,7 @@ var D={
 "🔔 Alertas por e-mail":"🔔 Alertas por correo",
 "Me avisa por e-mail: quando sair data oficial de estreia dos GLs da minha lista e nos dias em que tem episódio novo deles. Sem spam.":"Avísame por correo: cuando salga la fecha oficial de estreno de los GL de mi lista y los días en que hay episodio nuevo de ellos. Sin spam.",
 "Alerta ativado 💜":"Alerta activado 💜","Alerta desativado.":"Alerta desactivado.",
+"somente leitura":"solo lectura","Nenhuma série neste filtro ainda 🌷":"Ninguna serie en este filtro todavía 🌷","✓ Concluído":"✓ Terminado",
 "Início":"Inicio","Catálogo":"Catálogo","Agenda":"Agenda","Minha Lista":"Mi Lista","Minha lista":"Mi lista",
 "Lojinha":"Tiendita","Comunidade":"Comunidad","Sobre":"Nosotros","Brincadeira":"Juegos","No TikTok":"En TikTok",
 "Entrar / Cadastrar":"Entrar / Registrarse","Entrar":"Entrar","Sair":"Salir","Minha Conta":"Mi Cuenta",

@@ -41,6 +41,7 @@ var D={
 "Início":"Inicio","Catálogo":"Catálogo","Agenda":"Agenda","Minha Lista":"Mi Lista","Minha lista":"Mi lista",
 "Lojinha":"Tiendita","Comunidade":"Comunidad","Sobre":"Nosotros","Brincadeira":"Juegos","No TikTok":"En TikTok",
 "Entrar / Cadastrar":"Entrar / Registrarse","Entrar":"Entrar","Sair":"Salir","Minha Conta":"Mi Cuenta",
+"Meu perfil":"Mi perfil","Acessar meu perfil":"Acceder a mi perfil","Foto do perfil":"Foto de perfil",
 "Carregando...":"Cargando...","Ver detalhes":"Ver detalles","← Catálogo":"← Catálogo","Em breve por aqui 🌷":"Muy pronto por aquí 🌷",
 "Todos":"Todos","⊞ Cards":"⊞ Tarjetas","☰ Lista":"☰ Lista","▤ Tabela":"▤ Tabla",
 "Seu catálogo de GLs tailandeses 💜":"Tu catálogo de GL tailandeses 💜","🔴 NO AR":"🔴 EN VIVO",
@@ -197,7 +198,8 @@ var P=[[/^(\d+) séries?$/,"$1 series"],[/^(\d+) episódios?$/,"$1 episodios"],[
 [/^Hoje às (\d+h\d*)$/,"Hoy a las $1"],[/^Amanhã às (\d+h\d*)$/,"Mañana a las $1"],
 [/^(\d+) desbloqueadas$/,"$1 desbloqueadas"],[/^Filtrar \((\d+)\)$/,"Filtrar ($1)"],
 [/^Remover "(.+)" da sua lista\?$/,'¿Quitar "$1" de tu lista?'],
-[/^Remover "(.+)" da sua lista$/,'Quitar "$1" de tu lista']];
+[/^Remover "(.+)" da sua lista$/,'Quitar "$1" de tu lista'],
+[/^Olá, (.+) 🌷$/,"Hola, $1 🌷"]];
 var lang=localStorage.getItem("tg_lang")||"pt";
 function tr(s){var t=s.trim().replace(/\s+/g," ");if(!t)return s;
  var lead=/^\s/.test(s)?" ":"",trail=/\s$/.test(s)?" ":"";

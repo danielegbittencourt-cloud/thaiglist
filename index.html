@@ -2131,6 +2131,34 @@ h1{font-size:clamp(24px,6vw,34px)}
   </a>
 
   </nav>
+<script id="tgl-topo-usuario-cedo">
+/* Topo sem piscar (22/12/2026): pinta logada/deslogada já na abertura, a
+   partir da sessão salva — inclusive com token vencido aguardando renovação.
+   auth-header.js valida/renova depois e mantém o topo atualizado. */
+(function(){try{
+var login=document.getElementById('login-link'),profile=document.getElementById('profile-link'),
+avatar=document.getElementById('profile-avatar'),myList=document.getElementById('my-list-link'),
+logout=document.getElementById('logout-link'),userName=document.getElementById('user-name');
+if(!login||!profile||!myList||!logout)return;
+var best=null;
+for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+if(!k||!/^sb-.*-auth-token$/.test(k))continue;
+var raw=localStorage.getItem(k);if(!raw)continue;
+var data=JSON.parse(raw),s=data&&data.currentSession?data.currentSession:data;
+if(s&&s.user&&s.user.id&&(s.access_token||s.refresh_token)&&(!best||(s.expires_at||0)>(best.expires_at||0)))best=s;}
+if(!best){login.hidden=false;profile.hidden=true;myList.hidden=true;logout.hidden=true;if(userName)userName.hidden=true;return;}
+var user=best.user,meta=user.user_metadata||{},cached=null;
+try{cached=JSON.parse(localStorage.getItem('tg_header_profile_'+user.id)||'null');}catch(e){}
+login.hidden=true;profile.hidden=false;myList.hidden=false;logout.hidden=false;
+var name=(cached&&cached.display_name)||meta.display_name||meta.full_name||meta.name||((user.email||'').split('@')[0]);
+if(userName){userName.hidden=false;userName.textContent=name?'Olá, '+name+' 🌷':'';}
+var foto=(cached&&cached.avatar_url)||meta.avatar_url||meta.picture||'';
+if(foto&&avatar){avatar.onload=function(){profile.classList.add('has-photo');};
+avatar.onerror=function(){profile.classList.remove('has-photo');avatar.removeAttribute('src');};
+avatar.src=foto;}
+}catch(e){}})();
+</script>
+
     <button class="tgl-nav-burger" type="button" aria-label="Abrir menu" aria-expanded="false"
       onclick="var l=this.nextElementSibling;var o=l.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕':'☰'">☰</button>
     <div class="tgl-nav-links">
@@ -4432,79 +4460,27 @@ sortSelect.addEventListener("change", () => {
 
 function updateUserMenu(session) {
 
-  const loginLink =
-    document.getElementById("login-link");
-
-  const profileLink =
-    document.getElementById("profile-link");
-
-  const profileAvatar =
-    document.getElementById("profile-avatar");
-
-  const myListLink =
-    document.getElementById("my-list-link");
-
-  const logoutLink =
-    document.getElementById("logout-link");
-
-  const userName =
-    document.getElementById("user-name");
-
-  if (session) {
-
-    const user = session.user;
-
-    const email = user.email || "";
-
-    const name =
-      user.user_metadata?.full_name ||
-      user.user_metadata?.name ||
-      email.split("@")[0] ||
-      "Usuário";
-
-    activeUserId = user.id;
-
-    loginLink.hidden = true;
-
-    profileLink.hidden = false;
-
-    myListLink.hidden = false;
-
-    logoutLink.hidden = false;
-
-    userName.hidden = false;
-
-    userName.textContent =
-      "Olá, " + name + " 🌷";
-
-    profileLink.classList.remove("has-photo");
-
-    profileAvatar.removeAttribute("src");
-
-    loadProfileAvatar(user.id);
-    loadUserListStatuses(user.id);
-
+  /* O topo é responsabilidade do auth-header.js (mesma regra em todas as
+     páginas, sem piscar "Entrar / Cadastrar" pra quem está logada).
+     Aqui só cuidamos dos status da lista na home. */
+  if (window.TGLAuthHeader) {
+    window.TGLAuthHeader.render(session ? session.user : null);
   } else {
-
-    activeUserId = null;
-
-    loginLink.hidden = false;
-
-    profileLink.hidden = true;
-
-    myListLink.hidden = true;
-
-    logoutLink.hidden = true;
-
-    userName.hidden = true;
-
-    profileLink.classList.remove("has-photo");
-
-    profileAvatar.removeAttribute("src");
-
-    loadUserListStatuses(null);
-
+    const loginLink = document.getElementById("login-link");
+    const profileLink = document.getElementById("profile-link");
+    const myListLink = document.getElementById("my-list-link");
+    const logoutLink = document.getElementById("logout-link");
+    const userName = document.getElementById("user-name");
+    loginLink.hidden = !!session;
+    profileLink.hidden = !session;
+    myListLink.hidden = !session;
+    logoutLink.hidden = !session;
+    userName.hidden = !session;
+    if (session) loadProfileAvatar(session.user.id);
   }
+
+  activeUserId = session ? session.user.id : null;
+  loadUserListStatuses(activeUserId);
 
 }
 
@@ -4630,6 +4606,9 @@ db.auth.onAuthStateChange((_event, session) => {
 document
   .getElementById("logout-link")
   .addEventListener("click", async event => {
+
+    /* auth-header.js cuida do Sair (limpa sessão/cache e recarrega). */
+    if (window.TGLAuthHeader) return;
 
     event.preventDefault();
 
@@ -4819,5 +4798,6 @@ setInterval(async () => {
   paint();
 })();
 </script>
+<script src="auth-header.js?v=20261222"></script>
 <script src="i18n.js"></script></body>
 </html>

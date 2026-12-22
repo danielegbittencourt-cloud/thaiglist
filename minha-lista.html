@@ -803,6 +803,34 @@ h1{font-size:clamp(24px,6vw,34px)}
       <a href="minha-lista.html" id="my-list-link" hidden>Minha Lista</a>
       <a href="#" id="logout-link" hidden>Sair</a>
     </nav>
+<script id="tgl-topo-usuario-cedo">
+/* Topo sem piscar (22/12/2026): pinta logada/deslogada já na abertura, a
+   partir da sessão salva — inclusive com token vencido aguardando renovação.
+   auth-header.js valida/renova depois e mantém o topo atualizado. */
+(function(){try{
+var login=document.getElementById('login-link'),profile=document.getElementById('profile-link'),
+avatar=document.getElementById('profile-avatar'),myList=document.getElementById('my-list-link'),
+logout=document.getElementById('logout-link'),userName=document.getElementById('user-name');
+if(!login||!profile||!myList||!logout)return;
+var best=null;
+for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+if(!k||!/^sb-.*-auth-token$/.test(k))continue;
+var raw=localStorage.getItem(k);if(!raw)continue;
+var data=JSON.parse(raw),s=data&&data.currentSession?data.currentSession:data;
+if(s&&s.user&&s.user.id&&(s.access_token||s.refresh_token)&&(!best||(s.expires_at||0)>(best.expires_at||0)))best=s;}
+if(!best){login.hidden=false;profile.hidden=true;myList.hidden=true;logout.hidden=true;if(userName)userName.hidden=true;return;}
+var user=best.user,meta=user.user_metadata||{},cached=null;
+try{cached=JSON.parse(localStorage.getItem('tg_header_profile_'+user.id)||'null');}catch(e){}
+login.hidden=true;profile.hidden=false;myList.hidden=false;logout.hidden=false;
+var name=(cached&&cached.display_name)||meta.display_name||meta.full_name||meta.name||((user.email||'').split('@')[0]);
+if(userName){userName.hidden=false;userName.textContent=name?'Olá, '+name+' 🌷':'';}
+var foto=(cached&&cached.avatar_url)||meta.avatar_url||meta.picture||'';
+if(foto&&avatar){avatar.onload=function(){profile.classList.add('has-photo');};
+avatar.onerror=function(){profile.classList.remove('has-photo');avatar.removeAttribute('src');};
+avatar.src=foto;}
+}catch(e){}})();
+</script>
+
     <button class="tgl-nav-burger" type="button" aria-label="Abrir menu" aria-expanded="false"
       onclick="var l=this.nextElementSibling;var o=l.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕':'☰'">☰</button>
     <div class="tgl-nav-links">
@@ -2279,57 +2307,7 @@ loadMyList();
 })();
 </script>
 
-<script id="tgl-topo-usuario">
-/* Área do usuário no topo (16/12/2026): Entrar/Cadastrar ao lado do menu;
-   logada, foto + Minha Lista + Sair alinhados do mesmo jeito. */
-(function(){
-  var login=document.getElementById('login-link');
-  var profile=document.getElementById('profile-link');
-  var avatar=document.getElementById('profile-avatar');
-  var myList=document.getElementById('my-list-link');
-  var logout=document.getElementById('logout-link');
-  if(!login||!profile||!myList||!logout) return;
-  function sessionUser(){
-    try{
-      for(var i=0;i<localStorage.length;i++){
-        var k=localStorage.key(i);
-        if(!/^sb-.*-auth-token$/.test(k)) continue;
-        var raw=localStorage.getItem(k); if(!raw) continue;
-        var data=JSON.parse(raw);
-        var s=data&&data.currentSession?data.currentSession:data;
-        if(s&&s.access_token&&s.user){
-          if(s.expires_at&&s.expires_at*1000<Date.now()) continue;
-          return s.user;
-        }
-      }
-    }catch(e){}
-    return null;
-  }
-  var user=sessionUser();
-  if(user){
-    login.hidden=true; profile.hidden=false; myList.hidden=false; logout.hidden=false;
-    var meta=user.user_metadata||{};
-    var foto=meta.avatar_url||meta.picture||'';
-    if(foto&&avatar){ avatar.src=foto; profile.classList.add('has-photo'); }
-  }else{
-    login.hidden=false; profile.hidden=true; myList.hidden=true; logout.hidden=true;
-  }
-  logout.addEventListener('click',function(ev){
-    ev.preventDefault();
-    function limparERecarregar(){
-      try{
-        var chaves=[];
-        for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))chaves.push(k);}
-        chaves.forEach(function(k){localStorage.removeItem(k);});
-      }catch(e){}
-      location.reload();
-    }
-    if(typeof db!=='undefined'&&db&&db.auth&&db.auth.signOut){
-      db.auth.signOut().then(limparERecarregar).catch(limparERecarregar);
-    }else{ limparERecarregar(); }
-  });
-})();
-</script>
+<script src="auth-header.js?v=20261222"></script>
 <script src="badges.js"></script>
 <script src="i18n.js"></script></body>
 </html>

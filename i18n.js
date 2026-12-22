@@ -166,7 +166,7 @@ var D={
 "THAIGLIST — Hecho para jugar contigo — después volvemos al trabajo. @thaiglist •"
 
 };
-var P=[[/^(\d+) séries?$/,"$1 series"],[/^(\d+) episódios?$/,"$1 episodios"],[/^EP(\d+) hoje$/,"EP$1 hoy"],
+var P=[[/^(\d+) séries?$/,"$1 series"],[/^(\d+) episódios?$/,"$1 episodios"],[/^(\d+) comentários?$/,"$1 comentarios"],[/^EP(\d+) hoje$/,"EP$1 hoy"],
 [/^Hoje às (\d+h\d*)$/,"Hoy a las $1"],[/^Amanhã às (\d+h\d*)$/,"Mañana a las $1"],
 [/^(\d+) desbloqueadas$/,"$1 desbloqueadas"],[/^Filtrar \((\d+)\)$/,"Filtrar ($1)"],
 [/^Remover "(.+)" da sua lista\?$/,'¿Quitar "$1" de tu lista?'],

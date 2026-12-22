@@ -1789,7 +1789,10 @@ function setupOptOutButton() {
   btn.onclick = async () => {
     tgOptOut = !tgOptOut;
     try { localStorage.setItem("tg_welcome_optout", tgOptOut ? "1" : "0"); } catch (e) {}
+    /* Mudar aqui também conta como resposta: a pergunta do primeiro acesso não repete. */
+    try { localStorage.setItem("tg_welcome_wall_answered_" + currentUser.id, tgOptOut ? "nao" : "sim"); } catch (e) {}
     try { await db.from("profiles").update({ welcome_wall_opt_out: tgOptOut }).eq("id", currentUser.id); } catch (e) {}
+    try { await db.auth.updateUser({ data: { welcome_wall_answered: true, welcome_wall_choice: tgOptOut ? "nao" : "sim" } }); } catch (e) {}
     await loadWelcomeWall();
   };
 }

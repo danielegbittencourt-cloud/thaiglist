@@ -220,6 +220,63 @@ main {
   color: #ff9dd0;
 }
 
+/* PERGUNTA DE BOAS-VINDAS (primeiro acesso): mural da Comunidade */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(5, 3, 10, 0.78);
+  box-sizing: border-box;
+}
+.welcome-overlay[hidden] { display: none; }
+.welcome-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 18px 50px #00000088;
+}
+.welcome-card h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.25;
+  color: #ffffff;
+}
+.welcome-card p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+.welcome-no-btn {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-light);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.welcome-no-btn:disabled { opacity: 0.6; cursor: wait; }
+
 .auth-divider {
   display: flex;
   align-items: center;
@@ -876,6 +933,23 @@ h1{font-size:clamp(24px,6vw,34px)}
       </button>
     </section>
 
+    <!-- PERGUNTA DE BOAS-VINDAS: aparece uma vez no primeiro acesso -->
+    <div id="welcome-overlay" class="welcome-overlay" hidden>
+      <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <h2 id="welcome-title">🌷 Seja bem-vinda ao ThaiGList!</h2>
+        <p id="welcome-body">É o seu primeiro acesso por aqui. Deseja aparecer no mural de boas-vindas da Comunidade?</p>
+        <p id="welcome-detail">Se você disser sim, seu nome e foto aparecem em “Novas na casa” e outras fãs podem te enviar uma florzinha de boas-vindas. Você pode mudar de ideia depois, na página Comunidade. 💜</p>
+        <div class="welcome-actions" id="welcome-actions">
+          <button type="button" class="primary-btn" id="welcome-yes-btn">Sim, quero aparecer 🌷</button>
+          <button type="button" class="welcome-no-btn" id="welcome-no-btn">Não, prefiro não aparecer</button>
+        </div>
+        <p id="welcome-msg" class="status-msg" hidden></p>
+        <div class="welcome-actions" id="welcome-done-actions" hidden>
+          <button type="button" class="primary-btn" id="welcome-close-btn">Fechar</button>
+        </div>
+      </div>
+    </div>
+
     <!-- PERFIL LIMPO (LOGADO OU VISUALIZAÇÃO PÚBLICA ?user=...) -->
     <section id="profile-box" class="card-box" hidden>
 
@@ -1134,6 +1208,77 @@ async function renderBadgesSection(targetUserId, profile, isOwnProfile) {
   } catch (e) { console.error("Badges:", e); }
 }
 
+/* Pergunta de boas-vindas (primeiro acesso): deseja aparecer no mural?
+   Resposta salva em profiles.welcome_wall_opt_out (sim=false, não=true) e a
+   marca de "já respondeu" vai no user_metadata + neste aparelho, pra pergunta
+   nunca repetir pra quem já respondeu (em nenhum aparelho). */
+let welcomePromptDone = false;
+async function maybeShowWelcomePrompt(authUser) {
+  if (welcomePromptDone || !authUser) return;
+  const answeredKey = "tg_welcome_wall_answered_" + authUser.id;
+  let answeredLocal = null;
+  try { answeredLocal = localStorage.getItem(answeredKey); } catch (e) {}
+  if (answeredLocal || authUser.user_metadata?.welcome_wall_answered) {
+    welcomePromptDone = true;
+    return;
+  }
+  /* Quem já saiu do mural pelo botão da Comunidade já escolheu: não pergunta. */
+  try {
+    const { data: opt } = await db.from("profiles")
+      .select("welcome_wall_opt_out").eq("id", authUser.id).maybeSingle();
+    if (opt && opt.welcome_wall_opt_out) { welcomePromptDone = true; return; }
+  } catch (e) {}
+  welcomePromptDone = true;
+
+  const overlay = document.getElementById("welcome-overlay");
+  const title = document.getElementById("welcome-title");
+  const body = document.getElementById("welcome-body");
+  const createdMs = authUser.created_at ? Date.parse(authUser.created_at) : NaN;
+  const isNewAccount = !isNaN(createdMs) && (Date.now() - createdMs) <= 45 * 24 * 60 * 60 * 1000;
+  if (!isNewAccount) {
+    title.textContent = "🌷 Uma perguntinha rápida";
+    body.textContent = "Deseja aparecer no mural de boas-vindas da Comunidade?";
+  }
+  overlay.hidden = false;
+
+  const yesBtn = document.getElementById("welcome-yes-btn");
+  const noBtn = document.getElementById("welcome-no-btn");
+  const msg = document.getElementById("welcome-msg");
+
+  async function answer(yes) {
+    yesBtn.disabled = true;
+    noBtn.disabled = true;
+    msg.hidden = true;
+    const { error } = await db.from("profiles")
+      .update({ welcome_wall_opt_out: !yes }).eq("id", authUser.id);
+    if (error) {
+      yesBtn.disabled = false;
+      noBtn.disabled = false;
+      msg.textContent = "Não consegui salvar agora. Tente de novo em instantes. 🌷";
+      msg.hidden = false;
+      return;
+    }
+    try { localStorage.setItem(answeredKey, yes ? "sim" : "nao"); } catch (e) {}
+    try {
+      await db.auth.updateUser({ data: {
+        welcome_wall_answered: true,
+        welcome_wall_choice: yes ? "sim" : "nao"
+      }});
+    } catch (e) {}
+    title.textContent = yes ? "🌷 Prontinho, bem-vinda à casa!" : "💜 Tudo bem, sem mural.";
+    body.textContent = yes
+      ? "Você vai aparecer em “Novas na casa”, na Comunidade, e pode receber florzinhas de boas-vindas."
+      : "Você não vai aparecer no mural de boas-vindas. Se mudar de ideia, é só voltar a aparecer pela página Comunidade.";
+    document.getElementById("welcome-detail").hidden = true;
+    document.getElementById("welcome-actions").hidden = true;
+    document.getElementById("welcome-done-actions").hidden = false;
+  }
+
+  yesBtn.onclick = () => answer(true);
+  noBtn.onclick = () => answer(false);
+  document.getElementById("welcome-close-btn").onclick = () => { overlay.hidden = true; };
+}
+
 async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   let { data: profile, error: profileError } = await db
     .from("profiles")
@@ -1375,6 +1520,8 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   loadingBox.hidden = true;
   authBox.hidden = true;
   profileBox.hidden = false;
+
+  if (isOwnProfile && authUser) maybeShowWelcomePrompt(authUser);
 }
 
 async function initAccountPage() {

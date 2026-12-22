@@ -1,6 +1,12 @@
 /* ThaiGList i18n PT/ES */
 (function(){
 var D={
+"💬 Tópico da semana":"💬 Tema de la semana","Qual GL te trouxe até aqui?":"¿Qué GL te trajo hasta aquí?",
+"Conte qual foi o primeiro que te pegou…":"Cuéntanos cuál fue el primero que te atrapó…",
+"Meu primeiro GL foi...":"Mi primer GL fue...","Responder 🌷":"Responder 🌷",
+"🌷 Novas na casa":"🌷 Nuevas en la casa",
+"Tem gente nova chegando. Que tal deixar uma florzinha de boas-vindas? Toda nova história merece flores. 💜":"Está llegando gente nueva. ¿Qué tal dejar una florcita de bienvenida? Toda nueva historia merece flores. 💜",
+"Ver todas →":"Ver todas →",
 "🔔 Alertas por e-mail":"🔔 Alertas por correo",
 "Me avisa por e-mail: quando sair data oficial de estreia dos GLs da minha lista e nos dias em que tem episódio novo deles. Sem spam.":"Avísame por correo: cuando salga la fecha oficial de estreno de los GL de mi lista y los días en que hay episodio nuevo de ellos. Sin spam.",
 "Alerta ativado 💜":"Alerta activado 💜","Alerta desativado.":"Alerta desactivado.",

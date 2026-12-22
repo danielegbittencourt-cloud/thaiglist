@@ -742,6 +742,37 @@ footer {
     font-size: 26px;
   }
 }
+
+/* Florzinhas + Tópico da semana (22/12/2026) */
+.tg-welcome,.tg-topic{margin-bottom:24px;border-radius:20px;padding:20px;background:linear-gradient(145deg,rgba(46,26,74,.94),rgba(26,17,44,.96));border:1px solid #754799;box-shadow:0 10px 30px rgba(0,0,0,.38)}
+.tg-welcome h2,.tg-topic h2{margin:0 0 4px;font-size:20px;color:#fff}
+.tg-welcome .sub,.tg-topic .sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.tg-new-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tg-new-card{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid rgba(255,255,255,.05);min-width:0}
+.tg-new-info{flex:1;min-width:0}
+.tg-new-name{font-weight:bold;color:#fff;text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg-new-sub{color:var(--muted);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tg-flower-btn{flex:none;border:1px solid rgba(240,91,168,.55);background:rgba(240,91,168,.16);color:#ffd1e9;border-radius:999px;padding:8px 12px;font-weight:bold;cursor:pointer;font-size:13px;white-space:nowrap}
+.tg-flower-btn:hover:not(:disabled){background:rgba(240,91,168,.32)}
+.tg-flower-btn:disabled{opacity:.75;cursor:default}
+.tg-flower-count{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--pink-soft);font-weight:bold}
+.tg-ghost-btn{margin-top:14px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+.tg-ghost-btn:hover{color:#fff;border-color:var(--pink)}
+.tg-note{margin-top:12px;font-size:12.5px;color:#e3d2f7;background:rgba(16,13,24,.55);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.tg-topic-head{width:100%;text-align:left;background:none;border:0;color:inherit;cursor:pointer;padding:0;font:inherit}
+.tg-topic-q{font-size:19px;font-weight:bold;color:#fff;margin:2px 0 4px}
+.tg-topic-meta{color:var(--pink-soft);font-size:13px;font-weight:bold}
+.tg-reply{display:flex;gap:10px;padding:11px 12px;border-radius:12px;background:var(--surface-2);margin-top:9px;align-items:flex-start}
+.tg-reply-body{flex:1;min-width:0}
+.tg-reply-name{font-weight:bold;color:#fff;font-size:13.5px}
+.tg-reply-text{color:#e9def7;font-size:14px;overflow-wrap:anywhere}
+.tg-reply-del{flex:none;background:none;border:0;color:var(--muted);cursor:pointer;font-size:15px;padding:2px 4px}
+.tg-reply-del:hover{color:#ff94cc}
+.tg-topic-form{display:flex;gap:9px;margin-top:14px}
+.tg-topic-form input{flex:1;min-width:0;padding:12px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:#fff;font-size:14px}
+.tg-topic-form button{flex:none;border:0;border-radius:999px;padding:12px 18px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#f55dab,#cd66d3);cursor:pointer}
+.tg-topic-form button:disabled{opacity:.6}
+@media(max-width:640px){.tg-new-grid{grid-template-columns:1fr}.tg-welcome,.tg-topic{padding:16px}.tg-topic-form{flex-direction:column}.tg-topic-form button{width:100%}}
 </style>
 <style id="paginas-internas">
 /* ===== PÁGINAS INTERNAS — visual da inicial (16/12/2026) ===== */
@@ -969,6 +1000,35 @@ h1{font-size:clamp(24px,6vw,34px)}
     </div>
   </section>
 
+
+
+  <!-- TÓPICO DA SEMANA (piloto, fechado — abre no clique) -->
+  <section class="tg-topic" id="tg-topic">
+    <button type="button" class="tg-topic-head" id="tg-topic-toggle" aria-expanded="false">
+      <span class="hero-kicker">💬 Tópico da semana</span>
+      <div class="tg-topic-q">Qual GL te trouxe até aqui?</div>
+      <p class="sub" style="margin-bottom:6px">Conte qual foi o primeiro que te pegou…</p>
+      <span class="tg-topic-meta" id="tg-topic-meta">Carregando respostas... 🌷</span>
+    </button>
+    <div id="tg-topic-body" hidden>
+      <div id="tg-topic-list"></div>
+      <div class="tg-note" id="tg-topic-note" hidden></div>
+      <form class="tg-topic-form" id="tg-topic-form">
+        <input id="tg-topic-input" maxlength="280" placeholder="Meu primeiro GL foi..." autocomplete="off">
+        <button type="submit" id="tg-topic-send">Responder 🌷</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- NOVAS NA CASA + FLORZINHAS -->
+  <section class="tg-welcome" id="tg-welcome">
+    <h2>🌷 Novas na casa</h2>
+    <p class="sub">Tem gente nova chegando. Que tal deixar uma florzinha de boas-vindas? Toda nova história merece flores. 💜</p>
+    <div class="tg-new-grid" id="tg-new-grid"><div class="empty-state">Carregando...</div></div>
+    <div class="tg-note" id="tg-flower-note" hidden></div>
+    <button type="button" class="tg-ghost-btn" id="tg-new-more" hidden>Ver todas →</button>
+    <button type="button" class="tg-ghost-btn" id="tg-optout-btn" hidden></button>
+  </section>
 
   <!-- RANKING SEMANAL -->
   <section class="section-block">
@@ -1531,10 +1591,275 @@ async function setupCoupleVoting() {
   });
 }
 
+
+/* ===== Florzinhas de boas-vindas + Tópico da semana (piloto 22/12/2026) ===== */
+const TG_TOPIC_KEY = "qual-gl-te-trouxe-2026-12-22";
+const tgES = () => (localStorage.getItem("tg_lang") || "pt") === "es";
+const tgT = (pt, es) => tgES() ? es : pt;
+let tgNewcomers = [], tgShowAllNew = false, tgFlowerCounts = {}, tgSentFlowers = new Set();
+let tgFlowersOnline = true, tgTopicOnline = true, tgIsAdmin = false, tgOptOut = false;
+
+function tgLocalSent() {
+  try { return new Set(JSON.parse(localStorage.getItem("tg_flowers_sent") || "[]")); }
+  catch (e) { return new Set(); }
+}
+function tgSaveLocalSent() {
+  try { localStorage.setItem("tg_flowers_sent", JSON.stringify([...tgSentFlowers])); } catch (e) {}
+}
+function tgDaysAgo(iso) {
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5);
+  if (d <= 0) return tgT("chegou hoje", "llegó hoy");
+  if (d === 1) return tgT("chegou ontem", "llegó ayer");
+  return tgT(`chegou há ${d} dias`, `llegó hace ${d} días`);
+}
+
+async function loadWelcomeWall() {
+  const grid = document.getElementById("tg-new-grid");
+  const since = new Date(Date.now() - 30 * 864e5).toISOString();
+  const { data, error } = await db.from("profiles")
+    .select("id, display_name, avatar_url, bio, favorite_ship, created_at")
+    .eq("public_profile", true).gte("created_at", since)
+    .order("created_at", { ascending: false }).limit(24);
+  if (error) { grid.innerHTML = `<div class="empty-state">${tgT("Não foi possível carregar agora 🌷", "No se pudo cargar ahora 🌷")}</div>`; return; }
+  tgNewcomers = (data || []).filter(p => (p.display_name || "").trim());
+
+  /* Opt-out do mural (coluna nova; se ainda não existir, ignora sem quebrar) */
+  try {
+    const { data: opts, error: optErr } = await db.from("profiles")
+      .select("id, welcome_wall_opt_out").in("id", tgNewcomers.map(p => p.id));
+    if (!optErr && opts) {
+      const out = new Set(opts.filter(o => o.welcome_wall_opt_out).map(o => o.id));
+      tgNewcomers = tgNewcomers.filter(p => !out.has(p.id));
+      if (currentUser) tgOptOut = out.has(currentUser.id);
+    }
+  } catch (e) {}
+  if (currentUser && localStorage.getItem("tg_welcome_optout") === "1") {
+    tgOptOut = true;
+    tgNewcomers = tgNewcomers.filter(p => p.id !== currentUser.id);
+  }
+
+  /* Contadores de florzinhas (sem ranking: ordem é sempre chegada) */
+  tgSentFlowers = tgLocalSent();
+  const { data: flowers, error: fErr } = await db.from("welcome_flowers")
+    .select("sender_id, recipient_id").in("recipient_id", tgNewcomers.map(p => p.id));
+  if (fErr) {
+    tgFlowersOnline = false;
+    tgFlowerCounts = {};
+    tgSentFlowers.forEach(id => { tgFlowerCounts[id] = (tgFlowerCounts[id] || 0) + 1; });
+    const note = document.getElementById("tg-flower-note");
+    note.hidden = false;
+    note.textContent = tgT("🌷 Florzinhas em ativação: por enquanto, sua flor fica guardada neste aparelho.",
+                           "🌷 Florcitas en activación: por ahora, tu flor queda guardada en este dispositivo.");
+  } else {
+    tgFlowerCounts = {};
+    (flowers || []).forEach(f => {
+      tgFlowerCounts[f.recipient_id] = (tgFlowerCounts[f.recipient_id] || 0) + 1;
+      if (currentUser && f.sender_id === currentUser.id) tgSentFlowers.add(f.recipient_id);
+    });
+  }
+  renderWelcomeWall();
+  setupOptOutButton();
+}
+
+function renderWelcomeWall() {
+  const grid = document.getElementById("tg-new-grid");
+  const moreBtn = document.getElementById("tg-new-more");
+  if (!tgNewcomers.length) {
+    grid.innerHTML = `<div class="empty-state">${tgT("Ninguém novo por aqui nos últimos dias 🌷", "Nadie nuevo por aquí en los últimos días 🌷")}</div>`;
+    moreBtn.hidden = true; return;
+  }
+  const visible = tgShowAllNew ? tgNewcomers : tgNewcomers.slice(0, 6);
+  grid.innerHTML = visible.map(p => {
+    const name = p.display_name || tgT("Fã do ThaiGList", "Fan de ThaiGList");
+    const sub = (p.bio && p.bio.trim()) ? p.bio.trim()
+      : (p.favorite_ship ? tgT(`Ship do coração: ${p.favorite_ship}`, `Ship del corazón: ${p.favorite_ship}`)
+                         : tgT("Chegou para conhecer novos GLs!", "¡Llegó para conocer nuevos GL!"));
+    const count = tgFlowerCounts[p.id] || 0;
+    const isMe = currentUser && currentUser.id === p.id;
+    const sent = tgSentFlowers.has(p.id);
+    const btn = isMe
+      ? `<span class="tg-flower-count">🌷 ${count}</span>`
+      : `<button type="button" class="tg-flower-btn" data-flower="${escapeHtml(p.id)}" ${sent ? "disabled" : ""}>${sent ? tgT("🌷 Flor enviada", "🌷 Flor enviada") : tgT("🌷 Enviar flor", "🌷 Enviar flor")}</button>`;
+    return `<div class="tg-new-card">
+      <a href="${getProfileUrl(p.id)}">${renderAvatar(p.avatar_url, name, "user-avatar-sm")}</a>
+      <div class="tg-new-info">
+        <a class="tg-new-name" href="${getProfileUrl(p.id)}">${escapeHtml(name)}</a>
+        <span class="tg-new-sub">${escapeHtml(sub)}</span>
+        <span class="tg-flower-count">🌷 ${count} · ${tgDaysAgo(p.created_at)}</span>
+      </div>${btn}</div>`;
+  }).join("");
+  grid.querySelectorAll("[data-flower]").forEach(b =>
+    b.addEventListener("click", () => sendFlower(b.dataset.flower, b)));
+  moreBtn.hidden = tgNewcomers.length <= 6;
+  moreBtn.textContent = tgShowAllNew ? tgT("Ver menos ↑", "Ver menos ↑") : tgT("Ver todas →", "Ver todas →");
+}
+
+async function sendFlower(recipientId, btn) {
+  if (!currentUser) {
+    if (confirm(tgT("Entre na sua conta para enviar uma florzinha 🌷", "Entra a tu cuenta para enviar una florcita 🌷")))
+      location.href = "conta.html";
+    return;
+  }
+  btn.disabled = true;
+  let ok = false;
+  if (tgFlowersOnline) {
+    const { error } = await db.from("welcome_flowers")
+      .insert({ sender_id: currentUser.id, recipient_id: recipientId });
+    if (!error || error.code === "23505") ok = true; /* 23505 = já enviou */
+    else tgFlowersOnline = false;
+  }
+  if (!ok) { /* fallback neste aparelho até o SQL rodar */
+    const note = document.getElementById("tg-flower-note");
+    note.hidden = false;
+    note.textContent = tgT("🌷 Florzinhas em ativação: sua flor ficou guardada neste aparelho por enquanto.",
+                           "🌷 Florcitas en activación: tu flor quedó guardada en este dispositivo por ahora.");
+  }
+  tgSentFlowers.add(recipientId); tgSaveLocalSent();
+  tgFlowerCounts[recipientId] = (tgFlowerCounts[recipientId] || 0) + 1;
+  renderWelcomeWall();
+}
+
+function setupOptOutButton() {
+  const btn = document.getElementById("tg-optout-btn");
+  if (!currentUser) { btn.hidden = true; return; }
+  btn.hidden = false;
+  btn.textContent = tgOptOut
+    ? tgT("🌷 Voltar a aparecer no mural de boas-vindas", "🌷 Volver a aparecer en el mural de bienvenida")
+    : tgT("Não quero aparecer no mural de boas-vindas", "No quiero aparecer en el mural de bienvenida");
+  btn.onclick = async () => {
+    tgOptOut = !tgOptOut;
+    try { localStorage.setItem("tg_welcome_optout", tgOptOut ? "1" : "0"); } catch (e) {}
+    try { await db.from("profiles").update({ welcome_wall_opt_out: tgOptOut }).eq("id", currentUser.id); } catch (e) {}
+    await loadWelcomeWall();
+  };
+}
+
+/* ----- Tópico da semana ----- */
+function tgLocalReplies() {
+  try { return JSON.parse(localStorage.getItem("tg_topic_local_" + TG_TOPIC_KEY) || "[]"); }
+  catch (e) { return []; }
+}
+async function loadTopic() {
+  const meta = document.getElementById("tg-topic-meta");
+  const list = document.getElementById("tg-topic-list");
+  try {
+    const { data: me } = currentUser
+      ? await db.from("profiles").select("is_admin").eq("id", currentUser.id).maybeSingle()
+      : { data: null };
+    tgIsAdmin = !!(me && me.is_admin);
+  } catch (e) {}
+  const { data, error } = await db.from("weekly_topic_replies")
+    .select("id, user_id, body, created_at").eq("topic_key", TG_TOPIC_KEY)
+    .order("created_at", { ascending: true }).limit(100);
+  let replies = [];
+  if (error) {
+    tgTopicOnline = false;
+    replies = tgLocalReplies();
+    const note = document.getElementById("tg-topic-note");
+    note.hidden = false;
+    note.textContent = tgT("💬 Tópico em ativação: por enquanto, sua resposta fica guardada neste aparelho.",
+                           "💬 Tema en activación: por ahora, tu respuesta queda guardada en este dispositivo.");
+  } else {
+    const ids = [...new Set((data || []).map(r => r.user_id))];
+    let names = {};
+    if (ids.length) {
+      const { data: profs } = await db.from("profiles")
+        .select("id, display_name, avatar_url").in("id", ids);
+      (profs || []).forEach(p => { names[p.id] = p; });
+    }
+    replies = (data || []).map(r => ({ ...r, name: names[r.user_id]?.display_name, avatar: names[r.user_id]?.avatar_url }));
+  }
+  const n = replies.length;
+  meta.textContent = tgT(`${n} ${n === 1 ? "resposta" : "respostas"} · até domingo · toque para abrir`,
+                         `${n} ${n === 1 ? "respuesta" : "respuestas"} · hasta el domingo · toca para abrir`);
+  list.innerHTML = n ? replies.map(r => {
+    const mine = currentUser && r.user_id === currentUser.id;
+    const canDel = mine || tgIsAdmin || r.local;
+    return `<div class="tg-reply">${renderAvatar(r.avatar, r.name || "F", "user-avatar-sm")}
+      <div class="tg-reply-body"><span class="tg-reply-name">${escapeHtml(r.name || tgT("Fã do ThaiGList", "Fan de ThaiGList"))}</span>
+      <div class="tg-reply-text">${escapeHtml(r.body)}</div></div>
+      ${canDel ? `<button type="button" class="tg-reply-del" data-del="${r.local ? "local:" + r.localId : r.id}" title="${tgT("Apagar resposta", "Borrar respuesta")}" aria-label="${tgT("Apagar resposta", "Borrar respuesta")}">🗑</button>` : ""}
+    </div>`;
+  }).join("")
+  : `<div class="empty-state">${tgT("Seja a primeira a responder 🌷", "Sé la primera en responder 🌷")}</div>`;
+  list.querySelectorAll("[data-del]").forEach(b =>
+    b.addEventListener("click", () => deleteReply(b.dataset.del)));
+}
+
+async function deleteReply(id) {
+  if (!confirm(tgT("Apagar esta resposta?", "¿Borrar esta respuesta?"))) return;
+  if (String(id).startsWith("local:")) {
+    const rest = tgLocalReplies().filter(r => r.localId !== id.slice(6));
+    localStorage.setItem("tg_topic_local_" + TG_TOPIC_KEY, JSON.stringify(rest));
+  } else {
+    const { error } = await db.from("weekly_topic_replies").delete().eq("id", id);
+    if (error) { alert(tgT("Não foi possível apagar agora.", "No se pudo borrar ahora.")); return; }
+  }
+  await loadTopic();
+}
+
+function setupTopic() {
+  const toggle = document.getElementById("tg-topic-toggle");
+  const body = document.getElementById("tg-topic-body");
+  toggle.addEventListener("click", () => {
+    const open = body.hidden;
+    body.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  document.getElementById("tg-new-more").addEventListener("click", () => {
+    tgShowAllNew = !tgShowAllNew; renderWelcomeWall();
+  });
+  document.getElementById("tg-topic-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = document.getElementById("tg-topic-input");
+    const sendBtn = document.getElementById("tg-topic-send");
+    const text = input.value.trim().slice(0, 280);
+    if (!text) return;
+    if (!currentUser) {
+      if (confirm(tgT("Entre na sua conta para responder 🌷", "Entra a tu cuenta para responder 🌷")))
+        location.href = "conta.html";
+      return;
+    }
+    const last = Number(localStorage.getItem("tg_topic_last") || 0);
+    if (Date.now() - last < 20000) {
+      alert(tgT("Calma, flor 🌷 Espera uns segundinhos pra responder de novo.",
+                "Calma, flor 🌷 Espera unos segundos para responder otra vez."));
+      return;
+    }
+    sendBtn.disabled = true;
+    let saved = false;
+    if (tgTopicOnline) {
+      const { error } = await db.from("weekly_topic_replies")
+        .insert({ topic_key: TG_TOPIC_KEY, user_id: currentUser.id, body: text });
+      saved = !error;
+      if (error) tgTopicOnline = false;
+    }
+    if (!saved) {
+      const arr = tgLocalReplies();
+      arr.push({ local: true, localId: String(Date.now()), user_id: currentUser.id,
+                 name: currentProfile?.display_name || tgT("Você", "Tú"), body: text,
+                 created_at: new Date().toISOString() });
+      localStorage.setItem("tg_topic_local_" + TG_TOPIC_KEY, JSON.stringify(arr));
+      const note = document.getElementById("tg-topic-note");
+      note.hidden = false;
+      note.textContent = tgT("💬 Tópico em ativação: sua resposta ficou guardada neste aparelho por enquanto.",
+                             "💬 Tema en activación: tu respuesta quedó guardada en este dispositivo por ahora.");
+    }
+    localStorage.setItem("tg_topic_last", String(Date.now()));
+    input.value = "";
+    sendBtn.disabled = false;
+    body.hidden = false;
+    await loadTopic();
+  });
+}
+
 (async function init() {
   await setupUserPrivacyControl();
   await setupCoupleVoting();
   await loadCommunityData();
+  setupTopic();
+  await loadWelcomeWall();
+  await loadTopic();
 })();
 </script>
 <script id="tgl-menu-fecha-ancora">

@@ -277,6 +277,51 @@ main {
 }
 .welcome-no-btn:disabled { opacity: 0.6; cursor: wait; }
 
+/* EXCLUIR CONTA (zona de perigo, só no próprio perfil) */
+.danger-zone {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 90, 90, 0.35);
+}
+.danger-zone h3 { margin: 0 0 6px; font-size: 15px; color: #ff8a8a; }
+.danger-zone p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.delete-account-btn {
+  padding: 11px 16px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 90, 90, 0.55);
+  background: rgba(255, 60, 60, 0.10);
+  color: #ff9a9a;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.delete-confirm-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 90, 90, 0.55);
+  background: var(--surface-light);
+  color: #ffffff;
+  font-size: 16px; /* 16px evita zoom automático do iOS */
+  outline: none;
+  text-align: center;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.delete-final-btn {
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(100deg, #d92b4f, #8f1d3a);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.delete-final-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
 .auth-divider {
   display: flex;
   align-items: center;
@@ -1044,7 +1089,32 @@ h1{font-size:clamp(24px,6vw,34px)}
         <div id="badges-root"></div>
       </div>
 
+      <!-- EXCLUIR CONTA (só no próprio perfil) -->
+      <div class="danger-zone" id="danger-zone" hidden>
+        <h3>Excluir minha conta</h3>
+        <p>Apaga seu perfil, sua lista, comentários, votos, florzinhas e badges. Não dá pra desfazer.</p>
+        <button type="button" class="delete-account-btn" id="delete-account-btn">Excluir minha conta</button>
+      </div>
+
     </section>
+
+    <!-- CONFIRMAÇÃO FORTE DE EXCLUSÃO -->
+    <div id="delete-overlay" class="welcome-overlay" hidden>
+      <div class="welcome-card" role="alertdialog" aria-modal="true" aria-labelledby="delete-title">
+        <h2 id="delete-title">⚠️ Excluir sua conta?</h2>
+        <p id="delete-body">Isso apaga de vez seu perfil, sua lista de GLs, comentários e avaliações, votos, respostas do tópico da semana, florzinhas enviadas e recebidas, badges e sua foto. Não dá pra desfazer nem recuperar.</p>
+        <p id="delete-hint">Pra confirmar, digite EXCLUIR aqui embaixo:</p>
+        <input type="text" id="delete-confirm-input" class="delete-confirm-input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EXCLUIR">
+        <div class="welcome-actions" id="delete-actions">
+          <button type="button" class="delete-final-btn" id="delete-final-btn" disabled>Excluir minha conta pra sempre</button>
+          <button type="button" class="welcome-no-btn" id="delete-cancel-btn">Cancelar, quero ficar 💜</button>
+        </div>
+        <p id="delete-msg" class="status-msg" hidden></p>
+        <div class="welcome-actions" id="delete-done-actions" hidden>
+          <button type="button" class="primary-btn" id="delete-done-btn">Ir para o início</button>
+        </div>
+      </div>
+    </div>
 
   </main>
 
@@ -1277,6 +1347,107 @@ async function maybeShowWelcomePrompt(authUser) {
   yesBtn.onclick = () => answer(true);
   noBtn.onclick = () => answer(false);
   document.getElementById("welcome-close-btn").onclick = () => { overlay.hidden = true; };
+}
+
+/* Excluir conta: confirmação forte (digitar EXCLUIR/ELIMINAR).
+   Caminho completo: RPC delete_own_account() (SQL excluir-conta.sql, rodar 1x
+   no Supabase) apaga os dados e o login. Sem a RPC, o navegador só consegue
+   apagar as linhas que a RLS deixa — o login continua existindo e a tela
+   avisa isso com honestidade, sem fingir exclusão total. */
+let deleteSetupDone = false;
+function setupDeleteAccount(authUser) {
+  if (deleteSetupDone || !authUser) return;
+  deleteSetupDone = true;
+  const overlay = document.getElementById("delete-overlay");
+  const input = document.getElementById("delete-confirm-input");
+  const finalBtn = document.getElementById("delete-final-btn");
+  const cancelBtn = document.getElementById("delete-cancel-btn");
+  const msg = document.getElementById("delete-msg");
+
+  document.getElementById("delete-account-btn").onclick = () => {
+    input.value = "";
+    finalBtn.disabled = true;
+    msg.hidden = true;
+    overlay.hidden = false;
+    input.focus();
+  };
+  cancelBtn.onclick = () => { overlay.hidden = true; };
+  input.addEventListener("input", () => {
+    const v = input.value.trim().toUpperCase();
+    finalBtn.disabled = !(v === "EXCLUIR" || v === "ELIMINAR");
+  });
+
+  function showResult(title, body) {
+    document.getElementById("delete-title").textContent = title;
+    document.getElementById("delete-body").textContent = body;
+    document.getElementById("delete-hint").hidden = true;
+    input.hidden = true;
+    document.getElementById("delete-actions").hidden = true;
+    document.getElementById("delete-done-actions").hidden = false;
+  }
+  document.getElementById("delete-done-btn").onclick = async () => {
+    try { await db.auth.signOut(); } catch (e) {}
+    window.location.href = "index.html";
+  };
+
+  finalBtn.onclick = async () => {
+    finalBtn.disabled = true;
+    cancelBtn.disabled = true;
+    msg.hidden = true;
+    const uid = authUser.id;
+
+    /* Foto do perfil no Storage (pasta própria), melhor esforço. */
+    try {
+      const { data: files } = await db.storage.from("avatars").list(uid);
+      if (files && files.length) {
+        await db.storage.from("avatars").remove(files.map(f => uid + "/" + f.name));
+      }
+    } catch (e) {}
+
+    /* Caminho completo: função no banco apaga dados + login. */
+    let rpcOk = false;
+    try {
+      const { error } = await db.rpc("delete_own_account");
+      rpcOk = !error;
+    } catch (e) {}
+
+    if (rpcOk) {
+      try {
+        Object.keys(localStorage)
+          .filter(k => k.startsWith("tg_") || k.startsWith("sb-"))
+          .forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+      showResult("Conta excluída. 🌷",
+        "Seu perfil, sua lista e seus dados foram apagados, junto com o seu login. Obrigada por ter passado pelo ThaiGList — a porta fica aberta se um dia quiser voltar.");
+      return;
+    }
+
+    /* Fallback sem a RPC: apaga linha a linha o que a RLS permite. */
+    const tables = [
+      ["user_drama_list", "user_id"], ["drama_comments", "user_id"],
+      ["weekly_couple_votes", "user_id"], ["weekly_topic_replies", "user_id"],
+      ["user_badges", "user_id"], ["share_events", "user_id"],
+      ["premiere_alerts_sent", "user_id"], ["contact_messages", "user_id"],
+      ["welcome_flowers", "sender_id"], ["welcome_flowers", "recipient_id"],
+      ["profiles", "id"]
+    ];
+    let failures = 0;
+    for (const [table, col] of tables) {
+      try {
+        const { error } = await db.from(table).delete().eq(col, uid);
+        if (error) failures++;
+      } catch (e) { failures++; }
+    }
+    try {
+      Object.keys(localStorage)
+        .filter(k => k.startsWith("tg_"))
+        .forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+    showResult("Seus dados foram apagados. 🌷",
+      failures
+        ? "Apagamos o que foi possível por aqui, mas alguma parte pode ter ficado guardada. Se quiser confirmar a exclusão completa, chama o ThaiGList no Instagram @thaiglist. E atenção: seu login (e-mail/Google) ainda existe — se entrar de novo, uma conta nova e vazia é criada."
+        : "Seu perfil, sua lista e seus dados foram apagados. Só um aviso honesto: seu login (e-mail/Google) ainda existe no sistema — se entrar de novo, uma conta nova e vazia é criada, sem nada da antiga.");
+  };
 }
 
 async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
@@ -1521,7 +1692,11 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   authBox.hidden = true;
   profileBox.hidden = false;
 
-  if (isOwnProfile && authUser) maybeShowWelcomePrompt(authUser);
+  document.getElementById("danger-zone").hidden = !isOwnProfile;
+  if (isOwnProfile && authUser) {
+    maybeShowWelcomePrompt(authUser);
+    setupDeleteAccount(authUser);
+  }
 }
 
 async function initAccountPage() {

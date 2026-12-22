@@ -216,13 +216,25 @@ main {
 #list-container.view-cards .drama-title {
   margin: 0 0 4px;
   font-size: 14.5px;
+  line-height: 1.3;
   color: #ffffff;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 #list-container.view-cards .drama-meta {
   font-size: 11.5px;
+  line-height: 1.35;
   color: var(--muted);
   margin-bottom: 10px;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* MODO LISTA */
@@ -275,12 +287,24 @@ main {
 #list-container.view-list .drama-title {
   margin: 0 0 4px;
   font-size: 15.5px;
+  line-height: 1.3;
   color: #ffffff;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 #list-container.view-list .drama-meta {
   font-size: 12.5px;
+  line-height: 1.35;
   color: var(--muted);
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card-controls {
@@ -288,9 +312,14 @@ main {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .status-select {
+  max-width: 100%;
+  min-width: 0;
   padding: 6px 10px;
   border-radius: 8px;
   border: 1px solid #493956;

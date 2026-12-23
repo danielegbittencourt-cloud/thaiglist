@@ -7,7 +7,7 @@ var D={
 "Acompanhe quem mais está maratonando, avaliando e comentando Thai GLs, além dos destaques da semana. Rankings e tópico são abertos para leitura; perfis, listas e interações são só para quem está logada. 🌷":"Sigue a quienes más están viendo, evaluando y comentando Thai GL, además de los destacados de la semana. Los rankings y el tema están abiertos para lectura; los perfiles, listas e interacciones son solo para quien tenga sesión iniciada. 🌷",
 "🔒 Entre na sua conta para ver perfis e listas da Comunidade. 🌷":"🔒 Entra a tu cuenta para ver perfiles y listas de la Comunidad. 🌷",
 "Entre ou crie sua conta para continuar. 🌷":"Entra o crea tu cuenta para continuar. 🌷",
-"🌷 Novas na casa":"🌷 Nuevas en la casa","Toque para ver quem chegou 🌷":"Toca para ver quién llegó 🌷",
+"🌷 Novas na casa":"🌷 Nuevas en la casa","🌷 Florzinhas recebidas":"🌷 Florcitas recibidas","Quem te deu boas-vindas na casa 💜":"Quién te dio la bienvenida a la casa 💜","Ainda nenhuma florzinha por aqui. Quando alguém te enviar uma de boas-vindas, ela aparece neste cantinho. 🌷":"Todavía ninguna florcita por aquí. Cuando alguien te envíe una de bienvenida, aparecerá en este rinconcito. 🌷","Uma fã do ThaiGList":"Una fan de ThaiGList","Não foi possível carregar suas florzinhas agora. Tente novamente em instantes. 🌷":"No se pudieron cargar tus florcitas ahora. Inténtalo de nuevo en unos instantes. 🌷","Toque para ver quem chegou 🌷":"Toca para ver quién llegó 🌷",
 "Quem se cadastrou nesta semana só aparece aqui depois de autorizar. 💜":"Quien se registró esta semana solo aparece aquí después de autorizar. 💜",
 "Tem gente nova chegando. Que tal deixar uma florzinha de boas-vindas? Toda nova história merece flores. 💜":"Está llegando gente nueva. ¿Qué tal dejar una florcita de bienvenida? Toda nueva historia merece flores. 💜",
 "Ver todas →":"Ver todas →",
@@ -205,7 +205,7 @@ var P=[[/^(\d+) séries?$/,"$1 series"],[/^(\d+) episódios?$/,"$1 episodios"],[
 [/^(\d+) desbloqueadas$/,"$1 desbloqueadas"],[/^Filtrar \((\d+)\)$/,"Filtrar ($1)"],
 [/^Remover "(.+)" da sua lista\?$/,'¿Quitar "$1" de tu lista?'],
 [/^Remover "(.+)" da sua lista$/,'Quitar "$1" de tu lista'],
-[/^Olá, (.+) 🌷$/,"Hola, $1 🌷"]];
+[/^te enviou uma florzinha de boas-vindas · (.+)$/,"te envió una florcita de bienvenida · $1"],[/^te enviou uma florzinha de boas-vindas$/,"te envió una florcita de bienvenida"],[/^Olá, (.+) 🌷$/,"Hola, $1 🌷"]];
 var lang=localStorage.getItem("tg_lang")||"pt";
 function tr(s){var t=s.trim().replace(/\s+/g," ");if(!t)return s;
  var lead=/^\s/.test(s)?" ":"",trail=/\s$/.test(s)?" ":"";

@@ -876,6 +876,24 @@ h1{font-size:clamp(24px,6vw,34px)}
 .pl-status-completed{background:rgba(240,91,168,.22);color:#ffb3d9}
 .pl-status-want_to_watch{background:rgba(255,255,255,.10);color:#e9ddf7}
 .public-list-empty{color:#b8a9c9;font-size:13.5px;padding:0 2px 14px;margin:0}
+/* FLORZINHAS RECEBIDAS (só no próprio perfil, fechado, abre no clique) */
+.flowers-received-details{background:rgba(36,29,50,.55);border-radius:16px;padding:4px 14px}
+.flowers-received-summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 2px;font-weight:700;color:#f7efff}
+.flowers-received-summary::-webkit-details-marker{display:none}
+.flowers-received-summary::after{content:"▾";margin-left:auto;color:#ff9ecd;flex:0 0 auto}
+.flowers-received-details[open ] .flowers-received-summary::after{content:"▴"}
+.flowers-received-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flowers-received-count{font-size:11px;font-weight:700;color:#ffd7ec;background:rgba(240,91,168,.20);padding:3px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+.flowers-received-hint{color:#b8a9c9;font-size:13px;line-height:1.45;margin:0 2px 12px}
+.flowers-received-list{display:flex;flex-direction:column;gap:8px;padding-bottom:14px}
+.flower-received-item{display:flex;align-items:center;gap:12px;min-width:0;overflow:hidden;box-sizing:border-box;text-decoration:none;color:#f7efff;background:rgba(16,13,24,.55);border-radius:14px;padding:9px 12px}
+.flower-received-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#241d32;border:2px solid rgba(240,91,168,.55)}
+.flower-received-fallback{width:42px;height:42px;border-radius:50%;flex:0 0 auto;background:#241d32;border:2px solid rgba(240,91,168,.55);display:flex;align-items:center;justify-content:center;font-size:18px}
+.flower-received-main{min-width:0;flex:1 1 auto}
+.flower-received-name{display:block;font-weight:700;font-size:14.5px;line-height:1.3;overflow-wrap:break-word}
+.flower-received-when{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:#b8a9c9}
+.flower-received-empty{color:#b8a9c9;font-size:13.5px;line-height:1.5;padding:0 2px 14px;margin:0}
+@media(max-width:480px){.flower-received-name{font-size:13.5px}.flowers-received-summary{gap:8px}}
 @media(max-width:480px){.public-list-item .pl-title{font-size:13.5px}.pl-status{font-size:10.5px;padding:4px 7px}}
 </style>
 </head>
@@ -1055,6 +1073,16 @@ avatar.src=foto;}
           <div class="fav-box-label">⭐ Série favorita</div>
           <div class="fav-box-value" id="fav-drama-value">Não definida</div>
         </div>
+      </div>
+
+      <!-- FLORZINHAS RECEBIDAS (só no próprio perfil, fechado, abre no clique) -->
+      <div class="section-block" id="flowers-received-block" hidden>
+        <details class="flowers-received-details">
+          <summary class="flowers-received-summary"><span class="flowers-received-title">🌷 Florzinhas recebidas</span><span class="flowers-received-count" id="flowers-received-count">🌷 0</span></summary>
+          <p class="flowers-received-hint">Quem te deu boas-vindas na casa 💜</p>
+          <div id="flowers-received-list" class="flowers-received-list"></div>
+          <p id="flowers-received-empty" class="flower-received-empty" hidden>Ainda nenhuma florzinha por aqui. Quando alguém te enviar uma de boas-vindas, ela aparece neste cantinho. 🌷</p>
+        </details>
       </div>
 
       <!-- RESUMO DA LISTA -->
@@ -1293,6 +1321,79 @@ function buildSocialLink(platform, rawValue) {
     a.textContent = `🎵 @${cleanHandle}`;
   }
   return a;
+}
+
+/* Florzinhas recebidas: só a dona da conta vê, na Minha Conta.
+   Contador + quem enviou (nome/foto só de perfil público; perfil privado
+   aparece como "Uma fã do ThaiGList", sem link). Sem ranking. */
+async function renderReceivedFlowers(authUser) {
+  const block = document.getElementById("flowers-received-block");
+  if (!block || !authUser) return;
+  block.hidden = false;
+  const countEl = document.getElementById("flowers-received-count");
+  const listEl = document.getElementById("flowers-received-list");
+  const emptyEl = document.getElementById("flowers-received-empty");
+  try {
+    const { data: flowers, error } = await db.from("welcome_flowers")
+      .select("sender_id, created_at")
+      .eq("recipient_id", authUser.id)
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    const rows = flowers || [];
+    countEl.textContent = "🌷 " + rows.length;
+    listEl.innerHTML = "";
+    emptyEl.hidden = rows.length > 0;
+    if (!rows.length) return;
+
+    const senderIds = [...new Set(rows.map(r => r.sender_id).filter(Boolean))];
+    let sendersById = new Map();
+    if (senderIds.length) {
+      const { data: senders } = await db.from("profiles")
+        .select("id, display_name, avatar_url, public_profile")
+        .in("id", senderIds);
+      sendersById = new Map((senders || []).map(p => [p.id, p]));
+    }
+
+    const lang = (() => { try { return localStorage.getItem("tg_lang") || "pt"; } catch (e) { return "pt"; } })();
+    const dateFmt = new Intl.DateTimeFormat(lang === "es" ? "es" : "pt-BR",
+      { day: "numeric", month: "short", year: "numeric", timeZone: "America/Sao_Paulo" });
+
+    rows.forEach(r => {
+      const sender = sendersById.get(r.sender_id);
+      const isPublic = !!sender && sender.public_profile !== false && (sender.display_name || "").trim();
+      const name = isPublic ? sender.display_name.trim() : "Uma fã do ThaiGList";
+      const item = document.createElement(isPublic ? "a" : "div");
+      item.className = "flower-received-item";
+      if (isPublic) item.href = "conta.html?user=" + encodeURIComponent(r.sender_id);
+      if (isPublic && sender.avatar_url) {
+        const img = document.createElement("img");
+        img.className = "flower-received-avatar";
+        img.src = sender.avatar_url; img.alt = ""; img.loading = "lazy";
+        img.onerror = () => { const f = document.createElement("span"); f.className = "flower-received-fallback"; f.textContent = "🌷"; img.replaceWith(f); };
+        item.appendChild(img);
+      } else {
+        const f = document.createElement("span");
+        f.className = "flower-received-fallback"; f.textContent = "🌷";
+        item.appendChild(f);
+      }
+      const main = document.createElement("span"); main.className = "flower-received-main";
+      const nameEl = document.createElement("span"); nameEl.className = "flower-received-name";
+      nameEl.textContent = name;
+      const whenEl = document.createElement("span"); whenEl.className = "flower-received-when";
+      const when = r.created_at ? dateFmt.format(new Date(r.created_at)) : "";
+      whenEl.textContent = when ? "te enviou uma florzinha de boas-vindas · " + when : "te enviou uma florzinha de boas-vindas";
+      main.append(nameEl, whenEl);
+      const tulip = document.createElement("span"); tulip.textContent = "🌷"; tulip.setAttribute("aria-hidden", "true");
+      item.append(main, tulip);
+      listEl.appendChild(item);
+    });
+  } catch (e) {
+    console.error("Florzinhas recebidas:", e);
+    countEl.textContent = "🌷 …";
+    listEl.innerHTML = "";
+    emptyEl.hidden = false;
+    emptyEl.textContent = "Não foi possível carregar suas florzinhas agora. Tente novamente em instantes. 🌷";
+  }
 }
 
 async function renderBadgesSection(targetUserId, profile, isOwnProfile) {
@@ -1765,6 +1866,7 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
   const totalReviews = commentsCount || 0;
   document.getElementById("stat-reviews").textContent = totalReviews;
 
+  if (!isOwnProfile) document.getElementById("flowers-received-block").hidden = true;
   renderBadgesSection(targetUserId, profile, isOwnProfile);
 
   document.getElementById("own-account-actions").hidden = !isOwnProfile;
@@ -1779,6 +1881,7 @@ async function renderProfileView(targetUserId, isOwnProfile, authUser = null) {
 
   document.getElementById("danger-zone").hidden = !isOwnProfile;
   if (isOwnProfile && authUser) {
+    renderReceivedFlowers(authUser);
     maybeShowWelcomePrompt(authUser);
     setupDeleteAccount(authUser);
   }

@@ -2,9 +2,9 @@
 -- Rodar 1x no Supabase: Dashboard > SQL Editor > New query > colar tudo > Run.
 -- Seguro rodar de novo. Não apaga dados.
 --
--- Regra: quem se cadastrou a partir de 15/12/2026 20:45 (Brasília) só aparece
--- no mural depois de autorizar. Antes da autorização, a visualização fica
--- fechada e também não dá pra enviar florzinha pra essa pessoa.
+-- Regra: o mural mostra só cadastros da última semana que autorizaram
+-- explicitamente. Sem autorização, nome/foto ficam ocultos e não dá pra
+-- enviar florzinha pra essa pessoa.
 
 -- true = autorizou, false = não autorizou, null = ainda não respondeu.
 alter table public.profiles
@@ -14,12 +14,13 @@ alter table public.profiles
 alter table public.profiles
   alter column welcome_wall_opt_out set default true;
 
--- Quem já tinha saído do mural continua fora, agora com a recusa registrada.
+-- Autorização feita antes da ativação ficou registrada como opt_out=false:
+-- preserva essa escolha em vez de sobrescrever.
 update public.profiles
-set welcome_wall_consent = false
-where welcome_wall_opt_out = true
-  and welcome_wall_consent is null
-  and created_at < timestamptz '2026-12-15 23:45:00+00';
+set welcome_wall_consent = true
+where welcome_wall_consent is null
+  and welcome_wall_opt_out = false
+  and created_at >= now() - interval '7 days';
 
 -- Mantém consentimento e opt-out combinando.
 update public.profiles
@@ -30,14 +31,14 @@ update public.profiles
 set welcome_wall_opt_out = false
 where welcome_wall_consent = true;
 
--- Cadastro desta semana sem resposta fica oculto até autorizar.
+-- Cadastro da última semana sem resposta fica oculto até autorizar.
 update public.profiles
 set welcome_wall_opt_out = true
-where created_at >= timestamptz '2026-12-15 23:45:00+00'
-  and welcome_wall_consent is null;
+where created_at >= now() - interval '7 days'
+  and welcome_wall_consent is null
+  and welcome_wall_opt_out is distinct from false;
 
--- Florzinha só pra perfil público visível no mural: cadastro desta semana
--- precisa ter autorizado explicitamente.
+-- Florzinha só pra perfil público da última semana que autorizou.
 drop policy if exists "welcome_flowers_insert_own" on public.welcome_flowers;
 create policy "welcome_flowers_insert_own" on public.welcome_flowers
   for insert to authenticated with check (
@@ -47,9 +48,7 @@ create policy "welcome_flowers_insert_own" on public.welcome_flowers
       where p.id = recipient_id
         and p.public_profile = true
         and coalesce(p.welcome_wall_opt_out, true) = false
-        and (
-          p.created_at < timestamptz '2026-12-15 23:45:00+00'
-          or p.welcome_wall_consent = true
-        )
+        and p.welcome_wall_consent = true
+        and p.created_at >= now() - interval '7 days'
     )
   );

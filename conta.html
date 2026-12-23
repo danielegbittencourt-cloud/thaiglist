@@ -1320,7 +1320,7 @@ async function maybeShowWelcomePrompt(authUser) {
   if (welcomePromptDone || !authUser) return;
   welcomePromptDone = true;
 
-  const CONSENT_CUTOFF = Date.parse("2026-12-15T23:45:00Z");
+  const WELCOME_WINDOW_MS = 7 * 864e5;
   const answeredKey = "tg_welcome_wall_answered_" + authUser.id;
   let answeredLocal = null;
   try { answeredLocal = localStorage.getItem(answeredKey); } catch (e) {}
@@ -1342,11 +1342,9 @@ async function maybeShowWelcomePrompt(authUser) {
 
   const createdIso = profile?.created_at || authUser.created_at;
   const createdMs = createdIso ? Date.parse(createdIso) : NaN;
-  /* Só quem chegou a partir desta semana precisa autorizar; conta antiga
-     anterior ao corte não é perguntada. Depois de 30 dias, já saiu da
-     janela do mural e a pergunta perde o sentido. */
-  if (isNaN(createdMs) || createdMs < CONSENT_CUTOFF) return;
-  if (Date.now() - createdMs > 30 * 864e5) return;
+  /* Só quem chegou na última semana entra no mural, e só autorizando.
+     Depois de 7 dias já saiu da janela e a pergunta perde o sentido. */
+  if (isNaN(createdMs) || Date.now() - createdMs > WELCOME_WINDOW_MS) return;
 
   const consent = profile?.welcome_wall_consent ?? null;
   if (consent === true || consent === false) return;
@@ -1357,11 +1355,13 @@ async function maybeShowWelcomePrompt(authUser) {
   if (previousChoice === "sim" || previousChoice === "nao") {
     const yes = previousChoice === "sim";
     try {
-      await db.from("profiles")
+      const { data: synced, error } = await db.from("profiles")
         .update({ welcome_wall_consent: yes, welcome_wall_opt_out: !yes })
-        .eq("id", authUser.id);
+        .eq("id", authUser.id)
+        .select("id, welcome_wall_consent");
+      if (!error && synced?.length && synced[0].welcome_wall_consent === yes) return;
     } catch (e) {}
-    return;
+    /* Se não sincronizou, pergunta de novo em vez de fingir que salvou. */
   }
 
   const overlay = document.getElementById("welcome-overlay");
@@ -1387,16 +1387,18 @@ async function maybeShowWelcomePrompt(authUser) {
     let saved = false;
     let activationPending = !consentOnline;
     try {
-      const { error } = await db.from("profiles")
+      const { data: updated, error } = await db.from("profiles")
         .update({ welcome_wall_consent: yes, welcome_wall_opt_out: !yes })
-        .eq("id", authUser.id);
-      if (!error) {
+        .eq("id", authUser.id)
+        .select("id, welcome_wall_consent, welcome_wall_opt_out");
+      if (!error && updated?.length && updated[0].welcome_wall_consent === yes) {
         saved = true;
         activationPending = false;
       } else {
         const fallback = await db.from("profiles")
-          .update({ welcome_wall_opt_out: !yes }).eq("id", authUser.id);
-        saved = !fallback.error;
+          .update({ welcome_wall_opt_out: !yes }).eq("id", authUser.id)
+          .select("id, welcome_wall_opt_out");
+        saved = !fallback.error && !!fallback.data?.length;
         activationPending = saved;
       }
     } catch (e) {}

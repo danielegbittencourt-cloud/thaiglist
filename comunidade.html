@@ -1701,13 +1701,14 @@ function setupProfileLoginGate() {
 let tgNewcomers = [], tgShowAllNew = false, tgFlowerCounts = {}, tgSentFlowers = new Set();
 let tgFlowersOnline = true, tgTopicOnline = true, tgIsAdmin = false, tgOptOut = false;
 let tgConsent = null, tgConsentOnline = true, tgCurrentProfileCreatedAt = null;
-/* Cadastros a partir da semana da implantação só entram no mural com
-   autorização explícita. Antes disso, a visualização fica fechada. */
-const TG_WELCOME_CONSENT_CUTOFF = Date.parse("2026-12-15T23:45:00Z");
-const tgNeedsWelcomeConsent = iso => {
+/* Mural só da última semana e só com autorização explícita. */
+const TG_WELCOME_WINDOW_MS = 7 * 864e5;
+const tgWithinWelcomeWindow = iso => {
   const created = iso ? Date.parse(iso) : NaN;
-  return !isNaN(created) && created >= TG_WELCOME_CONSENT_CUTOFF;
+  const age = Date.now() - created;
+  return !isNaN(created) && age >= 0 && age <= TG_WELCOME_WINDOW_MS;
 };
+const tgNeedsWelcomeConsent = tgWithinWelcomeWindow;
 
 function tgLocalSent() {
   try { return new Set(JSON.parse(localStorage.getItem("tg_flowers_sent") || "[]")); }
@@ -1754,7 +1755,27 @@ function setupWelcomeToggle() {
 
 async function loadWelcomeWall() {
   const grid = document.getElementById("tg-new-grid");
-  const since = new Date(Date.now() - 30 * 864e5).toISOString();
+  /* Autorização feita antes da ativação do SQL ficou na conta/aparelho:
+     sincroniza pro perfil antes de montar o mural, sem perguntar de novo. */
+  if (currentUser) {
+    let localChoice = null;
+    try { localChoice = localStorage.getItem("tg_welcome_wall_answered_" + currentUser.id); } catch (e) {}
+    const previousChoice = currentUser.user_metadata?.welcome_wall_choice || localChoice;
+    if (previousChoice === "sim" || previousChoice === "nao") {
+      const yes = previousChoice === "sim";
+      try {
+        const { data: me } = await db.from("profiles")
+          .select("welcome_wall_consent").eq("id", currentUser.id).maybeSingle();
+        if (me && me.welcome_wall_consent === null) {
+          await db.from("profiles")
+            .update({ welcome_wall_consent: yes, welcome_wall_opt_out: !yes })
+            .eq("id", currentUser.id)
+            .select("id, welcome_wall_consent");
+        }
+      } catch (e) {}
+    }
+  }
+  const since = new Date(Date.now() - TG_WELCOME_WINDOW_MS).toISOString();
   const { data, error } = await db.from("profiles")
     .select("id, display_name, avatar_url, bio, favorite_ship, created_at")
     .eq("public_profile", true).gte("created_at", since)
@@ -1762,9 +1783,8 @@ async function loadWelcomeWall() {
   if (error) { grid.innerHTML = `<div class="empty-state">${tgT("Não foi possível carregar agora 🌷", "No se pudo cargar ahora 🌷")}</div>`; return; }
   tgNewcomers = (data || []).filter(p => (p.display_name || "").trim());
 
-  /* Autorização explícita do mural. Sem a coluna de consentimento (SQL ainda
-     não rodado), quem se cadastrou nesta semana continua oculto: a regra é
-     fechar a visualização antes da autorização, nunca o contrário. */
+  /* Autorização explícita obrigatória pra todo mundo no mural. Se a
+     consulta falhar, fecha a visualização: ninguém aparece sem consentir. */
   const consentById = new Map();
   let opts = null;
   try {
@@ -1785,15 +1805,15 @@ async function loadWelcomeWall() {
     const out = new Set(opts.filter(o => o.welcome_wall_opt_out).map(o => o.id));
     opts.forEach(o => consentById.set(o.id, o.welcome_wall_consent ?? null));
     tgNewcomers = tgNewcomers.filter(p =>
+      tgWithinWelcomeWindow(p.created_at) &&
       !out.has(p.id) &&
-      (!tgNeedsWelcomeConsent(p.created_at) || consentById.get(p.id) === true));
+      consentById.get(p.id) === true);
     if (currentUser && consentById.has(currentUser.id)) {
       tgOptOut = out.has(currentUser.id);
       tgConsent = consentById.get(currentUser.id);
     }
   } else {
-    /* Se nem o opt-out carregar, só mantém quem não depende de autorização. */
-    tgNewcomers = tgNewcomers.filter(p => !tgNeedsWelcomeConsent(p.created_at));
+    tgNewcomers = [];
   }
 
   /* Estado da própria usuária, mesmo se ela ainda não estiver visível no mural. */
@@ -1912,18 +1932,20 @@ async function answerWelcomeConsent(yes) {
   let saved = false;
   let activationPending = false;
   try {
-    const { error } = await db.from("profiles")
+    const { data: updated, error } = await db.from("profiles")
       .update({ welcome_wall_consent: yes, welcome_wall_opt_out: !yes })
-      .eq("id", currentUser.id);
-    if (!error) {
+      .eq("id", currentUser.id)
+      .select("id, welcome_wall_consent, welcome_wall_opt_out");
+    if (!error && updated?.length && updated[0].welcome_wall_consent === yes) {
       saved = true;
       tgConsentOnline = true;
     } else {
       /* Antes do SQL de ativação, guarda a escolha no opt-out + conta. O mural
          continua fechado pra cadastros desta semana até a ativação. */
       const fallback = await db.from("profiles")
-        .update({ welcome_wall_opt_out: !yes }).eq("id", currentUser.id);
-      saved = !fallback.error;
+        .update({ welcome_wall_opt_out: !yes }).eq("id", currentUser.id)
+        .select("id, welcome_wall_opt_out");
+      saved = !fallback.error && !!fallback.data?.length;
       activationPending = saved;
       tgConsentOnline = false;
     }
@@ -1959,7 +1981,7 @@ function setupOptOutButton() {
   if (!currentUser) { btn.hidden = true; panel.hidden = true; return; }
 
   const createdMs = tgCurrentProfileCreatedAt ? Date.parse(tgCurrentProfileCreatedAt) : NaN;
-  const withinWallWindow = !isNaN(createdMs) && Date.now() - createdMs <= 30 * 864e5;
+  const withinWallWindow = !isNaN(createdMs) && Date.now() - createdMs <= TG_WELCOME_WINDOW_MS;
   const needsConsent = tgNeedsWelcomeConsent(tgCurrentProfileCreatedAt) && withinWallWindow;
 
   if (needsConsent && tgConsent === null) {

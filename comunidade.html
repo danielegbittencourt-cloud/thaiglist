@@ -1085,7 +1085,7 @@ avatar.src=foto;}
       <span class="tg-collapse-title"><h2>🌷 Novas na casa</h2><span class="tg-chevron" aria-hidden="true">▾</span></span>
       <p class="sub" style="margin-bottom:6px">Tem gente nova chegando. Que tal deixar uma florzinha de boas-vindas? Toda nova história merece flores. 💜</p>
       <span class="tg-welcome-meta" id="tg-welcome-meta">Toque para ver quem chegou 🌷</span>
-      <span class="tg-welcome-privacy">Quem se cadastrou nesta semana só aparece aqui depois de autorizar. 💜</span>
+      <span class="tg-welcome-privacy">Aqui aparecem os cadastros mais recentes dos últimos 7 dias, só de quem autorizou aparecer — depois de 7 dias, saem do mural automaticamente. 💜</span>
     </button>
     <div id="tg-welcome-body" hidden>
       <div class="tg-consent" id="tg-consent" hidden>
@@ -1717,12 +1717,6 @@ function tgLocalSent() {
 function tgSaveLocalSent() {
   try { localStorage.setItem("tg_flowers_sent", JSON.stringify([...tgSentFlowers])); } catch (e) {}
 }
-function tgDaysAgo(iso) {
-  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5);
-  if (d <= 0) return tgT("chegou hoje", "llegó hoy");
-  if (d === 1) return tgT("chegou ontem", "llegó ayer");
-  return tgT(`chegou há ${d} dias`, `llegó hace ${d} días`);
-}
 function tgUpdateWelcomeMeta() {
   const meta = document.getElementById("tg-welcome-meta");
   const body = document.getElementById("tg-welcome-body");
@@ -1891,7 +1885,7 @@ function renderWelcomeWall() {
       <div class="tg-new-info">
         <a class="tg-new-name" href="${getProfileUrl(p.id)}" data-profile-link>${escapeHtml(name)}</a>
         <span class="tg-new-sub">${escapeHtml(sub)}</span>
-        <span class="tg-flower-count">🌷 ${count} · ${tgDaysAgo(p.created_at)}</span>
+        <span class="tg-flower-count">🌷 ${count}</span>
       </div>${btn}</div>`;
   }).join("");
   grid.querySelectorAll("[data-flower]").forEach(b =>

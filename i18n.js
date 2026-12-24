@@ -8,7 +8,7 @@ var D={
 "🔒 Entre na sua conta para ver perfis e listas da Comunidade. 🌷":"🔒 Entra a tu cuenta para ver perfiles y listas de la Comunidad. 🌷",
 "Entre ou crie sua conta para continuar. 🌷":"Entra o crea tu cuenta para continuar. 🌷",
 "🌷 Novas na casa":"🌷 Nuevas en la casa","🌷 Florzinhas recebidas":"🌷 Florcitas recibidas","Quem te deu boas-vindas na casa 💜":"Quién te dio la bienvenida a la casa 💜","Ainda nenhuma florzinha por aqui. Quando alguém te enviar uma de boas-vindas, ela aparece neste cantinho. 🌷":"Todavía ninguna florcita por aquí. Cuando alguien te envíe una de bienvenida, aparecerá en este rinconcito. 🌷","Uma fã do ThaiGList":"Una fan de ThaiGList","Não foi possível carregar suas florzinhas agora. Tente novamente em instantes. 🌷":"No se pudieron cargar tus florcitas ahora. Inténtalo de nuevo en unos instantes. 🌷","Toque para ver quem chegou 🌷":"Toca para ver quién llegó 🌷",
-"Quem se cadastrou nesta semana só aparece aqui depois de autorizar. 💜":"Quien se registró esta semana solo aparece aquí después de autorizar. 💜",
+"Aqui aparecem os cadastros mais recentes dos últimos 7 dias, só de quem autorizou aparecer — depois de 7 dias, saem do mural automaticamente. 💜":"Aquí aparecen los registros más recientes de los últimos 7 días, solo de quienes autorizaron aparecer — después de 7 días, salen del mural automáticamente. 💜",
 "Tem gente nova chegando. Que tal deixar uma florzinha de boas-vindas? Toda nova história merece flores. 💜":"Está llegando gente nueva. ¿Qué tal dejar una florcita de bienvenida? Toda nueva historia merece flores. 💜",
 "Ver todas →":"Ver todas →",
 "🌷 Seja bem-vinda ao ThaiGList!":"🌷 ¡Bienvenida a ThaiGList!",
